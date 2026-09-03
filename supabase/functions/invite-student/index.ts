@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
         type: "invite",
         email,
         options: {
-          redirectTo: `${siteUrl}/academy/set-password.html`,
+          redirectTo: `${siteUrl}/set-password.html`,
           data: { full_name, phone, path, enrollment_ref, role: "student" },
         },
       });
