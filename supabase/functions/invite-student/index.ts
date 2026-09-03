@@ -17,18 +17,12 @@ Deno.serve(async (req) => {
   try {
     const sbUrl = Deno.env.get("SUPABASE_URL");
     const sbServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const sbAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
     const siteUrl = Deno.env.get("SITE_URL") ?? "http://127.0.0.1:5500";
 
-    console.log("Secrets loaded", {
-      sbUrl: !!sbUrl,
-      sbServiceKey: !!sbServiceKey,
-      sbAnonKey: !!sbAnonKey,
-      siteUrl,
-    });
+    console.log("Secrets", { sbUrl: !!sbUrl, sbServiceKey: !!sbServiceKey });
 
     const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
       return new Response(
         JSON.stringify({ error: "No authorization header" }),
         {
@@ -38,27 +32,22 @@ Deno.serve(async (req) => {
       );
     }
 
+    const token = authHeader.replace("Bearer ", "");
+
     const supabaseAdmin = createClient(sbUrl, sbServiceKey, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    const supabaseUser = createClient(sbUrl, sbAnonKey, {
-      global: { headers: { Authorization: authHeader } },
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
-
-    console.log("Verifying caller");
-
     const {
-      data: { user: callerUser },
-      error: callerError,
-    } = await supabaseUser.auth.getUser();
+      data: { user },
+      error: userError,
+    } = await supabaseAdmin.auth.getUser(token);
 
-    if (callerError || !callerUser) {
-      console.log("Caller error", callerError?.message);
+    if (userError || !user) {
+      console.log("Token verification failed", userError?.message);
       return new Response(
         JSON.stringify({
-          error: "Unauthorized: " + (callerError?.message ?? "no user"),
+          error: "Invalid token: " + (userError?.message ?? "no user"),
         }),
         {
           status: 401,
@@ -67,12 +56,12 @@ Deno.serve(async (req) => {
       );
     }
 
-    console.log("Caller verified", callerUser.id);
+    console.log("Token verified for user", user.id);
 
     const { data: adminRow } = await supabaseAdmin
       .from("admins")
       .select("id")
-      .eq("id", callerUser.id)
+      .eq("id", user.id)
       .maybeSingle();
 
     if (!adminRow) {
@@ -96,7 +85,7 @@ Deno.serve(async (req) => {
       enrollment_ref,
     } = body;
 
-    console.log("Body parsed", { enrollmentId, email });
+    console.log("Body", { enrollmentId, email });
 
     if (!enrollmentId || !email) {
       return new Response(
@@ -110,7 +99,7 @@ Deno.serve(async (req) => {
 
     let userId = null;
 
-    console.log("Sending invite to", email);
+    console.log("Inviting", email);
 
     const { data: inviteData, error: inviteError } =
       await supabaseAdmin.auth.admin.inviteUserByEmail(email, {
@@ -125,7 +114,7 @@ Deno.serve(async (req) => {
         inviteError.message.toLowerCase().includes("exists") ||
         inviteError.message.toLowerCase().includes("registered")
       ) {
-        console.log("User already exists, generating magic link");
+        console.log("User exists, generating magic link");
         const { data: linkData, error: linkError } =
           await supabaseAdmin.auth.admin.generateLink({
             type: "magiclink",
@@ -155,16 +144,16 @@ Deno.serve(async (req) => {
       }
     } else {
       userId = inviteData?.user?.id ?? null;
-      console.log("Invite sent, userId", userId);
+      console.log("Invited, userId", userId);
     }
 
-    console.log("Updating enrollment");
+    console.log("Updating enrollment", enrollmentId);
 
     const { error: enrollError } = await supabaseAdmin
       .from("enrollments")
       .update({
         status: "approved",
-        approved_by: callerUser.id,
+        approved_by: user.id,
         approved_at: new Date().toISOString(),
         admin_note: note || null,
       })
@@ -183,9 +172,8 @@ Deno.serve(async (req) => {
       );
     }
 
-    console.log("Upserting profile");
-
     if (userId) {
+      console.log("Upserting profile", userId);
       const { error: profileError } = await supabaseAdmin
         .from("profiles")
         .upsert({
@@ -202,14 +190,14 @@ Deno.serve(async (req) => {
       }
     }
 
-    console.log("Done — returning success");
+    console.log("Success");
 
     return new Response(JSON.stringify({ approved: true, userId }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
-    console.error("Caught error", err.message, err.stack);
+    console.error("Caught error", err.message);
     return new Response(JSON.stringify({ error: err.message }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

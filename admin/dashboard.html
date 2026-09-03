@@ -1441,21 +1441,27 @@
         try {
           const note = document.getElementById("adminNote").value.trim();
 
-          const {
-            data: { session },
-            error: sessionError,
-          } = await supabaseClient.auth.refreshSession();
+          const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
 
-          if (sessionError || !session) {
-            throw new Error("Admin session expired. Please log in again.");
+          if (sessionError || !sessionData?.session) {
+            throw new Error(
+              "No active session. Please log out and log in again.",
+            );
           }
 
-          const { data: inviteData, error: inviteError } =
-            await supabaseClient.functions.invoke("invite-student", {
+          const token = sessionData.session.access_token;
+
+          const response = await fetch(
+            `${SUPA_URL}/functions/v1/invite-student`,
+            {
+              method: "POST",
               headers: {
-                Authorization: `Bearer ${session.access_token}`,
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+                apikey: SUPA_KEY,
               },
-              body: {
+              body: JSON.stringify({
                 enrollmentId: selectedEnroll.id,
                 note,
                 email: selectedEnroll.email,
@@ -1463,24 +1469,21 @@
                 phone: selectedEnroll.phone,
                 path: selectedEnroll.path,
                 enrollment_ref: selectedEnroll.ref,
-              },
-            });
+              }),
+            },
+          );
 
-          if (inviteError) {
-            throw new Error("Function error: " + inviteError.message);
-          }
+          const result = await response.json();
 
-          if (!inviteData) {
-            throw new Error("No response from function");
-          }
-
-          if (inviteData.error) {
-            throw new Error("Function returned: " + inviteData.error);
-          }
-
-          if (!inviteData.approved) {
+          if (!response.ok) {
             throw new Error(
-              "Not approved. Response was: " + JSON.stringify(inviteData),
+              result.error || "Function returned error: " + response.status,
+            );
+          }
+
+          if (!result.approved) {
+            throw new Error(
+              "Approval was not completed. Response: " + JSON.stringify(result),
             );
           }
 
