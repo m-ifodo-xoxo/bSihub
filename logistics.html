@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bSi Logistics — Cargo Moved. Promises Kept.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A1628; --navy-mid: #0F2040; --navy-light: #1A3055;
+    --white: #FFFFFF; --off-white: #F8F9FC; --slate: #8892A4;
+    --gold: #F5B800; --green: #00C48C; --red: #FF4D6D; --blue: #3B82F6;
+    --card-bg: #0F2040; --border: rgba(255,255,255,0.07);
+    --radius: 16px; --radius-sm: 10px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--navy); min-height: 100vh; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; position: sticky; top: 0; z-index: 100; background: rgba(10,22,40,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; color: var(--off-white); }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-link { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--slate); transition: all 0.2s; }
+  .nav-link:hover { color: var(--off-white); background: rgba(255,255,255,0.05); }
+  .nav-link.active { color: var(--gold); background: rgba(245,184,0,0.08); }
+  .nav-cta { background: var(--gold); color: var(--navy); padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 800; text-decoration: none; transition: all 0.2s; }
+  .nav-cta:hover { background: #FFD040; }
+
+  /* ── HERO ── */
+  .hero { background: var(--navy); min-height: 94vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 80px 40px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(245,184,0,0.06) 0%, transparent 60%), radial-gradient(ellipse at 10% 80%, rgba(59,130,246,0.04) 0%, transparent 50%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,184,0,0.1); border: 1px solid rgba(245,184,0,0.25); color: var(--gold); font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 72px); font-weight: 900; line-height: 1.0; letter-spacing: -2.5px; color: var(--off-white); margin-bottom: 8px; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero-tagline { font-size: clamp(16px, 2.5vw, 22px); font-weight: 300; color: var(--slate); letter-spacing: 0.02em; margin-bottom: 24px; font-style: italic; }
+  .hero-tagline strong { color: var(--off-white); font-weight: 600; font-style: normal; }
+  .hero-desc { font-size: 16px; color: var(--slate); line-height: 1.7; max-width: 520px; margin-bottom: 40px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn-primary-light { background: var(--white); color: var(--navy); border: none; border-radius: 10px; padding: 15px 32px; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; font-family: 'Inter', sans-serif; }
+  .btn-primary-light:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 12px 36px rgba(255,255,255,0.15); }
+  .btn-ghost-light { background: none; color: var(--off-white); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 15px 32px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-ghost-light:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+  /* Hero stats */
+  .hero-stats { display: grid; grid-template-columns: repeat(2, auto); column-gap: 48px; row-gap: 24px; }
+  .hero-stat { }
+  .hero-stat-val { font-size: 28px; font-weight: 900; color: var(--off-white); letter-spacing: -1px; }
+  .hero-stat-val span { color: var(--gold); }
+  .hero-stat-lbl { font-size: 11px; color: var(--slate); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .hero-stat-divider { display: none; }
+
+  /* Hero image side */
+  .hero-visual { position: absolute; right: 0; top: 0; bottom: 0; width: 45%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-visual-inner { width: 100%; height: 100%; background: linear-gradient(135deg, rgba(245,184,0,0.05) 0%, rgba(10,22,40,0) 100%); display: flex; align-items: center; justify-content: center; }
+  .hero-icon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 40px; }
+  .hero-mode-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: all 0.3s; }
+  .hero-mode-card:hover { background: rgba(245,184,0,0.06); border-color: rgba(245,184,0,0.2); transform: translateY(-4px); }
+  .hero-mode-icon { font-size: 40px; margin-bottom: 10px; }
+  .hero-mode-name { font-size: 14px; font-weight: 800; color: var(--off-white); margin-bottom: 4px; }
+  .hero-mode-desc { font-size: 11px; color: var(--slate); line-height: 1.4; }
+
+  /* ── DIVIDER ── */
+  .divider-navy { border: none; border-top: 1px solid rgba(10,22,40,0.08); margin: 0; }
+  .divider-white { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── SECTION ── */
+  .section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+  .section.dark { background: none; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-size: clamp(26px, 4vw, 44px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+  .section-title.light { color: var(--off-white); }
+  .section-sub { font-size: 15px; color: var(--slate); max-width: 500px; line-height: 1.65; margin-bottom: 52px; }
+
+  /* ── SERVICES ── */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card { background: var(--navy); color: var(--off-white); border-radius: 20px; padding: 36px 32px; position: relative; overflow: hidden; transition: all 0.3s; border: 1.5px solid rgba(255,255,255,0.06); }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .service-card.road::before { background: linear-gradient(90deg, var(--gold), #C99800); }
+  .service-card.sea::before { background: linear-gradient(90deg, var(--blue), #1D4ED8); }
+  .service-card.air::before { background: linear-gradient(90deg, var(--green), #059669); }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.3); }
+  .service-icon { font-size: 44px; margin-bottom: 20px; }
+  .service-name { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .service-desc { font-size: 14px; color: var(--slate); line-height: 1.65; margin-bottom: 24px; }
+  .service-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .service-tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; }
+  .road .service-tag { background: rgba(245,184,0,0.1); color: var(--gold); border: 1px solid rgba(245,184,0,0.2); }
+  .sea .service-tag { background: rgba(59,130,246,0.1); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+  .air .service-tag { background: rgba(0,196,140,0.1); color: var(--green); border: 1px solid rgba(0,196,140,0.2); }
+
+  /* ── WHY BSI LOGISTICS ── */
+  .why-wrap { background: var(--navy); padding: 80px 0; }
+  .why-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: rgba(255,255,255,0.04); border-radius: var(--radius); overflow: hidden; }
+  .why-card { background: var(--navy-mid); padding: 32px 28px; transition: background 0.2s; }
+  .why-card:hover { background: rgba(245,184,0,0.04); }
+  .why-icon { font-size: 28px; margin-bottom: 14px; }
+  .why-title { font-size: 16px; font-weight: 800; color: var(--off-white); margin-bottom: 8px; }
+  .why-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+  .how-step { padding: 40px 32px; position: relative; }
+  .how-step:not(:last-child)::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--gold); opacity: 0.4; z-index: 1; }
+  .how-num { font-size: 52px; font-weight: 900; color: rgba(10,22,40,0.06); letter-spacing: -3px; line-height: 1; margin-bottom: 12px; }
+  .how-icon { font-size: 28px; margin-bottom: 10px; }
+  .how-title { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .how-desc { font-size: 13px; color: #64748B; line-height: 1.6; }
+
+  /* ── CLIENT TYPES ── */
+  .clients-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .client-card { background: var(--off-white); border: 1.5px solid rgba(10,22,40,0.06); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: all 0.2s; }
+  .client-card:hover { border-color: var(--navy); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,22,40,0.08); }
+  .client-icon { font-size: 36px; margin-bottom: 12px; }
+  .client-name { font-size: 14px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .client-desc { font-size: 12px; color: #64748B; line-height: 1.5; }
+
+  /* ── COVERAGE ── */
+  .coverage-wrap { background: var(--navy); padding: 80px 0; }
+  .coverage-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .coverage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .coverage-states { display: flex; flex-direction: column; gap: 16px; }
+  .state-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px 24px; display: flex; align-items: center; gap: 16px; transition: all 0.2s; }
+  .state-card:hover { background: rgba(245,184,0,0.05); border-color: rgba(245,184,0,0.2); }
+  .state-flag { font-size: 28px; }
+  .state-name { font-size: 16px; font-weight: 800; color: var(--off-white); }
+  .state-desc { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .state-badge { margin-left: auto; background: rgba(245,184,0,0.1); border: 1px solid rgba(245,184,0,0.25); color: var(--gold); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.05em; white-space: nowrap; }
+  .coverage-info { color: var(--off-white); }
+  .coverage-info h3 { font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 16px; line-height: 1.2; }
+  .coverage-info p { font-size: 15px; color: var(--slate); line-height: 1.7; margin-bottom: 24px; }
+  .expanding-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,196,140,0.1); border: 1px solid rgba(0,196,140,0.25); color: var(--green); font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .expanding-badge::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.5); } }
+
+  /* ── CTA / QUOTE FORM ── */
+  .cta-wrap { background: var(--white); padding: 80px 40px; }
+  .cta-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .cta-left h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; color: var(--navy); margin-bottom: 16px; }
+  .cta-left p { font-size: 15px; color: #64748B; line-height: 1.7; margin-bottom: 32px; }
+  .contact-methods { display: flex; flex-direction: column; gap: 12px; }
+  .contact-method { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--off-white); border: 1.5px solid rgba(10,22,40,0.06); border-radius: var(--radius-sm); transition: all 0.2s; text-decoration: none; }
+  .contact-method:hover { border-color: var(--navy); background: var(--navy); color: var(--off-white); }
+  .contact-method:hover .cm-lbl { color: var(--slate); }
+  .contact-method:hover .cm-val { color: var(--off-white); }
+  .cm-icon { font-size: 22px; flex-shrink: 0; }
+  .cm-lbl { font-size: 11px; color: #64748B; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .cm-val { font-size: 14px; font-weight: 700; color: var(--navy); margin-top: 2px; transition: color 0.2s; }
+
+  /* Quote form */
+  .quote-form { background: var(--navy); border-radius: 20px; padding: 36px; }
+  .form-title { font-size: 20px; font-weight: 900; color: var(--off-white); margin-bottom: 4px; letter-spacing: -0.5px; }
+  .form-sub { font-size: 13px; color: var(--slate); margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-group { margin-bottom: 12px; }
+  .form-label { font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  .form-input, .form-select, .form-textarea { width: 100%; background: rgba(255,255,255,0.05); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13px; font-weight: 500; color: var(--off-white); font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--slate); font-weight: 400; }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--navy-mid); }
+  .form-textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+  .transport-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .mode-toggle { background: rgba(255,255,255,0.04); border: 1.5px solid transparent; border-radius: var(--radius-sm); padding: 12px 8px; text-align: center; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+  .mode-toggle:hover { border-color: rgba(245,184,0,0.3); }
+  .mode-toggle.selected { border-color: var(--gold); background: rgba(245,184,0,0.08); }
+  .mode-toggle-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+  .mode-toggle-name { font-size: 11px; font-weight: 700; color: var(--slate); }
+  .mode-toggle.selected .mode-toggle-name { color: var(--gold); }
+  .field-error { font-size: 11px; color: var(--red); margin-top: 4px; display: none; }
+  .field-error.show { display: block; }
+  .btn-quote { width: 100%; background: var(--gold); color: var(--navy); border: none; border-radius: var(--radius-sm); padding: 15px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 4px; }
+  .btn-quote:hover { background: #FFD040; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,184,0,0.3); }
+
+  /* Form success */
+  .form-success { display: none; text-align: center; padding: 20px 0; }
+  .form-success.show { display: block; }
+  .form-body.hidden { display: none; }
+  .success-circle { width: 68px; height: 68px; background: rgba(0,196,140,0.12); border: 2px solid var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 18px; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn { 0% { transform:scale(0.4); opacity:0; } 100% { transform:scale(1); opacity:1; } }
+  .success-title { font-size: 20px; font-weight: 900; color: var(--off-white); margin-bottom: 8px; }
+  .success-sub { font-size: 13px; color: var(--slate); line-height: 1.6; margin-bottom: 20px; }
+  .success-ref { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 20px; }
+  .success-ref-lbl { font-size: 10px; color: var(--slate); letter-spacing: 0.08em; text-transform: uppercase; }
+  .success-ref-val { font-size: 16px; font-weight: 900; color: var(--gold); letter-spacing: 0.04em; }
+  .btn-reset { background: rgba(255,255,255,0.06); border: none; border-radius: var(--radius-sm); padding: 10px 20px; font-size: 13px; font-weight: 700; color: var(--slate); cursor: pointer; font-family: 'Inter', sans-serif; }
+  .btn-reset:hover { color: var(--off-white); }
+
+  /* ── FOOTER ── */
+  .log-footer { background: var(--navy); border-top: 1px solid var(--border); padding: 32px 40px; }
+  .log-footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .log-footer-logo { font-size: 18px; font-weight: 800; color: var(--off-white); }
+  .log-footer-logo span { color: var(--gold); }
+  .log-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .log-footer-links a { font-size: 13px; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+  .log-footer-links a:hover { color: var(--gold); }
+  .log-footer-copy { font-size: 12px; color: var(--slate); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 60px 24px; min-height: auto; }
+    .hero-visual { display: none; }
+    .section { padding: 60px 24px; }
+    .coverage-grid { grid-template-columns: 1fr; }
+    .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    .how-step:not(:last-child)::after { display: none; }
+    .log-footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (min-width: 1024px) {
+    nav { padding: 20px 60px; }
+    .logo { font-size: 24px; }
+    .hero { padding: 100px 60px; }
+    .section { padding: 100px 60px; max-width: 1300px; }
+  }
+
+
+    
+
+  
+    /* ── FULLSCREEN MENU ── */
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; z-index: 10001; background: none !important; border: none !important; border-radius: 0 !important; padding: 6px; flex-shrink: 0; position: relative; -webkit-appearance: none; appearance: none; outline: none; box-shadow: none !important; }
+    .hamburger span { display: block; height: 2px; background: var(--off-white, #F8F9FC); border-radius: 2px; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); transform-origin: center; width: 24px; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .fullscreen-menu { position: fixed; inset: 0; background: #070F1E; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .fullscreen-menu.open { opacity: 1; pointer-events: all; }
+
+    /* Close X button — always visible on top */
+    .fs-close-btn { position: fixed; top: 20px; right: 20px; z-index: 10002; width: 44px; height: 44px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 18px; color: #fff; font-family: 'Inter', sans-serif; }
+    .fs-close-btn:hover { background: rgba(255,255,255,0.14); }
+    .fs-close-btn.visible { display: flex; }
+
+    .fs-links { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; padding: 0 32px; }
+
+    .fs-nav-item { display: flex; align-items: center; gap: 16px; padding: 14px 0; width: 100%; max-width: 320px; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .fs-nav-item:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(4) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+
+    .fs-num { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold, #F5B800); letter-spacing: 0.08em; width: 20px; text-align: right; flex-shrink: 0; }
+    .fs-nav-link { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; line-height: 1; flex: 1; }
+    .fs-nav-link:hover { color: #fff; }
+    .fs-nav-link.fs-active { color: #fff; }
+    .fs-arrow { font-size: 14px; color: rgba(255,255,255,0.15); flex-shrink: 0; transition: all 0.2s; }
+    .fs-nav-item:hover .fs-arrow { color: var(--gold, #F5B800); transform: translateX(4px); }
+
+    .fs-cta-wrap { margin-top: 32px; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s; }
+    .fullscreen-menu.open .fs-cta-wrap { opacity: 1; transform: translateY(0); }
+    .fs-nav-cta { background: var(--gold, #F5B800); color: #0A1628; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; padding: 14px 36px; border-radius: 10px; text-decoration: none; display: inline-block; transition: all 0.2s; letter-spacing: -0.2px; }
+    .fs-nav-cta:hover { background: #FFD040; }
+
+    .fs-bottom { position: fixed; bottom: 32px; font-size: 10px; color: rgba(255,255,255,0.15); font-family: 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s ease 0.35s; }
+    .fullscreen-menu.open .fs-bottom { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex !important; }
+      .nav-right, .nav-links { display: none !important; }
+      nav { justify-content: space-between; }
+      html, body { overflow-x: hidden; max-width: 100vw; }
+    }
+
+  </style>
+</head>
+<body>
+<button class="fs-close-btn" id="fsCloseBtn" onclick="closeMenu()">✕</button>
+<div class="fullscreen-menu" id="fsMenu">
+  <div class="fs-links">
+    <div class="fs-nav-item"><span class="fs-num">01</span><a href="exchange.html" class="fs-nav-link" onclick="closeMenu()">Exchange</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">02</span><a href="academy.html" class="fs-nav-link" onclick="closeMenu()">Academy</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">03</span><a href="invest.html" class="fs-nav-link" onclick="closeMenu()">Invest</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">04</span><a href="logistics.html" class="fs-nav-link fs-active" onclick="closeMenu()">Logistics</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">05</span><a href="foundation.html" class="fs-nav-link" onclick="closeMenu()">Foundation</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">06</span><a href="energy.html" class="fs-nav-link" onclick="closeMenu()">Energies</a><span class="fs-arrow">→</span></div>
+  </div>
+  <div class="fs-cta-wrap"><a href="logistics.html#quote" class="fs-nav-cta" onclick="closeMenu()">Get a Quote →</a></div>
+  <div class="fs-bottom">bSiHub · All Rights Reserved</div>
+</div>
+
+<nav>
+  <a href="logistics.html" class="logo">bSi<span>Logistics</span></a>
+  <div class="nav-links">
+    <a href="exchange.html" class="nav-link">Exchange</a>
+    <a href="academy.html" class="nav-link">Academy</a>
+    <a href="invest.html" class="nav-link">Invest</a>
+    <a href="#" class="nav-link active">Logistics</a>
+    <a href="foundation.html" class="nav-link">Foundation</a>
+    <a href="energy.html" class="nav-link">Energies</a>
+    <a href="#quote" class="nav-cta">Get a Quote</a>
+  </div>
+<button class="hamburger dark-bars" id="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚛 bSi Logistics</div>
+    <h1>Move <span class="gold">Cargo.</span><br>Move Business.</h1>
+    <p class="hero-tagline"><strong>Cargo Moved.</strong> Promises Kept.</p>
+    <p class="hero-desc">A trusted logistics partner connecting businesses, importers, exporters and government agencies across Nigeria — via road, sea and air. Three years. Hundreds of deliveries. Zero compromises on safety or timeline.</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn-primary-light">Request a Quote →</a>
+      <a href="#services" class="btn-ghost-light">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">100<span>+</span></div>
+        <div class="hero-stat-lbl">Deliveries Completed</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">20<span>+</span></div>
+        <div class="hero-stat-lbl">Active Clients</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-lbl">Years Operating</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-lbl">States Covered</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="hero-icon-grid">
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">🚛</div>
+          <div class="hero-mode-name">Heavy Road Freight</div>
+          <div class="hero-mode-desc">Large trucks for bulk cargo</div>
+        </div>
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">🚐</div>
+          <div class="hero-mode-name">Mini Truck Delivery</div>
+          <div class="hero-mode-desc">Smaller goods & e-commerce</div>
+        </div>
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">🚢</div>
+          <div class="hero-mode-name">Sea Cargo</div>
+          <div class="hero-mode-desc">Water vessels for bulk sea freight</div>
+        </div>
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">✈️</div>
+          <div class="hero-mode-name">Air Cargo</div>
+          <div class="hero-mode-desc">Fast delivery for urgent shipments</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- SERVICES -->
+<section class="section" id="services" style="background:var(--off-white)">
+  <div class="section-label">What We Move</div>
+  <div class="section-title">Three Modes.<br>One Reliable Partner.</div>
+  <p class="section-sub">Whether your cargo travels by land, sea or air — bSi Logistics manages the movement through our vetted network of certified carriers and operators.</p>
+  <div class="services-grid">
+
+    <!-- ROAD -->
+    <div class="service-card road">
+      <div class="service-icon">🚛</div>
+      <div class="service-name">Road Freight</div>
+      <p class="service-desc">Heavy haulage via large trucks for industrial cargo, construction materials, manufacturing goods and bulk commodities. Mini trucks for smaller consignments, e-commerce fulfillment and last-mile deliveries within cities.</p>
+      <div class="service-tags">
+        <span class="service-tag">Heavy Haulage</span>
+        <span class="service-tag">Last-Mile</span>
+        <span class="service-tag">E-Commerce</span>
+        <span class="service-tag">Bulk Goods</span>
+      </div>
+    </div>
+
+    <!-- SEA -->
+    <div class="service-card sea">
+      <div class="service-icon">🚢</div>
+      <div class="service-name">Sea Cargo</div>
+      <p class="service-desc">Water vessel transport for importers, exporters and bulk cargo operations. Ideal for large consignments where cost-efficiency and volume are the priority. We coordinate with certified marine operators across Nigerian waterways and ports.</p>
+      <div class="service-tags">
+        <span class="service-tag">Import / Export</span>
+        <span class="service-tag">Bulk Volume</span>
+        <span class="service-tag">Port Operations</span>
+        <span class="service-tag">Waterways</span>
+      </div>
+    </div>
+
+    <!-- AIR -->
+    <div class="service-card air">
+      <div class="service-icon">✈️</div>
+      <div class="service-name">Air Cargo</div>
+      <p class="service-desc">Time-critical shipments handled with urgency. For businesses and agencies that cannot afford delays — high-value goods, perishables, medical supplies and urgent industrial components moved swiftly through our air freight network.</p>
+      <div class="service-tags">
+        <span class="service-tag">Urgent Shipments</span>
+        <span class="service-tag">High-Value Goods</span>
+        <span class="service-tag">Perishables</span>
+        <span class="service-tag">Cross-Country</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- WHY BSI LOGISTICS -->
+<div class="why-wrap">
+  <div class="why-inner">
+    <div class="section-label">Why bSi Logistics</div>
+    <div class="section-title light" style="margin-bottom:16px">What Sets Us Apart</div>
+    <p class="section-sub" style="margin-bottom:40px">We don't just move cargo. We take responsibility for it.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">Cargo Safety First</div>
+        <div class="why-desc">Every shipment is handled with full attention to the safety and integrity of your goods — from pickup to final delivery. We take ownership of your cargo.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⏱️</div>
+        <div class="why-title">Timeline Committed</div>
+        <div class="why-desc">We quote a timeline and we stick to it. Your logistics schedule drives ours. Delays aren't acceptable — and we plan to prevent them.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div class="why-title">Vetted Partner Network</div>
+        <div class="why-desc">Every carrier, vessel and freight operator in our network is carefully vetted. You don't get handed off to strangers — you get trusted partners.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📞</div>
+        <div class="why-title">Direct Communication</div>
+        <div class="why-desc">No automated bots or call centre queues. You speak directly to the bSi Logistics team — on WhatsApp or by phone — at every stage of your shipment.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📦</div>
+        <div class="why-title">Any Cargo Size</div>
+        <div class="why-desc">From a mini-truck consignment to a full vessel load — we scale to your needs. No cargo is too small or too large for our network.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏛️</div>
+        <div class="why-title">Government-Ready</div>
+        <div class="why-desc">Experienced working with federal agencies and institutional clients. We understand compliance, documentation and the standards required for government contracts.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-white">
+
+<!-- HOW IT WORKS -->
+<section class="section" style="background:var(--white)">
+  <div class="section-label">Process</div>
+  <div class="section-title">Simple From<br>Start to Delivery.</div>
+  <p class="section-sub">Fill a form. We reach out. Your cargo moves.</p>
+  <div style="background:var(--off-white);border-radius:var(--radius);overflow:hidden">
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <div class="how-icon">📋</div>
+        <div class="how-title">Submit Request</div>
+        <div class="how-desc">Fill the quote form with your cargo details — type, weight, origin, destination and preferred transport mode.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <div class="how-icon">📞</div>
+        <div class="how-title">We Reach Out</div>
+        <div class="how-desc">Our team contacts you via WhatsApp or phone within 24 hours to discuss your requirements and confirm details.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <div class="how-icon">💰</div>
+        <div class="how-title">Receive Quote</div>
+        <div class="how-desc">We provide a transparent, itemised quote based on your cargo, route and timeline. No hidden charges.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">04</div>
+        <div class="how-icon">🚛</div>
+        <div class="how-title">Cargo Moves</div>
+        <div class="how-desc">Once confirmed, we coordinate pickup, transit and delivery — keeping you updated every step of the way.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">05</div>
+        <div class="how-icon">✅</div>
+        <div class="how-title">Delivered Safe</div>
+        <div class="how-desc">Your goods arrive at the destination safely and within the agreed timeline. Delivery confirmed and documented.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- WHO WE SERVE -->
+<section class="section" style="background:var(--off-white)">
+  <div class="section-label">Who We Serve</div>
+  <div class="section-title">Built for Every<br>Cargo Need.</div>
+  <p class="section-sub">From individual business owners to government agencies — bSi Logistics is built to handle it all.</p>
+  <div class="clients-grid">
+    <div class="client-card">
+      <div class="client-icon">🏭</div>
+      <div class="client-name">Businesses</div>
+      <div class="client-desc">Manufacturing, FMCG, retail and industrial companies moving goods across Nigeria regularly.</div>
+    </div>
+    <div class="client-card">
+      <div class="client-icon">🛍️</div>
+      <div class="client-name">E-Commerce Sellers</div>
+      <div class="client-desc">Online merchants and marketplaces needing reliable last-mile delivery for customer orders.</div>
+    </div>
+    <div class="client-card">
+      <div class="client-icon">🌍</div>
+      <div class="client-name">Importers & Exporters</div>
+      <div class="client-desc">Companies moving goods in and out of Nigeria via sea or air, requiring port-to-door coordination.</div>
+    </div>
+    <div class="client-card">
+      <div class="client-icon">🏛️</div>
+      <div class="client-name">Federal Agencies</div>
+      <div class="client-desc">Government institutions and parastatals requiring compliant, documented and reliable cargo movement.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- COVERAGE -->
+<div class="coverage-wrap">
+  <div class="coverage-inner">
+    <div class="coverage-grid">
+      <div class="coverage-states">
+        <div class="section-label">Coverage</div>
+        <div class="section-title light" style="margin-bottom:28px">Where We Operate</div>
+        <div class="state-card">
+          <div class="state-flag">🗺️</div>
+          <div>
+            <div class="state-name">Delta State</div>
+            <div class="state-desc">Effurun · Warri · Asaba · Sapele</div>
+          </div>
+          <div class="state-badge">HQ Base</div>
+        </div>
+        <div class="state-card">
+          <div class="state-flag">🗺️</div>
+          <div>
+            <div class="state-name">Rivers State</div>
+            <div class="state-desc">Port Harcourt · Obio-Akpor · Eleme</div>
+          </div>
+          <div class="state-badge">Active</div>
+        </div>
+        <div class="state-card">
+          <div class="state-flag">🗺️</div>
+          <div>
+            <div class="state-name">Lagos State</div>
+            <div class="state-desc">Apapa · Lagos Island · Mainland · Ikeja</div>
+          </div>
+          <div class="state-badge">Active</div>
+        </div>
+      </div>
+      <div class="coverage-info">
+        <h3>Nigeria-Focused.<br>Expansion Ready.</h3>
+        <p>Our current operational base spans Delta State, Rivers State and Lagos — three of Nigeria's most commercially active states, covering key industrial zones, major ports and high-volume trade corridors.</p>
+        <p>We are actively building our network to serve additional states across the South-South, South-West and beyond.</p>
+        <div class="expanding-badge">Expanding Across Nigeria</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-navy">
+
+<!-- QUOTE FORM -->
+<div class="cta-wrap" id="quote">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <h2>Ready to Move<br>Your Cargo?</h2>
+      <p>Fill the form and our logistics team will reach out within 24 hours via WhatsApp or phone with a tailored quote for your shipment.</p>
+      <div class="contact-methods">
+        <a href="https://wa.me/2348140384773" class="contact-method" target="_blank">
+          <div class="cm-icon">💬</div>
+          <div>
+            <div class="cm-lbl">WhatsApp</div>
+            <div class="cm-val">Chat with Logistics Team</div>
+          </div>
+        </a>
+        <a href="tel:+2348140384773" class="contact-method">
+          <div class="cm-icon">📞</div>
+          <div>
+            <div class="cm-lbl">Phone</div>
+            <div class="cm-val">+234 814 038 4773</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="quote-form">
+      <div class="form-body" id="formBody">
+        <div class="form-title">Request a Quote</div>
+        <div class="form-sub">All quotes are free. No obligation.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" id="lName" placeholder="Your full name">
+            <div class="field-error" id="lNameErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Company (optional)</label>
+            <input class="form-input" id="lCompany" placeholder="Company name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone / WhatsApp</label>
+            <input class="form-input" id="lPhone" placeholder="e.g. 08012345678">
+            <div class="field-error" id="lPhoneErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email (optional)</label>
+            <input class="form-input" id="lEmail" placeholder="your@email.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Transport Mode</label>
+          <div class="transport-modes">
+            <div class="mode-toggle selected" id="mode-road" onclick="selectMode('road',this)">
+              <span class="mode-toggle-icon">🚛</span>
+              <span class="mode-toggle-name">Road</span>
+            </div>
+            <div class="mode-toggle" id="mode-sea" onclick="selectMode('sea',this)">
+              <span class="mode-toggle-icon">🚢</span>
+              <span class="mode-toggle-name">Sea</span>
+            </div>
+            <div class="mode-toggle" id="mode-air" onclick="selectMode('air',this)">
+              <span class="mode-toggle-icon">✈️</span>
+              <span class="mode-toggle-name">Air</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Pickup Location</label>
+            <input class="form-input" id="lPickup" placeholder="e.g. Warri, Delta State">
+            <div class="field-error" id="lPickupErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Delivery Destination</label>
+            <input class="form-input" id="lDest" placeholder="e.g. Apapa, Lagos">
+            <div class="field-error" id="lDestErr">Required</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Cargo Type</label>
+            <select class="form-select" id="lCargoType">
+              <option value="">— Select cargo type —</option>
+              <option>Industrial / Manufacturing Goods</option>
+              <option>Construction Materials</option>
+              <option>Agricultural Produce</option>
+              <option>E-Commerce / Retail Goods</option>
+              <option>Import / Export Consignment</option>
+              <option>Medical / Pharmaceutical</option>
+              <option>Petroleum Products</option>
+              <option>Government / Agency Cargo</option>
+              <option>Other</option>
+            </select>
+            <div class="field-error" id="lCargoErr">Required</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Est. Weight / Volume</label>
+            <input class="form-input" id="lWeight" placeholder="e.g. 5 tonnes, 10 cartons">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Timeline</label>
+          <select class="form-select" id="lTimeline">
+            <option value="">— How urgent is this? —</option>
+            <option>Within 24 hours (urgent)</option>
+            <option>Within 3 days</option>
+            <option>Within 1 week</option>
+            <option>Within 2 weeks</option>
+            <option>Flexible / No rush</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Additional Notes</label>
+          <textarea class="form-textarea" id="lNotes" placeholder="Any special handling requirements, fragile goods, hazardous materials, or other details we should know..."></textarea>
+        </div>
+
+        <button class="btn-quote" onclick="submitQuote()">Submit Quote Request →</button>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="form-success" id="formSuccess">
+        <div class="success-circle">✓</div>
+        <div class="success-title">Quote Request Received!</div>
+        <div class="success-sub">Our logistics team will reach out to you via WhatsApp or phone within 24 hours with your tailored quote.</div>
+        <div class="success-ref">
+          <div class="success-ref-lbl">Reference</div>
+          <div class="success-ref-val" id="logRef">BSI-LOG-000000</div>
+        </div>
+        <button class="btn-reset" onclick="resetForm()">Submit Another Request</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="log-footer">
+  <div class="log-footer-inner">
+    <div>
+      <div class="log-footer-logo">bSi <span>Logistics</span></div>
+      <div style="font-size:12px;color:var(--slate);margin-top:4px">A division of <a href="index.html" style="color:var(--slate);text-decoration:underline">bSiHub</a></div>
+    </div>
+    <div class="log-footer-links">
+      <a href="exchange.html">Exchange</a>
+      <a href="academy.html">Academy</a>
+      <a href="invest.html">Invest</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="log-footer-copy">© 2026 bSi Logistics. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const BSI_CONFIG = {
+  supabaseUrl:    'https://tewuwhomunxgjbubirtm.supabase.co',
+  supabaseKey:    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRld3V3aG9tdW54Z2pidWJpcnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5OTE4NjQsImV4cCI6MjA5NzU2Nzg2NH0.eCX5ZuzdrE8iOEZeuMKvM_3ZQi3W95RHZL9uKk6OpEY',
+  telegramToken:  '8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms',
+  telegramChatId: '928078874',
+};
+
+let selectedMode = 'road';
+
+function selectMode(mode, el) {
+  selectedMode = mode;
+  document.querySelectorAll('.mode-toggle').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+async function submitQuote() {
+  const name     = document.getElementById('lName').value.trim();
+  const phone    = document.getElementById('lPhone').value.trim();
+  const pickup   = document.getElementById('lPickup').value.trim();
+  const dest     = document.getElementById('lDest').value.trim();
+  const cargo    = document.getElementById('lCargoType').value;
+  let ok = true;
+
+  if (!name)   { document.getElementById('lNameErr').classList.add('show');   ok = false; } else document.getElementById('lNameErr').classList.remove('show');
+  if (!phone)  { document.getElementById('lPhoneErr').classList.add('show');  ok = false; } else document.getElementById('lPhoneErr').classList.remove('show');
+  if (!pickup) { document.getElementById('lPickupErr').classList.add('show'); ok = false; } else document.getElementById('lPickupErr').classList.remove('show');
+  if (!dest)   { document.getElementById('lDestErr').classList.add('show');   ok = false; } else document.getElementById('lDestErr').classList.remove('show');
+  if (!cargo)  { document.getElementById('lCargoErr').classList.add('show');  ok = false; } else document.getElementById('lCargoErr').classList.remove('show');
+  if (!ok) return;
+
+  const btn = document.querySelector('.btn-quote');
+  btn.textContent = 'Submitting…'; btn.disabled = true;
+
+  const ref      = 'BSI-LOG-' + Date.now().toString().slice(-6);
+  const company  = document.getElementById('lCompany').value.trim();
+  const email    = document.getElementById('lEmail').value.trim();
+  const weight   = document.getElementById('lWeight').value.trim();
+  const timeline = document.getElementById('lTimeline').value;
+  const notes    = document.getElementById('lNotes').value.trim();
+  const modeLabels = { road: '🚛 Road', sea: '🚢 Sea', air: '✈️ Air' };
+
+  try {
+    // Supabase
+    await fetch(`${BSI_CONFIG.supabaseUrl}/rest/v1/logistics_quotes`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': BSI_CONFIG.supabaseKey,
+        'Authorization': `Bearer ${BSI_CONFIG.supabaseKey}`,
+        'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({
+        ref, client_name: name, company: company || null, phone,
+        email: email || null, transport_mode: selectedMode,
+        pickup, destination: dest, cargo_type: cargo,
+        weight: weight || null, timeline: timeline || null,
+        notes: notes || null, status: 'new',
+      }),
+    });
+
+    // Telegram
+    const msg = `🚛 <b>NEW LOGISTICS QUOTE REQUEST</b>
+─────────────────
+📌 Ref: <code>${ref}</code>
+🚦 Mode: <b>${modeLabels[selectedMode]}</b>
+📦 Cargo: ${cargo}
+─────────────────
+📍 From: ${pickup}
+📍 To: ${dest}
+⚖️ Weight: ${weight || 'Not specified'}
+⏱ Timeline: ${timeline || 'Not specified'}
+─────────────────
+👤 Client: ${name}${company ? ' · ' + company : ''}
+📞 Phone: ${phone}
+${email ? '📧 Email: ' + email : ''}
+${notes ? '📝 Notes: ' + notes : ''}
+─────────────────
+⚡ Action: Contact client via WhatsApp or call within 24hrs`;
+
+    await fetch(`https://api.telegram.org/bot${BSI_CONFIG.telegramToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: BSI_CONFIG.telegramChatId, text: msg, parse_mode: 'HTML' }),
+    });
+  } catch(e) { console.error('Submission error:', e); }
+
+  btn.disabled = false;
+  document.getElementById('logRef').textContent = ref;
+  document.getElementById('formBody').classList.add('hidden');
+  document.getElementById('formSuccess').classList.add('show');
+}
+
+function resetForm() {
+  ['lName','lCompany','lPhone','lEmail','lPickup','lDest','lWeight','lNotes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('lCargoType').value = '';
+  document.getElementById('lTimeline').value = '';
+  selectedMode = 'road';
+  document.querySelectorAll('.mode-toggle').forEach(b => b.classList.remove('selected'));
+  document.getElementById('mode-road').classList.add('selected');
+  document.getElementById('formBody').classList.remove('hidden');
+  document.getElementById('formSuccess').classList.remove('show');
+}
+</script>
+
+
+
+
+
+
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    if (closeBtn) closeBtn.classList.remove('visible');
+    document.body.style.overflow = '';
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('open');
+    if (closeBtn) closeBtn.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  menu.classList.remove('open');
+  btn.classList.remove('open');
+  if (closeBtn) closeBtn.classList.remove('visible');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+
+</body>
+</html>

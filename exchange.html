@@ -1,0 +1,3411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>bSiFinance — Buy & Sell Crypto</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    :root {
+      --navy: #0A1628;
+      --navy-mid: #0F2040;
+      --navy-light: #1A3055;
+      --gold: #F5B800;
+      --off-white: #F8F9FC;
+      --slate: #8892A4;
+      --green: #00C48C;
+      --red: #FF4D6D;
+      --blue: #3B82F6;
+      --card-bg: #0F2040;
+      --border: rgba(255, 255, 255, 0.07);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--off-white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NEWS TICKER */
+    .news-ticker-bar {
+      background: var(--navy-mid);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+    }
+
+    .news-ticker-label {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 184, 0, 0.12);
+      color: var(--gold);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      margin-left: 20px;
+      border-radius: 20px;
+      z-index: 2;
+    }
+
+    .news-ticker-label .pulse-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .news-ticker-track {
+      display: inline-flex;
+      gap: 56px;
+      padding-left: 24px;
+      animation: newsTicker 60s linear infinite;
+    }
+
+    .news-ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .news-tick-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+    }
+
+    .news-tick-item .ntb-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .news-tick-item span.headline {
+      color: var(--off-white);
+    }
+
+    @keyframes newsTicker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 22, 40, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    a.logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+      color: var(--off-white);
+    }
+
+    a.logo:visited, a.logo:hover, a.logo:active {
+      color: var(--off-white);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-badge {
+      background: rgba(0, 196, 140, 0.1);
+      border: 1px solid rgba(0, 196, 140, 0.3);
+      color: var(--green, #00C48C);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 20px;
+      letter-spacing: 0.05em;
+      transition: all 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 60px 24px 48px;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 300px;
+      background: radial-gradient(ellipse at center, rgba(245, 184, 0, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.4);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5.5vw, 56px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--slate);
+      max-width: 460px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    /* MODE TOGGLE */
+    --purple: #8B5CF6;
+
+    .mode-toggle {
+      display: flex;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 10px 6px;
+      border: none;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Inter', sans-serif;
+      background: none;
+      color: var(--slate);
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    .mode-btn.active-sell {
+      background: var(--green);
+      color: var(--navy);
+    }
+
+    .mode-btn.active-buy {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .mode-btn.active-gc {
+      background: #8B5CF6;
+      color: #fff;
+    }
+
+    /* GIFT CARD GRID */
+    .gc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .gc-btn {
+      background: var(--navy-light);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .gc-btn:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      background: rgba(139, 92, 246, 0.05);
+    }
+
+    .gc-btn.selected {
+      border-color: #8B5CF6;
+      background: rgba(139, 92, 246, 0.1);
+    }
+
+    .gc-icon {
+      font-size: 28px;
+    }
+
+    .gc-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .gc-sub {
+      font-size: 10px;
+      color: var(--slate);
+    }
+
+    /* GC ACTION TOGGLE */
+    .gc-action-toggle {
+      display: flex;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 20px;
+    }
+
+    .gc-action-btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      background: none;
+      color: var(--slate);
+    }
+
+    .gc-action-btn.active {
+      background: #8B5CF6;
+      color: #fff;
+    }
+
+    /* DENOMINATION GRID */
+    .denom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .denom-btn {
+      background: var(--navy-light);
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 10px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--slate);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .denom-btn:hover {
+      border-color: rgba(139, 92, 246, 0.4);
+      color: var(--off-white);
+    }
+
+    .denom-btn.selected {
+      border-color: #8B5CF6;
+      background: rgba(139, 92, 246, 0.1);
+      color: var(--off-white);
+    }
+
+    /* RATE REQUEST BOX */
+    .rate-request-box {
+      background: rgba(139, 92, 246, 0.07);
+      border: 1px solid rgba(139, 92, 246, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .rate-request-box .rr-icon {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .rate-request-box .rr-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .rate-request-box .rr-sub {
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    /* ECODE INPUT */
+    .ecode-field textarea {
+      width: 100%;
+      background: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+      min-height: 80px;
+      letter-spacing: 0.05em;
+    }
+
+    .ecode-field textarea:focus {
+      border-color: #8B5CF6;
+    }
+
+    .ecode-field textarea::placeholder {
+      color: var(--slate);
+      font-weight: 400;
+      letter-spacing: 0;
+      font-size: 13px;
+    }
+
+    /* MAIN WRAP */
+    .main-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    .trade-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 22px 28px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--navy-light);
+      transition: all 0.3s;
+    }
+
+    .step-dot.active {
+      background: var(--gold);
+      width: 22px;
+      border-radius: 4px;
+    }
+
+    .step-dot.done {
+      background: var(--green);
+    }
+
+    .card-body {
+      padding: 26px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.visible {
+      display: block;
+    }
+
+    /* CRYPTO GRID */
+    .field-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+
+    .crypto-btn {
+      background: var(--navy-light);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 13px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .crypto-btn:hover {
+      border-color: rgba(245, 184, 0, 0.4);
+      background: rgba(245, 184, 0, 0.05);
+    }
+
+    .crypto-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 184, 0, 0.08);
+    }
+
+    .crypto-icon {
+      font-size: 22px;
+    }
+
+    .crypto-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .crypto-rate-lbl {
+      font-size: 10px;
+      color: var(--slate);
+    }
+
+    /* CURRENCY SELECTOR */
+    .currency-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cur-tab {
+      background: var(--navy-light);
+      border: 1.5px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--slate);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .cur-tab:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .cur-tab.selected {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--off-white);
+    }
+
+    /* AMOUNT FIELDS */
+    .amount-field {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .amount-field input {
+      width: 100%;
+      background: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 15px 80px 15px 16px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--off-white);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: textfield;
+    }
+
+    .amount-field input:focus {
+      border-color: var(--gold);
+    }
+
+    .amount-field input::placeholder {
+      color: var(--slate);
+      font-weight: 400;
+      font-size: 16px;
+    }
+
+    .amount-suffix {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+    }
+
+    /* CONVERSION BOX */
+    .conversion-box {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 6px;
+    }
+
+    .conv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .conv-label {
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    .conv-value {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .conv-value.sell-color {
+      color: var(--green);
+    }
+
+    .conv-value.buy-color {
+      color: var(--blue);
+    }
+
+    .conv-note {
+      font-size: 10px;
+      color: var(--slate);
+      margin-top: 4px;
+    }
+
+    .fee-line {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .fee-line span {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    /* NETWORK SELECTOR */
+    .network-wrap {
+      margin-bottom: 20px;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .net-btn {
+      background: var(--navy-light);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .net-btn:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    .net-btn.selected {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .net-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .net-fee {
+      font-size: 11px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    .net-btn.selected .net-fee {
+      color: var(--blue);
+    }
+
+    /* PAYMENT DETAILS BOX (Buy) */
+    .payment-details-box {
+      background: var(--navy);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .pay-title {
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .pay-row:last-child {
+      border-bottom: none;
+    }
+
+    .pay-row .lbl {
+      color: var(--slate);
+    }
+
+    .pay-row .val {
+      font-weight: 700;
+    }
+
+    .copy-inline {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+    }
+
+    /* WALLET CARD (Sell) */
+    .wallet-card {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .wallet-coin {
+      font-size: 12px;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .wallet-addr {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      word-break: break-all;
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .copy-btn {
+      background: rgba(245, 184, 0, 0.1);
+      border: 1px solid rgba(245, 184, 0, 0.3);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .copy-btn:hover {
+      background: rgba(245, 184, 0, 0.2);
+    }
+
+    /* TIMER */
+    .timer-note {
+      background: rgba(255, 77, 109, 0.08);
+      border: 1px solid rgba(255, 77, 109, 0.2);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--red);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .countdown {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* PROOF UPLOAD */
+    .proof-area {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .proof-area:hover {
+      border-color: var(--gold);
+      background: rgba(245, 184, 0, 0.03);
+    }
+
+    .proof-area input[type=file] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .proof-icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .proof-text {
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    .proof-text strong {
+      color: var(--gold);
+    }
+
+    .proof-preview {
+      display: none;
+      font-size: 12px;
+      color: var(--green);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* INPUT GROUP */
+    .input-group {
+      margin-bottom: 14px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      background: var(--navy);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--off-white);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .input-group input::placeholder {
+      color: var(--slate);
+      font-weight: 400;
+    }
+
+    .input-group select {
+      cursor: pointer;
+    }
+
+    .input-group select option {
+      background: var(--navy-mid);
+    }
+
+    /* SUMMARY */
+    .summary-block {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 16px;
+      margin-bottom: 22px;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .summary-line:last-child {
+      border-bottom: none;
+    }
+
+    .summary-line .lbl {
+      color: var(--slate);
+    }
+
+    .summary-line .val {
+      font-weight: 600;
+    }
+
+    /* SUCCESS */
+    .success-wrap {
+      text-align: center;
+      padding: 8px 0 12px;
+    }
+
+    .success-icon {
+      width: 70px;
+      height: 70px;
+      background: rgba(0, 196, 140, 0.12);
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 18px;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .success-sub {
+      font-size: 13px;
+      color: var(--slate);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .ref-box {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ref-label {
+      font-size: 11px;
+      color: var(--slate);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ref-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .eta-box {
+      background: rgba(0, 196, 140, 0.07);
+      border: 1px solid rgba(0, 196, 140, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--green);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .eta-box a {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.2px;
+    }
+
+    .btn-primary.sell-btn {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-primary.sell-btn:hover {
+      background: #FFD040;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(245, 184, 0, 0.25);
+    }
+
+    .btn-primary.buy-btn {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary.buy-btn:hover {
+      background: #5B9CF6;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) !important;
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 18px;
+      font-family: 'Inter', sans-serif;
+      padding: 0;
+      transition: color 0.2s;
+    }
+
+    .btn-back:hover {
+      color: var(--off-white);
+    }
+
+    /* NETWORK SELECTOR */
+    .network-wrap {
+      margin-bottom: 20px;
+    }
+
+    .network-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .net-btn {
+      background: var(--navy-light);
+      border: 1.5px solid transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .net-btn:hover {
+      border-color: rgba(59, 130, 246, 0.4);
+    }
+
+    .net-btn.selected {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .net-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .net-fee {
+      font-size: 11px;
+      color: var(--slate);
+      margin-top: 2px;
+    }
+
+    .net-btn.selected .net-fee {
+      color: var(--blue);
+    }
+
+    /* FIELD ERROR */
+    .field-error {
+      font-size: 11px;
+      color: var(--red);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    /* TRUST + FOOTER */
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding: 28px 20px 14px;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--slate);
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.8;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+      }
+      nav {
+        padding: 14px 16px;
+        overflow: hidden;
+      }
+      .news-ticker-label {
+        margin-left: 12px;
+        padding: 4px 9px;
+        font-size: 9.5px;
+      }
+      .nav-right {
+        gap: 8px;
+      }
+      .hero {
+        padding: 44px 16px 36px;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .main-wrap {
+        padding: 0 14px 60px;
+      }
+      .card-body {
+        padding: 18px 16px;
+      }
+      .crypto-grid {
+        gap: 7px;
+      }
+      .trust-bar {
+        gap: 14px;
+        padding: 20px 16px;
+      }
+      .desktop-layout {
+        display: block !important;
+        width: 100%;
+        padding: 0;
+      }
+      .rates-panel {
+        display: none !important;
+      }
+      .denom-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* ── DESKTOP LAYOUT (1024px+) ── */
+    @media (min-width: 1024px) {
+
+      /* Nav */
+      nav {
+        padding: 20px 60px;
+      }
+      .logo { font-size: 26px; }
+
+      /* Hero */
+      .hero {
+        padding: 80px 40px 64px;
+      }
+      .hero h1 {
+        font-size: 68px;
+        letter-spacing: -3px;
+      }
+      .hero p {
+        font-size: 18px;
+        max-width: 560px;
+      }
+
+      /* Two-column layout */
+      .desktop-layout {
+        display: grid;
+        grid-template-columns: 500px 1fr;
+        gap: 32px;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px 80px;
+        align-items: start;
+      }
+
+      /* Trading card column */
+      .main-wrap {
+        max-width: none;
+        padding: 0;
+      }
+
+      /* Rates panel */
+      .rates-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: sticky;
+        top: 90px;
+      }
+
+      .rates-panel-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .rates-panel-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .rates-panel-title {
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: -0.2px;
+      }
+
+      .rates-live-dot {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      .rates-live-dot::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        background: var(--green);
+        border-radius: 50%;
+        animation: pulse 2s ease infinite;
+      }
+
+      .rate-row {
+        display: grid;
+        grid-template-columns: 36px 1fr 1fr 1fr;
+        align-items: center;
+        padding: 13px 20px;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.15s;
+        gap: 8px;
+      }
+
+      .rate-row:last-child { border-bottom: none; }
+      .rate-row:hover { background: rgba(255,255,255,0.02); }
+
+      .rate-coin-icon { font-size: 20px; }
+
+      .rate-coin-info { }
+      .rate-coin-name { font-size: 13px; font-weight: 800; }
+      .rate-coin-sym { font-size: 10px; color: var(--slate); margin-top: 1px; }
+
+      .rate-col { text-align: right; }
+      .rate-col-lbl { font-size: 9px; color: var(--slate); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+      .rate-col-val { font-size: 12px; font-weight: 700; }
+      .rate-col-val.buy-val { color: var(--blue); }
+      .rate-col-val.sell-val { color: var(--green); }
+      .rate-col-val.change-up { color: var(--green); }
+      .rate-col-val.change-dn { color: var(--red); }
+
+      /* Info card */
+      .info-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+
+      .info-card-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--slate);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+
+      .info-step {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 14px;
+        align-items: flex-start;
+      }
+      .info-step:last-child { margin-bottom: 0; }
+
+      .info-step-num {
+        width: 24px;
+        height: 24px;
+        background: rgba(245,184,0,0.12);
+        border: 1px solid rgba(245,184,0,0.25);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--gold);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .info-step-text {
+        font-size: 12px;
+        color: var(--slate);
+        line-height: 1.5;
+      }
+
+      .info-step-text strong { color: var(--off-white); }
+
+      /* Trust bar desktop */
+      .trust-bar {
+        gap: 28px;
+        padding: 24px 40px;
+        justify-content: flex-start;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+    }
+
+    /* Hide rates panel on mobile */
+    .rates-panel { display: none; }
+    @media (min-width: 1024px) {
+      .rates-panel { display: flex; }
+      .desktop-layout { display: grid; }
+    }
+    .desktop-layout { display: block; }
+
+  
+    /* ── FULLSCREEN MENU ── */
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; z-index: 10001; background: none !important; border: none !important; border-radius: 0 !important; padding: 6px; flex-shrink: 0; position: relative; -webkit-appearance: none; appearance: none; outline: none; box-shadow: none !important; }
+    .hamburger span { display: block; height: 2px; background: var(--off-white, #F8F9FC); border-radius: 2px; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); transform-origin: center; width: 24px; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .fullscreen-menu { position: fixed; inset: 0; background: #070F1E; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .fullscreen-menu.open { opacity: 1; pointer-events: all; }
+
+    /* Close X button — always visible on top */
+    .fs-close-btn { position: fixed; top: 20px; right: 20px; z-index: 10002; width: 44px; height: 44px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 18px; color: #fff; font-family: 'Inter', sans-serif; }
+    .fs-close-btn:hover { background: rgba(255,255,255,0.14); }
+    .fs-close-btn.visible { display: flex; }
+
+    .fs-links { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; padding: 0 32px; }
+
+    .fs-nav-item { display: flex; align-items: center; gap: 16px; padding: 14px 0; width: 100%; max-width: 320px; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .fs-nav-item:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(4) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(6) { transition-delay: 0.30s; opacity: 1; transform: translateY(0); }
+
+    .fs-num { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold, #F5B800); letter-spacing: 0.08em; width: 20px; text-align: right; flex-shrink: 0; }
+    .fs-nav-link { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; line-height: 1; flex: 1; }
+    .fs-nav-link:hover { color: #fff; }
+    .fs-nav-link.fs-active { color: #fff; }
+    .fs-arrow { font-size: 14px; color: rgba(255,255,255,0.15); flex-shrink: 0; transition: all 0.2s; }
+    .fs-nav-item:hover .fs-arrow { color: var(--gold, #F5B800); transform: translateX(4px); }
+
+    .fs-cta-wrap { margin-top: 32px; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s; }
+    .fullscreen-menu.open .fs-cta-wrap { opacity: 1; transform: translateY(0); }
+    .fs-nav-cta { background: var(--gold, #F5B800); color: #0A1628; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; padding: 14px 36px; border-radius: 10px; text-decoration: none; display: inline-block; transition: all 0.2s; letter-spacing: -0.2px; }
+    .fs-nav-cta:hover { background: #FFD040; }
+
+    .fs-bottom { position: fixed; bottom: 32px; font-size: 10px; color: rgba(255,255,255,0.15); font-family: 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s ease 0.35s; }
+    .fullscreen-menu.open .fs-bottom { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex !important; }
+      .nav-right, .nav-links { display: none !important; }
+      nav { justify-content: space-between; }
+      html, body { overflow-x: hidden; max-width: 100vw; }
+    }
+
+  
+    /* ── TRADE TRACKER ── */
+    .tracker-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 9000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+    .tracker-overlay.open { opacity: 1; pointer-events: all; }
+    .tracker-modal { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 24px 24px 0 0; width: 100%; max-width: 520px; padding: 28px; max-height: 90vh; overflow-y: auto; transform: translateY(40px); transition: transform 0.3s; }
+    .tracker-overlay.open .tracker-modal { transform: translateY(0); }
+    .tracker-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 20px; }
+    .tracker-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .tracker-title { font-size: 16px; font-weight: 800; }
+    .tracker-close { background: none; border: none; color: var(--slate); font-size: 20px; cursor: pointer; padding: 4px; }
+    .tracker-search { display: flex; gap: 10px; margin-bottom: 24px; }
+    .tracker-input { flex: 1; background: var(--navy); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 14px; font-weight: 600; color: var(--off-white); font-family: 'Inter', sans-serif; outline: none; letter-spacing: 0.04em; }
+    .tracker-input:focus { border-color: var(--blue); }
+    .tracker-input::placeholder { color: var(--slate); font-weight: 400; letter-spacing: 0; }
+    .tracker-btn { background: var(--blue); color: #fff; border: none; border-radius: var(--radius-sm); padding: 12px 18px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; white-space: nowrap; transition: all 0.2s; }
+    .tracker-btn:hover { background: #5B9CF6; }
+    .tracker-refresh { background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; font-weight: 700; color: var(--blue); cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .tracker-refresh:hover { background: rgba(59,130,246,0.18); }
+    .tracker-refresh.spinning { animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Status timeline */
+    .tracker-result { display: none; }
+    .tracker-result.show { display: block; }
+    .trade-ref-display { background: var(--navy); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .trade-ref-lbl { font-size: 11px; color: var(--slate); text-transform: uppercase; letter-spacing: 0.06em; }
+    .trade-ref-val { font-size: 15px; font-weight: 800; color: var(--gold); letter-spacing: 0.04em; }
+    .trade-type-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; }
+    .badge-sell { background: rgba(0,196,140,0.12); color: var(--green); border: 1px solid rgba(0,196,140,0.25); }
+    .badge-gc { background: rgba(139,92,246,0.12); color: #8B5CF6; border: 1px solid rgba(139,92,246,0.25); }
+
+    .timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 24px; }
+    .tl-item { display: flex; gap: 16px; position: relative; }
+    .tl-item:not(:last-child)::after { content: ''; position: absolute; left: 15px; top: 32px; bottom: -8px; width: 2px; background: var(--border); z-index: 0; }
+    .tl-item.done:not(:last-child)::after { background: var(--green); }
+    .tl-item.active:not(:last-child)::after { background: linear-gradient(to bottom, var(--blue), var(--border)); }
+    .tl-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; z-index: 1; margin-bottom: 24px; transition: all 0.4s; }
+    .tl-item.pending .tl-dot { background: var(--navy-light); border: 2px solid var(--border); }
+    .tl-item.active .tl-dot { background: rgba(59,130,246,0.15); border: 2px solid var(--blue); animation: tlPulse 2s ease infinite; }
+    .tl-item.done .tl-dot { background: rgba(0,196,140,0.15); border: 2px solid var(--green); }
+    @keyframes tlPulse { 0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,0.4)} 50%{box-shadow:0 0 0 8px rgba(59,130,246,0)} }
+    .tl-content { padding-top: 4px; padding-bottom: 20px; }
+    .tl-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .tl-item.pending .tl-title { color: var(--slate); }
+    .tl-item.active .tl-title { color: var(--blue); }
+    .tl-item.done .tl-title { color: var(--off-white); }
+    .tl-desc { font-size: 12px; color: var(--slate); line-height: 1.5; }
+    .tl-time { font-size: 10px; color: var(--slate); margin-top: 3px; opacity: 0.6; }
+    .tl-item.active .tl-desc { color: rgba(255,255,255,0.5); }
+
+    .auto-refresh-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: rgba(59,130,246,0.05); border: 1px solid rgba(59,130,246,0.12); border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: var(--slate); }
+    .auto-refresh-countdown { color: var(--blue); font-weight: 700; }
+
+    /* Confetti canvas */
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 9999; }
+
+    /* Success complete state */
+    .tracker-complete { text-align: center; padding: 16px 0; }
+    .tracker-complete-icon { font-size: 56px; margin-bottom: 12px; animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+    .tracker-complete-title { font-size: 22px; font-weight: 900; color: var(--green); margin-bottom: 8px; }
+    .tracker-complete-sub { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+    .tracker-not-found { text-align: center; padding: 24px 0; }
+    .tracker-not-found-icon { font-size: 36px; margin-bottom: 12px; }
+    .tracker-not-found-text { font-size: 14px; color: var(--slate); }
+
+    @media (min-width: 1024px) {
+      .tracker-overlay { align-items: center; }
+      .tracker-modal { border-radius: 20px; }
+    }
+
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+<button class="fs-close-btn" id="fsCloseBtn" onclick="closeMenu()">✕</button>
+<div class="fullscreen-menu" id="fsMenu">
+  <div class="fs-links">
+    <div class="fs-nav-item"><span class="fs-num">01</span><a href="exchange.html" class="fs-nav-link fs-active" onclick="closeMenu()">Exchange</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">02</span><a href="academy.html" class="fs-nav-link" onclick="closeMenu()">Academy</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">03</span><a href="invest.html" class="fs-nav-link" onclick="closeMenu()">Invest</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">04</span><a href="logistics.html" class="fs-nav-link" onclick="closeMenu()">Logistics</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">05</span><a href="foundation.html" class="fs-nav-link" onclick="closeMenu()">Foundation</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">06</span><a href="energy.html" class="fs-nav-link" onclick="closeMenu()">Energies</a><span class="fs-arrow">→</span></div>
+  </div>
+  <div class="fs-cta-wrap"><a href="exchange.html" class="fs-nav-cta" onclick="closeMenu()">Start Trading →</a></div>
+  <div class="fs-bottom">bSiHub · All Rights Reserved</div>
+</div>
+
+<div class="news-ticker-bar">
+  <div class="news-ticker-label"><span class="pulse-dot"></span>MARKET WATCH</div>
+  <div class="news-ticker-track" id="newsTickerTrack"></div>
+</div>
+
+  <nav>
+    <a href="exchange.html" class="logo">bSi<span>Finance</span></a>
+    <div class="nav-right">
+      <a href="academy.html" style="color:var(--slate);font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:8px;transition:all 0.2s" onmouseover="this.style.color='var(--off-white)'" onmouseout="this.style.color='var(--slate)'">Academy</a>
+      <a href="invest.html" style="color:var(--slate);font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:8px;transition:all 0.2s" onmouseover="this.style.color='var(--off-white)'" onmouseout="this.style.color='var(--slate)'">Invest</a>
+      <a href="logistics.html" style="color:var(--slate);font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:8px;transition:all 0.2s" onmouseover="this.style.color='var(--off-white)'" onmouseout="this.style.color='var(--slate)'">Logistics</a>
+      <a href="energy.html" style="color:var(--slate);font-size:13px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:8px;transition:all 0.2s" onmouseover="this.style.color='var(--off-white)'" onmouseout="this.style.color='var(--slate)'">Energies</a>
+    <span class="nav-badge" id="navBadge">LIVE RATES</span>
+    </div>
+  <button class="hamburger light-bars" id="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Instant OTC · No Delays</div>
+    <h1>Buy & Sell Crypto.<br><em>Your Way.</em></h1>
+    <p>Sell crypto and receive Naira directly. Buy crypto with Naira — fast, transparent, no hidden charges.</p>
+  </section>
+
+  <div class="desktop-layout">
+    <div class="main-wrap">
+      <div class="trade-card">
+      <div class="card-header">
+        <span class="card-title" id="cardTitle">What would you like to do?</span>
+        <div class="step-dots">
+          <div class="step-dot active" id="dot0"></div>
+          <div class="step-dot" id="dot1"></div>
+          <div class="step-dot" id="dot2"></div>
+          <div class="step-dot" id="dot3"></div>
+        </div>
+      </div>
+      <div class="card-body">
+
+        <!-- ═══ STEP 1 ═══ -->
+        <div class="step visible" id="step1">
+          <div class="mode-toggle">
+            <button class="mode-btn active-sell" id="modeS" onclick="setMode('sell')">💰 Sell Crypto</button>
+            <button class="mode-btn" id="modeB" onclick="setMode('buy')">🛒 Buy Crypto</button>
+            <button class="mode-btn" id="modeG" onclick="setMode('gc')">🎁 Gift Cards</button>
+          </div>
+
+          <!-- CRYPTO UI (sell/buy) -->
+          <div id="cryptoUI">
+            <div class="field-label">Select coin</div>
+            <div class="crypto-grid" id="cryptoGrid"></div>
+
+            <!-- BUY: currency + network -->
+            <div id="buyCurWrap" style="display:none">
+              <div class="field-label">Pay with</div>
+              <div class="currency-tabs" id="currencyTabs">
+                <button class="cur-tab selected" onclick="setCurrency('NGN',this)">₦ NGN</button>
+              </div>
+              <div class="network-wrap" id="networkWrap" style="display:none">
+                <div class="field-label">Select network</div>
+                <div class="network-grid" id="networkGrid"></div>
+                <div class="field-error" id="networkError">Please select a network</div>
+              </div>
+            </div>
+
+            <div class="field-label" id="amtLabel">Amount to sell</div>
+            <div class="amount-field">
+              <input type="number" id="amountInput" placeholder="0.00" min="0" step="any">
+              <span class="amount-suffix" id="amountSuffix">USDT</span>
+            </div>
+            <div class="field-error" id="cryptoError">Please select a coin first</div>
+            <div class="field-error" id="amountError">Please enter a valid amount greater than 0</div>
+
+            <div class="conversion-box" id="convBox">
+              <div class="conv-row">
+                <div class="conv-label" id="convLabel">You will receive (estimated)</div>
+                <div class="conv-value sell-color" id="convValue">—</div>
+              </div>
+              <div class="conv-note" id="convNote">Select a coin and enter an amount</div>
+              <div class="fee-line" id="feeLine" style="display:none">
+                Network fee: <span id="feeAmt">—</span>
+              </div>
+            </div>
+
+            <button class="btn-primary sell-btn" id="step1Btn" onclick="goStep2()">Continue →</button>
+          </div>
+
+          <!-- GIFT CARD UI -->
+          <div id="gcUI" style="display:none">
+            <!-- Sell or Buy toggle -->
+            <div class="gc-action-toggle">
+              <button class="gc-action-btn active" id="gcSellBtn" onclick="setGcAction('sell',this)">💸 Sell Gift
+                Card</button>
+              <button class="gc-action-btn" id="gcBuyBtn" onclick="setGcAction('buy',this)">🛍 Buy Gift Card</button>
+            </div>
+
+            <div class="field-label">Select gift card</div>
+            <div class="gc-grid" id="gcGrid"></div>
+            <div class="field-error" id="gcCardError">Please select a gift card</div>
+
+            <!-- Denomination -->
+            <div id="gcDenomWrap" style="display:none">
+              <div class="field-label">Select denomination</div>
+              <div class="denom-grid" id="denomGrid"></div>
+              <div class="field-label" style="margin-top:10px">Or enter custom amount ($)</div>
+              <div class="amount-field" style="margin-bottom:8px">
+                <input type="number" id="gcCustomAmt" placeholder="e.g. 150" min="1" step="1" oninput="onGcCustomAmt()">
+                <span class="amount-suffix" style="color:#8B5CF6">USD</span>
+              </div>
+              <div class="field-error" id="gcDenomError">Please select or enter a denomination</div>
+
+              <div class="rate-request-box">
+                <div class="rr-icon">💬</div>
+                <div class="rr-title">Rate on Request</div>
+                <div class="rr-sub">Submit your trade — we'll WhatsApp you a Naira rate within minutes based on the
+                  current market.</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="gcStep1Btn" style="background:#8B5CF6;color:#fff"
+              onclick="gcGoStep2()">Continue →</button>
+          </div>
+        </div>
+
+        <!-- ═══ STEP 2: Details ═══ -->
+        <div class="step" id="step2">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+
+          <!-- SELL: bank details -->
+          <div id="sellDetailsWrap">
+            <div class="field-label">Your bank details</div>
+            <div class="input-group"><input type="text" id="fullName" placeholder="Full name (as on account)">
+              <div class="field-error" id="nameError">Required</div>
+            </div>
+            <div class="input-group">
+              <select id="bankName">
+                <option value="">— Select your bank —</option>
+                <option>Access Bank</option>
+                <option>First Bank</option>
+                <option>GTBank</option>
+                <option>Zenith Bank</option>
+                <option>UBA</option>
+                <option>Opay</option>
+                <option>Kuda Bank</option>
+                <option>Moniepoint</option>
+                <option>Palmpay</option>
+                <option>FCMB</option>
+                <option>Fidelity Bank</option>
+                <option>Union Bank</option>
+                <option>Stanbic IBTC</option>
+                <option>Sterling Bank</option>
+                <option>Wema Bank</option>
+                <option>Other</option>
+              </select>
+              <div class="field-error" id="bankError">Required</div>
+            </div>
+            <div class="input-group"><input type="text" id="accountNum" placeholder="10-digit account number"
+                maxlength="10" inputmode="numeric">
+              <div class="field-error" id="accError">Enter a valid 10-digit number</div>
+            </div>
+            <div class="input-group"><input type="tel" id="phoneNum" placeholder="Phone number (WhatsApp preferred)">
+              <div class="field-error" id="phoneError">Required</div>
+            </div>
+          </div>
+
+          <!-- BUY: client contact -->
+          <div id="buyDetailsWrap" style="display:none">
+            <div class="field-label">Your contact details</div>
+            <div class="input-group"><input type="text" id="buyName" placeholder="Full name">
+              <div class="field-error" id="buyNameError">Required</div>
+            </div>
+            <div class="input-group"><input type="tel" id="buyPhone" placeholder="Phone / WhatsApp number">
+              <div class="field-error" id="buyPhoneError">Required</div>
+            </div>
+            <div class="input-group"><input type="text" id="buyWallet"
+                placeholder="Your wallet address to receive crypto">
+              <div class="field-error" id="buyWalletError">Required</div>
+            </div>
+            <div class="field-label" style="margin-top:4px">Payment instructions will follow on next screen</div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-line"><span class="lbl" id="s1lbl">Selling</span><span class="val" id="sum1">—</span>
+            </div>
+            <div class="summary-line"><span class="lbl" id="s2lbl">You receive</span><span class="val" id="sum2"
+                style="color:var(--green)">—</span></div>
+            <div class="summary-line" id="feeRow" style="display:none"><span class="lbl">Network fee</span><span
+                class="val" style="color:var(--red)" id="sum3fee">—</span></div>
+            <div class="summary-line"><span class="lbl">Rate</span><span class="val" id="sum3">—</span></div>
+          </div>
+
+          <button class="btn-primary sell-btn" id="step2Btn" onclick="goStep3()">Confirm →</button>
+        </div>
+
+        <!-- ═══ STEP 3: Send/Pay ═══ -->
+        <div class="step" id="step3">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+
+          <!-- SELL: send crypto to wallet -->
+          <div id="sellSendWrap">
+            <div class="timer-note">⏱ Address reserved for <span class="countdown" id="countdown">30:00</span>. Send the
+              exact amount only.</div>
+            <div class="wallet-card">
+              <div class="wallet-coin" id="walletCoin">Send USDT (TRC-20)</div>
+              <!-- QR CODE -->
+              <div id="walletQR" style="display:flex;justify-content:center;margin:14px 0 10px"></div>
+              <div class="wallet-addr" id="walletAddr">—</div>
+              <button class="copy-btn" onclick="copyWallet()">📋 Copy Address</button>
+            </div>
+          </div>
+
+          <!-- BUY: pay us -->
+          <div id="buyPayWrap" style="display:none">
+            <div class="timer-note">⏱ Rate locked for <span class="countdown" id="countdown2">30:00</span>. Complete
+              payment before expiry.</div>
+            <div class="payment-details-box" id="paymentDetailsBox">
+              <div class="pay-title" id="payTitle">Payment Details</div>
+              <!-- filled by JS -->
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-line"><span class="lbl" id="s4lbl">Send exactly</span><span class="val"
+                id="sum4">—</span></div>
+            <div class="summary-line"><span class="lbl">Network / Method</span><span class="val" id="sum5">—</span>
+            </div>
+            <div class="summary-line"><span class="lbl" id="s6lbl">Receiving</span><span class="val" id="sum6">—</span>
+            </div>
+            <div class="summary-line"><span class="lbl" id="s7lbl">Payout</span><span class="val" id="sum7"
+                style="color:var(--green)">—</span></div>
+          </div>
+
+          <div class="field-label">Upload proof of payment</div>
+          <div class="proof-area">
+            <input type="file" id="proofFile" accept="image/*,.pdf" onchange="handleProof(this)">
+            <div class="proof-icon">📸</div>
+            <div class="proof-text">Tap to upload screenshot or receipt<br><strong>JPG, PNG or PDF</strong></div>
+            <div class="proof-preview" id="proofPreview"></div>
+          </div>
+          <div class="field-error" id="proofError">Please upload proof of payment</div>
+
+          <button class="btn-primary sell-btn" id="step3Btn" onclick="goStep4()">I've Sent Payment ✓</button>
+        </div>
+
+        <!-- ═══ STEP 4: Success ═══ -->
+        <div class="step" id="step4">
+          <div class="success-wrap">
+            <div class="success-icon">✓</div>
+            <div class="success-title" id="successTitle">Order Submitted!</div>
+            <div class="success-sub" id="successSub">Your trade has been received. We're verifying your payment now and
+              will process it shortly.</div>
+            <div class="ref-box">
+              <div>
+                <div class="ref-label">Reference number</div>
+                <div class="ref-num" id="refNum">BSI-000000</div>
+              </div>
+              <button class="copy-btn" id="refCopyBtn" onclick="copyRef()">Copy</button>
+            </div>
+            <div class="summary-block">
+              <div class="summary-line"><span class="lbl" id="f1lbl">Coin</span><span class="val" id="fin1">—</span>
+              </div>
+              <div class="summary-line"><span class="lbl" id="f2lbl">Payout</span><span class="val"
+                  style="color:var(--green)" id="fin2">—</span></div>
+              <div class="summary-line"><span class="lbl" id="f3lbl">Bank / Wallet</span><span class="val"
+                  id="fin3">—</span></div>
+              <div class="summary-line"><span class="lbl">Reference</span><span class="val" id="fin4">—</span></div>
+            </div>
+            <div class="eta-box">⚡ Typical processing: <strong>5–20 minutes</strong> after confirmation.<br>Questions?
+              <a href="https://wa.me/2348140384773">WhatsApp us</a></div>
+            <button class="btn-primary" style="background:var(--blue);color:#fff;margin-top:16px;width:100%;border:none;border-radius:var(--radius-sm);padding:14px;font-size:14px;font-weight:800;cursor:pointer;font-family:Inter,sans-serif" onclick="openTracker(tradeData.ref)">📡 Track My Trade</button>
+            <button class="btn-primary sell-btn" style="margin-top:10px" id="startOverBtn" onclick="startOver()">Make
+              Another Trade</button>
+          </div>
+        </div>
+
+        <!-- ═══ GC STEP 2: Contact details ═══ -->
+        <div class="step" id="gcStep2">
+          <button class="btn-back" onclick="gcGoStep(1)">← Back</button>
+          <div class="field-label">Your details</div>
+          <div class="input-group"><input type="text" id="gcName" placeholder="Full name">
+            <div class="field-error" id="gcNameError">Required</div>
+          </div>
+          <div class="input-group"><input type="tel" id="gcPhone"
+              placeholder="WhatsApp number (we'll send your rate here)">
+            <div class="field-error" id="gcPhoneError">Required</div>
+          </div>
+
+          <!-- Sell GC: bank details for payout -->
+          <div id="gcSellBankWrap">
+            <div class="field-label" style="margin-top:4px">Bank details for Naira payout</div>
+            <div class="input-group">
+              <select id="gcBank">
+                <option value="">— Select your bank —</option>
+                <option>Access Bank</option>
+                <option>First Bank</option>
+                <option>GTBank</option>
+                <option>Zenith Bank</option>
+                <option>UBA</option>
+                <option>Opay</option>
+                <option>Kuda Bank</option>
+                <option>Moniepoint</option>
+                <option>Palmpay</option>
+                <option>FCMB</option>
+                <option>Fidelity Bank</option>
+                <option>Union Bank</option>
+                <option>Stanbic IBTC</option>
+                <option>Sterling Bank</option>
+                <option>Wema Bank</option>
+                <option>Other</option>
+              </select>
+              <div class="field-error" id="gcBankError">Required</div>
+            </div>
+            <div class="input-group"><input type="text" id="gcAccNum" placeholder="10-digit account number"
+                maxlength="10" inputmode="numeric">
+              <div class="field-error" id="gcAccError">Enter a valid 10-digit number</div>
+            </div>
+          </div>
+
+          <!-- Buy GC: delivery preference -->
+          <div id="gcBuyDelivWrap" style="display:none">
+            <div class="field-label" style="margin-top:4px">How to receive ecode</div>
+            <div class="input-group">
+              <select id="gcDelivery">
+                <option value="whatsapp">WhatsApp (recommended)</option>
+                <option value="email">Email</option>
+              </select>
+            </div>
+            <div class="input-group" id="gcEmailWrap" style="display:none">
+              <input type="email" id="gcEmail" placeholder="Your email address">
+            </div>
+          </div>
+
+          <div class="summary-block">
+            <div class="summary-line"><span class="lbl">Card</span><span class="val" id="gcSum1">—</span></div>
+            <div class="summary-line"><span class="lbl">Action</span><span class="val" id="gcSum2">—</span></div>
+            <div class="summary-line"><span class="lbl">Denomination</span><span class="val" id="gcSum3">—</span></div>
+            <div class="summary-line"><span class="lbl">Rate</span><span class="val" style="color:#8B5CF6">Rate on
+                Request</span></div>
+          </div>
+
+          <button class="btn-primary" style="background:#8B5CF6;color:#fff" id="gcStep2Btn"
+            onclick="gcGoStep3()">Continue →</button>
+        </div>
+
+        <!-- ═══ GC STEP 3: Ecode / Payment ═══ -->
+        <div class="step" id="gcStep3">
+          <button class="btn-back" onclick="gcGoStep(2)">← Back</button>
+
+          <!-- Sell: paste ecode + upload screenshot -->
+          <div id="gcSellCodeWrap">
+            <div class="rate-request-box" style="margin-bottom:18px">
+              <div class="rr-icon">⏳</div>
+              <div class="rr-title">We'll WhatsApp your rate</div>
+              <div class="rr-sub">Submit now — we'll message <strong id="gcPhoneDisplay">you</strong> with a Naira offer
+                within minutes. Only send the ecode after accepting the rate.</div>
+            </div>
+            <div class="field-label">Paste ecode / redemption code</div>
+            <div class="ecode-field" style="margin-bottom:14px">
+              <textarea id="ecodeInput"
+                placeholder="Paste your full gift card code here e.g. XXXX-XXXX-XXXX-XXXX"></textarea>
+            </div>
+            <div class="field-error" id="ecodeError">Please paste your ecode</div>
+            <div class="field-label">Upload card screenshot (front & back)</div>
+            <div class="proof-area">
+              <input type="file" id="gcProofFile" accept="image/*,.pdf" onchange="handleGcProof(this)">
+              <div class="proof-icon">🎴</div>
+              <div class="proof-text">Tap to upload card image or screenshot<br><strong>JPG or PNG</strong></div>
+              <div class="proof-preview" id="gcProofPreview"></div>
+            </div>
+            <div class="field-error" id="gcProofError">Please upload a screenshot of the card</div>
+          </div>
+
+          <!-- Buy: payment instructions -->
+          <div id="gcBuyPayWrap" style="display:none">
+            <div class="rate-request-box" style="margin-bottom:18px">
+              <div class="rr-icon">💬</div>
+              <div class="rr-title">Rate Confirmation via WhatsApp</div>
+              <div class="rr-sub">We'll WhatsApp <strong id="gcPhoneDisplay2">you</strong> with the Naira price and
+                payment details. Once you pay, we send the ecode instantly.</div>
+            </div>
+            <div class="field-label">Upload proof of payment (after we confirm price)</div>
+            <div class="proof-area">
+              <input type="file" id="gcBuyProofFile" accept="image/*,.pdf" onchange="handleGcBuyProof(this)">
+              <div class="proof-icon">📸</div>
+              <div class="proof-text">Tap to upload payment screenshot<br><strong>JPG, PNG or PDF</strong></div>
+              <div class="proof-preview" id="gcBuyProofPreview"></div>
+            </div>
+            <div class="field-error" id="gcBuyProofError">Please upload payment proof</div>
+          </div>
+
+          <button class="btn-primary" style="background:#8B5CF6;color:#fff" id="gcStep3Btn" onclick="gcGoStep4()">Submit
+            Trade →</button>
+        </div>
+
+        <!-- ═══ GC STEP 4: Success ═══ -->
+        <div class="step" id="gcStep4">
+          <div class="success-wrap">
+            <div class="success-icon">🎁</div>
+            <div class="success-title" id="gcSuccessTitle">Trade Submitted!</div>
+            <div class="success-sub" id="gcSuccessSub">We've received your gift card trade. Expect a WhatsApp message
+              with your rate shortly.</div>
+            <div class="ref-box">
+              <div>
+                <div class="ref-label">Reference number</div>
+                <div class="ref-num" id="gcRefNum">BSI-GC-000000</div>
+              </div>
+              <button class="copy-btn" id="gcRefCopyBtn" onclick="copyGcRef()">Copy</button>
+            </div>
+            <div class="summary-block">
+              <div class="summary-line"><span class="lbl">Card</span><span class="val" id="gcFin1">—</span></div>
+              <div class="summary-line"><span class="lbl">Action</span><span class="val" id="gcFin2">—</span></div>
+              <div class="summary-line"><span class="lbl">Denomination</span><span class="val" id="gcFin3">—</span>
+              </div>
+              <div class="summary-line"><span class="lbl">WhatsApp</span><span class="val" id="gcFin4">—</span></div>
+            </div>
+            <div class="eta-box"
+              style="background:rgba(139,92,246,0.07);border-color:rgba(139,92,246,0.25);color:#8B5CF6">
+              💬 Rate will be sent to your WhatsApp within <strong>5–10 minutes</strong>.<br>
+              Questions? <a href="https://wa.me/2348140384773" style="color:var(--gold)">WhatsApp us directly</a>
+            </div>
+            <button class="btn-primary" style="background:var(--blue);color:#fff;margin-top:16px;width:100%;border:none;border-radius:var(--radius-sm);padding:14px;font-size:14px;font-weight:800;cursor:pointer;font-family:Inter,sans-serif" onclick="openTracker(gcData.ref)">📡 Track My Trade</button>
+            <button class="btn-primary" style="background:#8B5CF6;color:#fff;margin-top:10px;width:100%;border:none;border-radius:var(--radius-sm);padding:14px;font-size:14px;font-weight:800;cursor:pointer;font-family:Inter,sans-serif" onclick="startOver()">Make Another Trade</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="trust-bar">
+      <div class="trust-item">🔒 SSL Secured</div>
+      <div class="trust-item">⚡ 5–20 Min Processing</div>
+      <div class="trust-item">🇳🇬 Naira Direct</div>
+      <div class="trust-item">💬 WhatsApp Support</div>
+      <div class="trust-item">🌍 Multi-Currency</div>
+    </div>
+  </div>
+
+    <!-- RATES PANEL (desktop only) -->
+    <div class="rates-panel" id="ratesPanel">
+
+      <!-- Live rates table -->
+      <div class="rates-panel-card">
+        <div class="rates-panel-header">
+          <span class="rates-panel-title">Live Market Rates</span>
+          <span class="rates-live-dot">Live</span>
+        </div>
+        <!-- Header row -->
+        <div class="rate-row" style="padding:8px 20px;background:rgba(255,255,255,0.02)">
+          <div></div>
+          <div class="rate-coin-info" style="font-size:10px;color:var(--slate);font-weight:700;letter-spacing:0.06em;text-transform:uppercase">Coin</div>
+          <div class="rate-col"><div class="rate-col-lbl">Buy (NGN)</div></div>
+          <div class="rate-col"><div class="rate-col-lbl">Sell (NGN)</div></div>
+        </div>
+        <div id="ratesPanelRows"></div>
+      </div>
+
+      <!-- How it works -->
+      <div class="info-card">
+        <div class="info-card-title">How it works</div>
+        <div class="info-step">
+          <div class="info-step-num">1</div>
+          <div class="info-step-text"><strong>Select your trade</strong> — Buy, Sell crypto or Gift Cards</div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">2</div>
+          <div class="info-step-text"><strong>Enter amount</strong> — see your exact Naira payout instantly</div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">3</div>
+          <div class="info-step-text"><strong>Provide details</strong> — bank account or wallet address</div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">4</div>
+          <div class="info-step-text"><strong>Send & upload proof</strong> — screenshot of your transfer</div>
+        </div>
+        <div class="info-step">
+          <div class="info-step-num">5</div>
+          <div class="info-step-text"><strong>Get paid</strong> — Naira hits your bank in 5–20 minutes</div>
+        </div>
+      </div>
+
+      <!-- Contact card -->
+      <div class="info-card" style="background:rgba(245,184,0,0.04);border-color:rgba(245,184,0,0.15)">
+        <div class="info-card-title" style="color:var(--gold)">Need help?</div>
+        <div style="font-size:13px;color:var(--slate);line-height:1.6;margin-bottom:14px">
+          Our team is available during market hours. Message us directly on WhatsApp for any trade enquiries.
+        </div>
+        <a href="https://wa.me/2348140384773" target="_blank"
+          style="display:flex;align-items:center;gap:8px;background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.25);border-radius:8px;padding:10px 14px;text-decoration:none;font-size:13px;font-weight:700;color:#25D366;transition:all 0.2s"
+          onmouseover="this.style.background='rgba(37,211,102,0.18)'"
+          onmouseout="this.style.background='rgba(37,211,102,0.1)'">
+          <span style="font-size:18px">💬</span> Chat on WhatsApp
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    © 2026 bSiFinance · A division of <a href="index.html" style="color:var(--slate)">bSiHub</a> · <a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a><br>
+    P2P OTC trading platform. Rates update every few seconds. Trade responsibly.
+  </footer>
+
+  <script>
+    // ══════════════════════════════════════
+    //  CONFIG — UPDATE THESE
+    // ══════════════════════════════════════
+    const WHATSAPP_NUMBER = '2348140384773'; // your WA number
+
+    // Payment accounts (Buy side)
+    const PAYMENT_ACCOUNTS = {
+      NGN: {
+        label: 'Nigerian Bank Transfer', details: [
+          ['Bank', 'KUDA Bank'],
+          ['Account Name', 'Tevasda Industries'],
+          ['Account Number', '3000649071'],
+        ]
+      },
+    };
+
+    // FX rates to NGN
+    const FX_TO_NGN = { NGN: 1 };
+    const FX_SYMBOLS = { NGN: '₦' };
+
+    // Breaking market news headlines for the ticker.
+    // NOTE: these are placeholder/sample headlines — swap in real,
+    // current headlines before this goes live (manually, or wired
+    // up to a news source later).
+    const NEWS_HEADLINES = [
+      'Naira liquidity in the P2P market stays active this week',
+      'Fed rate decisions continue to ripple through global markets',
+      'Inflation data keeps investors watching central bank moves',
+      'Oil prices shift as global demand outlook stays uncertain',
+      'Bitcoin holds above key support as traders watch macro data',
+      'Forex markets stay volatile amid shifting risk sentiment',
+      'Emerging market currencies under pressure from a strong dollar',
+      'Stablecoin regulation remains a hot topic across major markets',
+    ];
+
+    // Crypto market rates (NGN), sell wallet/network, buy networks with fees
+    const COINS = {
+      USDT: {
+        icon: '💵', rate: 1650, change: '+0.3%', dir: 'up',
+        sellNetwork: 'TRC-20', sellWallet: 'TWVocawJR6xhi94aEeJ92DsnT7y8VhmcFn',
+        networks: [
+          { name: 'TRC-20', fee: 1.00 },
+          { name: 'BEP-20', fee: 0.50 },
+          { name: 'ERC-20', fee: 8.00 },
+          { name: 'Polygon', fee: 0.10 },
+        ]
+      },
+      BTC: {
+        icon: '₿', rate: 108000000, change: '+1.2%', dir: 'up',
+        sellNetwork: 'Bitcoin', sellWallet: '3AKMJy7vS63gBCMbUBngRtCrvXJXRrZcQo',
+        networks: [
+          { name: 'Bitcoin', fee: 3.00 },
+          { name: 'Lightning', fee: 0.01 },
+          { name: 'BEP-20', fee: 0.50 },
+          { name: 'Liquid', fee: 0.10 },
+        ]
+      },
+      ETH: {
+        icon: 'Ξ', rate: 5800000, change: '-0.5%', dir: 'dn',
+        sellNetwork: 'ERC-20', sellWallet: '0x6a9c5a4b3e36ddc2512e38495f221c044737c0b3',
+        networks: [
+          { name: 'ERC-20', fee: 8.00 },
+          { name: 'BEP-20', fee: 0.50 },
+          { name: 'Arbitrum', fee: 0.20 },
+          { name: 'Optimism', fee: 0.15 },
+        ]
+      },
+      BNB: {
+        icon: '🔶', rate: 980000, change: '+0.8%', dir: 'up',
+        sellNetwork: 'BEP-20', sellWallet: '0x6a9c5a4b3e36ddc2512e38495f221c044737c0b3',
+        networks: [
+          { name: 'BEP-20', fee: 0.50 },
+          { name: 'BSC', fee: 0.30 },
+          { name: 'ERC-20', fee: 8.00 },
+          { name: 'Avalanche', fee: 0.40 },
+        ]
+      },
+      SOL: {
+        icon: '◎', rate: 240000, change: '+2.1%', dir: 'up',
+        sellNetwork: 'Solana', sellWallet: '6zJTxbRPAdABraUUoMYYVF63fkfX7PpPBrBxmg5LTFc6',
+        networks: [
+          { name: 'Solana', fee: 0.01 },
+          { name: 'BEP-20', fee: 0.50 },
+          { name: 'ERC-20', fee: 8.00 },
+          { name: 'Wormhole', fee: 0.20 },
+        ]
+      },
+      XRP: {
+        icon: '✕', rate: 2850, change: '-0.2%', dir: 'dn',
+        sellNetwork: 'XRP Ledger', sellWallet: 'rs2dgzYeqYqsk8bvkQR5YPyqsXYcA24MP2,memo:707392',
+        networks: [
+          { name: 'XRP Ledger', fee: 0.30 },
+          { name: 'BEP-20', fee: 0.50 },
+          { name: 'ERC-20', fee: 8.00 },
+          { name: 'Algorand', fee: 0.20 },
+        ]
+      },
+    };
+
+    // Margins derived from real USDT desk pricing: buy crypto from clients
+    // at ₦35 below the ₦1,650 USDT rate, sell to clients at ₦20 above it.
+    // Converted to percentages so the same margin applies consistently
+    // across every coin, regardless of its price magnitude.
+    const SELL_MARGIN = 35 / 1650;  // 2.1212% — platform buys from client (client sells) at a discount
+    const BUY_MARGIN  = 20 / 1650;  // 1.2121% — platform sells to client (client buys) at a premium
+    // Total spread: 3.33%
+
+    // Gift card config
+    const GIFT_CARDS = {
+      amazon: { name: 'Amazon', icon: '📦', sub: 'US · UK · DE · CA', denoms: [25, 50, 100, 200, 500] },
+      itunes: { name: 'iTunes/Apple', icon: '🍎', sub: 'US · UK · EU · AU', denoms: [15, 25, 50, 100, 200] },
+      razer: { name: 'Razer Gold', icon: '🎮', sub: 'Global · US · MY', denoms: [10, 25, 50, 100, 200] },
+      netflix: { name: 'Netflix', icon: '🎬', sub: 'US · UK · NG · Other', denoms: [15, 25, 50, 100] },
+    };
+
+    // ══════════════════════════════════════
+    //  STATE
+    // ══════════════════════════════════════
+    let mode = 'sell';
+    let selectedCoin = null;
+    let selectedNetwork = null;
+    let selectedCurrency = 'NGN';
+    let tradeData = {};
+    let countdownInterval = null;
+
+    // GC state
+    let gcAction = 'sell';      // 'sell' | 'buy'
+    let selectedGcCard = null;  // key in GIFT_CARDS
+    let selectedDenom = null;   // number
+    let gcData = {};
+
+    // ══════════════════════════════════════
+    //  RATE HELPERS
+    // ══════════════════════════════════════
+    function sellRate(sym) { return Math.round(COINS[sym].rate * (1 - SELL_MARGIN)); }
+    function buyRate(sym) { return Math.round(COINS[sym].rate * (1 + BUY_MARGIN)); }
+
+    function feeInUSD(sym) {
+      // Buy mode: use selected network fee; sell mode: use first network fee
+      if (selectedNetwork) return selectedNetwork.fee;
+      return COINS[sym].networks[0].fee;
+    }
+
+    function feeInCurrency(sym, cur) {
+      return feeInUSD(sym) * FX_TO_NGN['USD'] / FX_TO_NGN[cur];
+    }
+
+    function fmtCur(amount, cur, decimals) {
+      const sym = FX_SYMBOLS[cur];
+      const d = decimals !== undefined ? decimals : (cur === 'NGN' ? 0 : 2);
+      return sym + amount.toLocaleString('en-NG', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+
+    // ══════════════════════════════════════
+    //  CRYPTO GRID
+    // ══════════════════════════════════════
+    function buildGrid() {
+      const grid = document.getElementById('cryptoGrid');
+      grid.innerHTML = '';
+      Object.entries(COINS).forEach(([sym, d]) => {
+        const r = mode === 'sell' ? sellRate(sym) : buyRate(sym);
+        const rLabel = r >= 1000000 ? '₦' + (r / 1000000).toFixed(2) + 'M' : '₦' + r.toLocaleString();
+        const btn = document.createElement('div');
+        btn.className = 'crypto-btn' + (selectedCoin === sym ? ' selected' : '');
+        btn.dataset.coin = sym;
+        btn.innerHTML = `<div class="crypto-icon">${d.icon}</div><div class="crypto-name">${sym}</div><div class="crypto-rate-lbl">${rLabel}</div>`;
+        btn.onclick = () => selectCoin(sym, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectCoin(sym, el) {
+      document.querySelectorAll('.crypto-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedCoin = sym;
+      selectedNetwork = null;
+      document.getElementById('cryptoError').classList.remove('show');
+      if (mode === 'sell') {
+        document.getElementById('amountSuffix').textContent = sym;
+        document.getElementById('networkWrap').style.display = 'none';
+      } else {
+        buildNetworkGrid(sym);
+        document.getElementById('networkWrap').style.display = 'block';
+      }
+      updateConversion();
+    }
+
+    function buildNetworkGrid(sym) {
+      const grid = document.getElementById('networkGrid');
+      grid.innerHTML = '';
+      selectedNetwork = null;
+      COINS[sym].networks.forEach(net => {
+        const btn = document.createElement('div');
+        btn.className = 'net-btn';
+        btn.innerHTML = `<div class="net-name">${net.name}</div><div class="net-fee">Fee: $${net.fee.toFixed(2)}</div>`;
+        btn.onclick = () => selectNetwork(net, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectNetwork(net, el) {
+      document.querySelectorAll('.net-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedNetwork = net;
+      document.getElementById('networkError').classList.remove('show');
+      updateConversion();
+    }
+
+    // ══════════════════════════════════════
+    //  MODE TOGGLE
+    // ══════════════════════════════════════
+    function setMode(m) {
+      mode = m;
+      selectedCoin = null; selectedNetwork = null;
+      document.getElementById('amountInput').value = '';
+      document.getElementById('convValue').textContent = '—';
+      document.getElementById('convNote').textContent = 'Select a coin and enter an amount';
+      document.getElementById('feeLine').style.display = 'none';
+
+      const modeS = document.getElementById('modeS');
+      const modeB = document.getElementById('modeB');
+      const modeG = document.getElementById('modeG');
+      const step1Btn = document.getElementById('step1Btn');
+
+      // Reset all mode buttons
+      modeS.className = 'mode-btn'; modeB.className = 'mode-btn'; modeG.className = 'mode-btn';
+
+      if (m === 'gc') {
+        modeG.className = 'mode-btn active-gc';
+        document.getElementById('cryptoUI').style.display = 'none';
+        document.getElementById('gcUI').style.display = 'block';
+        buildGcGrid();
+        return;
+      }
+
+      document.getElementById('cryptoUI').style.display = 'block';
+      document.getElementById('gcUI').style.display = 'none';
+
+      if (m === 'sell') {
+        modeS.className = 'mode-btn active-sell';
+        document.getElementById('buyCurWrap').style.display = 'none';
+        document.getElementById('networkWrap').style.display = 'none';
+        document.getElementById('amtLabel').textContent = 'Amount to sell';
+        document.getElementById('amountSuffix').textContent = 'USDT';
+        document.getElementById('convLabel').textContent = 'You will receive (estimated)';
+        document.getElementById('convValue').className = 'conv-value sell-color';
+        step1Btn.className = 'btn-primary sell-btn'; step1Btn.textContent = 'Continue →';
+      } else {
+        modeB.className = 'mode-btn active-buy';
+        document.getElementById('buyCurWrap').style.display = 'block';
+        document.getElementById('amtLabel').textContent = 'Amount you want to spend';
+        document.getElementById('amountSuffix').textContent = FX_SYMBOLS[selectedCurrency];
+        document.getElementById('convLabel').textContent = 'Crypto you will receive';
+        document.getElementById('convValue').className = 'conv-value buy-color';
+        step1Btn.className = 'btn-primary buy-btn'; step1Btn.textContent = 'Continue →';
+      }
+      buildGrid();
+    }
+
+    // ══════════════════════════════════════
+    //  GIFT CARD FUNCTIONS
+    // ══════════════════════════════════════
+    function buildGcGrid() {
+      const grid = document.getElementById('gcGrid');
+      grid.innerHTML = '';
+      selectedGcCard = null; selectedDenom = null;
+      document.getElementById('gcDenomWrap').style.display = 'none';
+      Object.entries(GIFT_CARDS).forEach(([key, d]) => {
+        const btn = document.createElement('div');
+        btn.className = 'gc-btn';
+        btn.dataset.key = key;
+        btn.innerHTML = `<div class="gc-icon">${d.icon}</div><div class="gc-name">${d.name}</div><div class="gc-sub">${d.sub}</div>`;
+        btn.onclick = () => selectGcCard(key, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectGcCard(key, el) {
+      document.querySelectorAll('.gc-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedGcCard = key;
+      selectedDenom = null;
+      document.getElementById('gcCardError').classList.remove('show');
+      buildDenomGrid(key);
+      document.getElementById('gcDenomWrap').style.display = 'block';
+      document.getElementById('gcCustomAmt').value = '';
+    }
+
+    function buildDenomGrid(key) {
+      const grid = document.getElementById('denomGrid');
+      grid.innerHTML = '';
+      GIFT_CARDS[key].denoms.forEach(d => {
+        const btn = document.createElement('div');
+        btn.className = 'denom-btn';
+        btn.textContent = '$' + d;
+        btn.onclick = () => selectDenom(d, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function selectDenom(val, el) {
+      document.querySelectorAll('.denom-btn').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedDenom = val;
+      document.getElementById('gcCustomAmt').value = '';
+      document.getElementById('gcDenomError').classList.remove('show');
+    }
+
+    function onGcCustomAmt() {
+      const val = parseFloat(document.getElementById('gcCustomAmt').value);
+      if (val > 0) {
+        document.querySelectorAll('.denom-btn').forEach(b => b.classList.remove('selected'));
+        selectedDenom = val;
+        document.getElementById('gcDenomError').classList.remove('show');
+      }
+    }
+
+    function setGcAction(action, el) {
+      gcAction = action;
+      document.getElementById('gcSellBtn').className = 'gc-action-btn' + (action === 'sell' ? ' active' : '');
+      document.getElementById('gcBuyBtn').className = 'gc-action-btn' + (action === 'buy' ? ' active' : '');
+    }
+
+    function gcGoStep(n) {
+      // Hide all steps and GC steps
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+      if (n === 1) {
+        document.getElementById('step1').classList.add('visible');
+        setMode('gc');
+      } else {
+        document.getElementById('gcStep' + n).classList.add('visible');
+      }
+      // Update dots
+      const stepNum = n === 1 ? 1 : n;
+      for (let i = 0; i < 4; i++) {
+        const d = document.getElementById('dot' + i);
+        d.className = 'step-dot' + (i < stepNum - 1 ? ' done' : i === stepNum - 1 ? ' active' : '');
+      }
+      const titles = ['', 'What would you like to do?', 'Your details', 'Card & Ecode', 'Trade submitted'];
+      document.getElementById('cardTitle').textContent = titles[n] || 'Gift Card Trade';
+      window.scrollTo({ top: document.querySelector('.trade-card').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    function gcGoStep2() {
+      if (!selectedGcCard) { document.getElementById('gcCardError').classList.add('show'); return; }
+      if (!selectedDenom) { document.getElementById('gcDenomError').classList.add('show'); return; }
+      document.getElementById('gcDenomError').classList.remove('show');
+      document.getElementById('gcCardError').classList.remove('show');
+
+      gcData = { card: selectedGcCard, cardName: GIFT_CARDS[selectedGcCard].name, action: gcAction, denom: selectedDenom };
+
+      // Show/hide bank vs delivery wrap
+      document.getElementById('gcSellBankWrap').style.display = gcAction === 'sell' ? 'block' : 'none';
+      document.getElementById('gcBuyDelivWrap').style.display = gcAction === 'buy' ? 'block' : 'none';
+
+      // Populate summary
+      document.getElementById('gcSum1').textContent = GIFT_CARDS[selectedGcCard].icon + ' ' + GIFT_CARDS[selectedGcCard].name;
+      document.getElementById('gcSum2').textContent = gcAction === 'sell' ? 'Selling to bSiFinance' : 'Buying from bSiFinance';
+      document.getElementById('gcSum3').textContent = '$' + selectedDenom;
+
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+      document.getElementById('gcStep2').classList.add('visible');
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('dot' + i).className = 'step-dot' + (i < 1 ? ' done' : i === 1 ? ' active' : '');
+      }
+      document.getElementById('cardTitle').textContent = 'Your details';
+      window.scrollTo({ top: document.querySelector('.trade-card').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    function gcGoStep3() {
+      const name = document.getElementById('gcName').value.trim();
+      const phone = document.getElementById('gcPhone').value.trim();
+      let ok = true;
+      if (!name) { document.getElementById('gcNameError').classList.add('show'); ok = false; } else document.getElementById('gcNameError').classList.remove('show');
+      if (!phone) { document.getElementById('gcPhoneError').classList.add('show'); ok = false; } else document.getElementById('gcPhoneError').classList.remove('show');
+
+      if (gcAction === 'sell') {
+        const bank = document.getElementById('gcBank').value;
+        const acc = document.getElementById('gcAccNum').value.trim();
+        if (!bank) { document.getElementById('gcBankError').classList.add('show'); ok = false; } else document.getElementById('gcBankError').classList.remove('show');
+        if (acc.length !== 10 || isNaN(acc)) { document.getElementById('gcAccError').classList.add('show'); ok = false; } else document.getElementById('gcAccError').classList.remove('show');
+        if (!ok) return;
+        gcData.name = name; gcData.phone = phone; gcData.bank = bank; gcData.account = acc;
+      } else {
+        if (!ok) return;
+        gcData.name = name; gcData.phone = phone;
+        gcData.delivery = document.getElementById('gcDelivery').value;
+        gcData.email = document.getElementById('gcEmail')?.value || '';
+      }
+
+      // Show correct step 3 panel
+      document.getElementById('gcSellCodeWrap').style.display = gcAction === 'sell' ? 'block' : 'none';
+      document.getElementById('gcBuyPayWrap').style.display = gcAction === 'buy' ? 'block' : 'none';
+      document.getElementById('gcPhoneDisplay').textContent = phone;
+      document.getElementById('gcPhoneDisplay2').textContent = phone;
+
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+      document.getElementById('gcStep3').classList.add('visible');
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('dot' + i).className = 'step-dot' + (i < 2 ? ' done' : i === 2 ? ' active' : '');
+      }
+      document.getElementById('cardTitle').textContent = gcAction === 'sell' ? 'Card & Ecode' : 'Payment Proof';
+      window.scrollTo({ top: document.querySelector('.trade-card').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    async function gcGoStep4() {
+      if (gcAction === 'sell') {
+        const ecode = document.getElementById('ecodeInput').value.trim();
+        if (!ecode) { document.getElementById('ecodeError').classList.add('show'); return; }
+        document.getElementById('ecodeError').classList.remove('show');
+        if (!gcData.proofUploaded) { document.getElementById('gcProofError').classList.add('show'); return; }
+        document.getElementById('gcProofError').classList.remove('show');
+        gcData.ecode = ecode;
+      } else {
+        if (!gcData.buyProofUploaded) { document.getElementById('gcBuyProofError').classList.add('show'); return; }
+        document.getElementById('gcBuyProofError').classList.remove('show');
+      }
+
+      const ref = 'BSI-GC-' + Date.now().toString().slice(-6);
+      gcData.ref = ref;
+
+      // ── Submit to Supabase + Telegram ──
+      const btn = document.getElementById('gcStep3Btn');
+      btn.textContent = 'Submitting…'; btn.disabled = true;
+      try {
+        await submitGcTrade({ ...gcData, ref });
+      } catch (e) {
+        console.error('GC submission error:', e);
+      }
+      btn.disabled = false;
+      document.getElementById('gcRefNum').textContent = ref;
+      document.getElementById('gcSuccessTitle').textContent = gcAction === 'sell' ? 'Sell Order Submitted!' : 'Buy Order Submitted!';
+      document.getElementById('gcSuccessSub').textContent = gcAction === 'sell'
+        ? 'We\'ve received your card details. Expect a WhatsApp rate offer shortly — once you accept, Naira will be sent to your bank.'
+        : 'We\'ve received your order. We\'ll WhatsApp you the price — once you pay, your ecode is sent instantly.';
+      document.getElementById('gcFin1').textContent = GIFT_CARDS[gcData.card].icon + ' ' + gcData.cardName;
+      document.getElementById('gcFin2').textContent = gcAction === 'sell' ? 'Selling to bSiFinance' : 'Buying from bSiFinance';
+      document.getElementById('gcFin3').textContent = '$' + gcData.denom;
+      document.getElementById('gcFin4').textContent = gcData.phone;
+
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+      document.getElementById('gcStep4').classList.add('visible');
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('dot' + i).className = 'step-dot' + (i < 3 ? ' done' : i === 3 ? ' active' : '');
+      }
+      document.getElementById('cardTitle').textContent = 'Trade submitted';
+      window.scrollTo({ top: document.querySelector('.trade-card').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    function handleGcProof(input) {
+      const file = input.files[0]; if (!file) return;
+      gcData.proofUploaded = true;
+      const prev = document.getElementById('gcProofPreview');
+      prev.textContent = '✓ ' + file.name; prev.style.display = 'block';
+      document.getElementById('gcProofError').classList.remove('show');
+    }
+
+    function handleGcBuyProof(input) {
+      const file = input.files[0]; if (!file) return;
+      gcData.buyProofUploaded = true;
+      const prev = document.getElementById('gcBuyProofPreview');
+      prev.textContent = '✓ ' + file.name; prev.style.display = 'block';
+      document.getElementById('gcBuyProofError').classList.remove('show');
+    }
+
+    function copyGcRef() {
+      navigator.clipboard.writeText(gcData.ref || '').then(() => {
+        const btn = document.getElementById('gcRefCopyBtn');
+        btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    // Show/hide email field based on delivery choice
+    document.getElementById('gcDelivery').addEventListener('change', function () {
+      document.getElementById('gcEmailWrap').style.display = this.value === 'email' ? 'block' : 'none';
+    });
+
+    function setCurrency(cur, el) {
+      selectedCurrency = cur;
+      document.querySelectorAll('.cur-tab').forEach(t => t.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('amountSuffix').textContent = FX_SYMBOLS[cur];
+      updateConversion();
+    }
+
+    // ══════════════════════════════════════
+    //  CONVERSION CALC
+    // ══════════════════════════════════════
+    function updateConversion() {
+      const amt = parseFloat(document.getElementById('amountInput').value);
+      if (!selectedCoin || !amt || amt <= 0) {
+        document.getElementById('convValue').textContent = '—';
+        document.getElementById('convNote').textContent = 'Select a coin and enter an amount';
+        document.getElementById('feeLine').style.display = 'none';
+        return;
+      }
+      const coin = COINS[selectedCoin];
+
+      if (mode === 'sell') {
+        // Client sells X crypto → receives Naira
+        const naira = amt * sellRate(selectedCoin);
+        document.getElementById('convValue').textContent = fmtCur(naira, 'NGN');
+        document.getElementById('convNote').textContent = `Rate: ₦${sellRate(selectedCoin).toLocaleString()} per ${selectedCoin} (incl. 2.12% spread)`;
+        document.getElementById('feeLine').style.display = 'none';
+      } else {
+        // Client pays NGN → receives crypto
+        const rate_ngn = buyRate(selectedCoin);       // NGN per coin
+        const fee_ngn = feeInUSD(selectedCoin) * 1650; // fee converted to NGN (fixed USD→NGN rate)
+        const spendable = amt - fee_ngn;
+        const fee_usd = feeInUSD(selectedCoin);
+        if (spendable <= 0) {
+          document.getElementById('convValue').textContent = '—';
+          document.getElementById('convNote').textContent = 'Amount too small to cover network fee';
+          document.getElementById('feeLine').style.display = 'flex';
+          document.getElementById('feeAmt').textContent = `$${fee_usd.toFixed(2)} (≈ ₦${fee_ngn.toLocaleString()})`;
+          return;
+        }
+        const cryptoAmt = spendable / rate_ngn;
+        document.getElementById('convValue').textContent = cryptoAmt.toFixed(6) + ' ' + selectedCoin;
+        document.getElementById('convNote').textContent = `Rate: ₦${rate_ngn.toLocaleString()} per ${selectedCoin} (incl. 1.21% spread)`;
+        document.getElementById('feeLine').style.display = 'flex';
+        document.getElementById('feeAmt').textContent = `$${fee_usd.toFixed(2)} (≈ ₦${fee_ngn.toLocaleString()})`;
+      }
+    }
+
+    document.getElementById('amountInput').addEventListener('input', updateConversion);
+
+    // ══════════════════════════════════════
+    //  STEP NAVIGATION
+    // ══════════════════════════════════════
+    function goStep(n) {
+      document.querySelectorAll('.step').forEach((s, i) => s.classList.toggle('visible', i + 1 === n));
+      for (let i = 0; i < 4; i++) {
+        const d = document.getElementById('dot' + i);
+        d.className = 'step-dot' + (i < n - 1 ? ' done' : i === n - 1 ? ' active' : '');
+      }
+      const titles = [
+        'What would you like to do?',
+        mode === 'sell' ? 'Your bank details' : 'Your contact details',
+        mode === 'sell' ? 'Send crypto to our wallet' : 'Make your payment',
+        'Order submitted'
+      ];
+      document.getElementById('cardTitle').textContent = titles[n - 1];
+      window.scrollTo({ top: document.querySelector('.trade-card').offsetTop - 80, behavior: 'smooth' });
+    }
+
+    function goStep2() {
+      if (!selectedCoin) { document.getElementById('cryptoError').classList.add('show'); return; }
+      const amt = parseFloat(document.getElementById('amountInput').value);
+      if (!amt || amt <= 0) { document.getElementById('amountError').classList.add('show'); return; }
+      if (mode === 'buy' && !selectedNetwork) { document.getElementById('networkError').classList.add('show'); return; }
+      document.getElementById('amountError').classList.remove('show');
+      document.getElementById('cryptoError').classList.remove('show');
+      if (mode === 'buy') document.getElementById('networkError').classList.remove('show');
+
+      const coin = COINS[selectedCoin];
+      tradeData = { mode, coin: selectedCoin, amount: amt, currency: selectedCurrency };
+
+      if (mode === 'sell') {
+        tradeData.nairaOut = amt * sellRate(selectedCoin);
+        tradeData.rateUsed = sellRate(selectedCoin);
+        document.getElementById('s1lbl').textContent = 'Selling';
+        document.getElementById('s2lbl').textContent = 'You receive';
+        document.getElementById('sum1').textContent = `${amt} ${selectedCoin}`;
+        document.getElementById('sum2').textContent = fmtCur(tradeData.nairaOut, 'NGN');
+        document.getElementById('sum2').style.color = 'var(--green)';
+        document.getElementById('feeRow').style.display = 'none';
+        document.getElementById('sum3').textContent = `₦${tradeData.rateUsed.toLocaleString()} / ${selectedCoin}`;
+        document.getElementById('sellDetailsWrap').style.display = 'block';
+        document.getElementById('buyDetailsWrap').style.display = 'none';
+        document.getElementById('step2Btn').className = 'btn-primary sell-btn';
+      } else {
+        const rate_ngn = buyRate(selectedCoin);
+        const fee_usd = feeInUSD(selectedCoin);
+        const fee_ngn = fee_usd * 1650;
+        const spendable = amt - fee_ngn;
+        const cryptoOut = spendable / rate_ngn;
+        tradeData.cryptoOut = cryptoOut;
+        tradeData.fee_usd = fee_usd;
+        tradeData.rateUsed = rate_ngn;
+        tradeData.totalPay = amt;
+        tradeData.currency = 'NGN';
+        tradeData.network = selectedNetwork ? selectedNetwork.name : '';
+        document.getElementById('s1lbl').textContent = 'You pay';
+        document.getElementById('s2lbl').textContent = 'You receive';
+        document.getElementById('sum1').textContent = '₦' + amt.toLocaleString('en-NG');
+        document.getElementById('sum2').textContent = cryptoOut.toFixed(6) + ' ' + selectedCoin;
+        document.getElementById('sum2').style.color = 'var(--blue)';
+        document.getElementById('feeRow').style.display = 'flex';
+        document.getElementById('sum3fee').textContent = `$${fee_usd.toFixed(2)} (≈ ₦${fee_ngn.toLocaleString()})`;
+        document.getElementById('sum3').textContent = `₦${rate_ngn.toLocaleString()} / ${selectedCoin}`;
+        document.getElementById('buyDetailsWrap').style.display = 'block';
+        document.getElementById('sellDetailsWrap').style.display = 'none';
+        document.getElementById('step2Btn').className = 'btn-primary buy-btn';
+      }
+
+      goStep(2);
+    }
+
+    function goStep3() {
+      let ok = true;
+      if (mode === 'sell') {
+        const name = document.getElementById('fullName').value.trim();
+        const bank = document.getElementById('bankName').value;
+        const acc = document.getElementById('accountNum').value.trim();
+        const phone = document.getElementById('phoneNum').value.trim();
+        if (!name) { document.getElementById('nameError').classList.add('show'); ok = false; } else document.getElementById('nameError').classList.remove('show');
+        if (!bank) { document.getElementById('bankError').classList.add('show'); ok = false; } else document.getElementById('bankError').classList.remove('show');
+        if (acc.length !== 10 || isNaN(acc)) { document.getElementById('accError').classList.add('show'); ok = false; } else document.getElementById('accError').classList.remove('show');
+        if (!phone) { document.getElementById('phoneError').classList.add('show'); ok = false; } else document.getElementById('phoneError').classList.remove('show');
+        if (!ok) return;
+        tradeData.name = name; tradeData.bank = bank; tradeData.account = acc; tradeData.phone = phone;
+      } else {
+        const name = document.getElementById('buyName').value.trim();
+        const phone = document.getElementById('buyPhone').value.trim();
+        const wallet = document.getElementById('buyWallet').value.trim();
+        if (!name) { document.getElementById('buyNameError').classList.add('show'); ok = false; } else document.getElementById('buyNameError').classList.remove('show');
+        if (!phone) { document.getElementById('buyPhoneError').classList.add('show'); ok = false; } else document.getElementById('buyPhoneError').classList.remove('show');
+        if (!wallet) { document.getElementById('buyWalletError').classList.add('show'); ok = false; } else document.getElementById('buyWalletError').classList.remove('show');
+        if (!ok) return;
+        tradeData.name = name; tradeData.phone = phone; tradeData.clientWallet = wallet;
+      }
+
+      // Populate step 3
+      if (mode === 'sell') {
+        document.getElementById('sellSendWrap').style.display = 'block';
+        document.getElementById('buyPayWrap').style.display = 'none';
+        document.getElementById('walletCoin').textContent = `Send ${tradeData.coin} (${COINS[tradeData.coin].sellNetwork})`;
+        const walletAddress = COINS[tradeData.coin].sellWallet;
+        document.getElementById('walletAddr').textContent = walletAddress;
+
+        // Generate QR code
+        const qrContainer = document.getElementById('walletQR');
+        qrContainer.innerHTML = '';
+        new QRCode(qrContainer, {
+          text: walletAddress,
+          width: 160,
+          height: 160,
+          colorDark: '#0A1628',
+          colorLight: '#F8F9FC',
+          correctLevel: QRCode.CorrectLevel.M,
+        });
+        // Style the QR wrapper
+        qrContainer.style.cssText = 'display:flex;justify-content:center;margin:14px 0 10px';
+        const qrCanvas = qrContainer.querySelector('canvas, img');
+        if (qrCanvas) {
+          qrCanvas.style.cssText = 'border-radius:10px;border:3px solid rgba(245,184,0,0.3);padding:6px;background:#F8F9FC';
+        }
+        document.getElementById('s4lbl').textContent = 'Send exactly';
+        document.getElementById('sum4').textContent = `${tradeData.amount} ${tradeData.coin}`;
+        document.getElementById('sum5').textContent = COINS[tradeData.coin].sellNetwork;
+        document.getElementById('s6lbl').textContent = 'Naira to account';
+        document.getElementById('sum6').textContent = `${tradeData.bank} ···${tradeData.account.slice(-4)}`;
+        document.getElementById('s7lbl').textContent = 'You receive';
+        document.getElementById('sum7').textContent = fmtCur(tradeData.nairaOut, 'NGN');
+        document.getElementById('sum7').style.color = 'var(--green)';
+        document.getElementById('step3Btn').className = 'btn-primary sell-btn';
+        document.getElementById('step3Btn').textContent = "I've Sent the Crypto ✓";
+        startCountdown('countdown', 30 * 60);
+      } else {
+        document.getElementById('sellSendWrap').style.display = 'none';
+        document.getElementById('buyPayWrap').style.display = 'block';
+        const cur = tradeData.currency;
+        const acc = PAYMENT_ACCOUNTS[cur];
+        document.getElementById('payTitle').textContent = acc.label;
+        const box = document.getElementById('paymentDetailsBox');
+        let html = `<div class="pay-title">${acc.label}</div>`;
+        acc.details.forEach(([lbl, val]) => {
+          html += `<div class="pay-row"><span class="lbl">${lbl}</span><span class="val">${val} <button class="copy-inline" onclick="copyText('${val}',this)">Copy</button></span></div>`;
+        });
+        html += `<div class="pay-row"><span class="lbl">Amount to send</span><span class="val" style="color:var(--blue)">${fmtCur(tradeData.totalPay, cur, 4)}</span></div>`;
+        box.innerHTML = html;
+        document.getElementById('s4lbl').textContent = 'You pay';
+        document.getElementById('sum4').textContent = fmtCur(tradeData.totalPay, cur, 4);
+        document.getElementById('sum5').textContent = `${tradeData.network} · Fee $${tradeData.fee_usd.toFixed(2)}`;
+        document.getElementById('s6lbl').textContent = 'Crypto to your wallet';
+        document.getElementById('sum6').textContent = tradeData.clientWallet.slice(0, 10) + '···';
+        document.getElementById('s7lbl').textContent = 'You receive';
+        document.getElementById('sum7').textContent = tradeData.cryptoOut.toFixed(6) + ' ' + tradeData.coin;
+        document.getElementById('sum7').style.color = 'var(--blue)';
+        document.getElementById('step3Btn').className = 'btn-primary buy-btn';
+        document.getElementById('step3Btn').textContent = "I've Made Payment ✓";
+        startCountdown('countdown2', 30 * 60);
+      }
+
+      goStep(3);
+    }
+
+    async function goStep4() {
+      if (!tradeData.proofUploaded) { document.getElementById('proofError').classList.add('show'); return; }
+      document.getElementById('proofError').classList.remove('show');
+      clearInterval(countdownInterval);
+
+      const ref = 'BSI-' + Date.now().toString().slice(-6);
+      tradeData.ref = ref;
+
+      // ── Submit to Supabase + Telegram ──
+      const btn = document.getElementById('step3Btn');
+      btn.textContent = 'Submitting…'; btn.disabled = true;
+      try {
+        await submitCryptoTrade({ ...tradeData, ref });
+      } catch (e) {
+        console.error('Submission error:', e);
+      }
+      btn.disabled = false;
+      document.getElementById('refNum').textContent = ref;
+
+      if (mode === 'sell') {
+        document.getElementById('successTitle').textContent = 'Order Submitted!';
+        document.getElementById('successSub').textContent = 'We\'re verifying your crypto transfer. Naira will be sent to your bank within 5–20 minutes of confirmation.';
+        document.getElementById('f1lbl').textContent = 'Sold';
+        document.getElementById('fin1').textContent = `${tradeData.amount} ${tradeData.coin}`;
+        document.getElementById('f2lbl').textContent = 'Naira payout';
+        document.getElementById('fin2').textContent = fmtCur(tradeData.nairaOut, 'NGN');
+        document.getElementById('fin2').style.color = 'var(--green)';
+        document.getElementById('f3lbl').textContent = 'Bank account';
+        document.getElementById('fin3').textContent = `${tradeData.bank} – ${tradeData.account}`;
+        document.getElementById('startOverBtn').className = 'btn-primary sell-btn';
+      } else {
+        document.getElementById('successTitle').textContent = 'Purchase Submitted!';
+        document.getElementById('successSub').textContent = 'We\'re verifying your payment. Crypto will be sent to your wallet within 5–20 minutes of confirmation.';
+        document.getElementById('f1lbl').textContent = 'Buying';
+        document.getElementById('fin1').textContent = `${tradeData.cryptoOut.toFixed(6)} ${tradeData.coin}`;
+        document.getElementById('f2lbl').textContent = 'Paid';
+        document.getElementById('fin2').textContent = fmtCur(tradeData.totalPay, tradeData.currency, 4);
+        document.getElementById('fin2').style.color = 'var(--blue)';
+        document.getElementById('f3lbl').textContent = 'Your wallet';
+        document.getElementById('fin3').textContent = tradeData.clientWallet.slice(0, 14) + '···';
+        document.getElementById('startOverBtn').className = 'btn-primary buy-btn';
+      }
+      document.getElementById('fin4').textContent = ref;
+      goStep(4);
+    }
+
+    // ══════════════════════════════════════
+    //  UTILS
+    // ══════════════════════════════════════
+    function handleProof(input) {
+      const file = input.files[0]; if (!file) return;
+      tradeData.proofUploaded = true;
+      const prev = document.getElementById('proofPreview');
+      prev.textContent = '✓ ' + file.name; prev.style.display = 'block';
+      document.getElementById('proofError').classList.remove('show');
+    }
+
+    function startCountdown(elId, seconds) {
+      clearInterval(countdownInterval);
+      let t = seconds;
+      const el = document.getElementById(elId);
+      function tick() {
+        const m = Math.floor(t / 60).toString().padStart(2, '0');
+        const s = (t % 60).toString().padStart(2, '0');
+        if (el) el.textContent = `${m}:${s}`;
+        if (t <= 0) { clearInterval(countdownInterval); if (el) el.textContent = 'EXPIRED'; }
+        t--;
+      }
+      tick(); countdownInterval = setInterval(tick, 1000);
+    }
+
+    function copyWallet() {
+      const addr = document.getElementById('walletAddr').textContent;
+      navigator.clipboard.writeText(addr).then(() => {
+        const btn = document.querySelector('#sellSendWrap .copy-btn');
+        const orig = btn.textContent; btn.textContent = '✓ Copied!';
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+
+    function copyRef() {
+      navigator.clipboard.writeText(tradeData.ref || '').then(() => {
+        const btn = document.getElementById('refCopyBtn');
+        btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent; btn.textContent = '✓';
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+
+    function startOver() {
+      tradeData = {}; gcData = {};
+      selectedCoin = null; selectedNetwork = null;
+      selectedGcCard = null; selectedDenom = null; gcAction = 'sell';
+      document.getElementById('amountInput').value = '';
+      document.getElementById('networkWrap').style.display = 'none';
+      document.getElementById('networkGrid').innerHTML = '';
+      document.getElementById('gcDenomWrap').style.display = 'none';
+      document.getElementById('ecodeInput').value = '';
+      ['fullName', 'accountNum', 'phoneNum', 'buyName', 'buyPhone', 'buyWallet',
+        'gcName', 'gcPhone', 'gcAccNum', 'gcEmail'].forEach(id => {
+          const el = document.getElementById(id); if (el) el.value = '';
+        });
+      ['bankName', 'gcBank', 'gcDelivery'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      ['proofPreview', 'gcProofPreview', 'gcBuyProofPreview'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.style.display = 'none';
+      });
+      ['proofFile', 'gcProofFile', 'gcBuyProofFile'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      clearInterval(countdownInterval);
+      setMode('sell');
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+      document.getElementById('step1').classList.add('visible');
+      for (let i = 0; i < 4; i++) {
+        document.getElementById('dot' + i).className = 'step-dot' + (i === 0 ? ' active' : '');
+      }
+      document.getElementById('cardTitle').textContent = 'What would you like to do?';
+    }
+
+    // ══════════════════════════════════════
+    //  BACKEND — Supabase + Telegram
+    // ══════════════════════════════════════
+    const BSI_CONFIG = {
+      supabaseUrl: 'https://tewuwhomunxgjbubirtm.supabase.co',
+      supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRld3V3aG9tdW54Z2pidWJpcnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5OTE4NjQsImV4cCI6MjA5NzU2Nzg2NH0.eCX5ZuzdrE8iOEZeuMKvM_3ZQi3W95RHZL9uKk6OpEY',
+      telegramToken: '8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms',
+      telegramChatId: '928078874',
+    };
+
+    async function dbInsert(table, data) {
+      const res = await fetch(`${BSI_CONFIG.supabaseUrl}/rest/v1/${table}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': BSI_CONFIG.supabaseKey,
+          'Authorization': `Bearer ${BSI_CONFIG.supabaseKey}`,
+          'Prefer': 'return=minimal',
+        },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error(await res.text());
+    }
+
+    async function tgNotify(message) {
+      await fetch(`https://api.telegram.org/bot${BSI_CONFIG.telegramToken}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: BSI_CONFIG.telegramChatId, text: message, parse_mode: 'HTML' }),
+      });
+    }
+
+    async function submitCryptoTrade(data) {
+      await dbInsert('crypto_trades', {
+        ref: data.ref, mode: data.mode, coin: data.coin, amount: data.amount,
+        currency: data.currency || 'NGN', naira_out: data.nairaOut || null,
+        crypto_out: data.cryptoOut || null, rate_used: data.rateUsed || null,
+        fee_usd: data.fee_usd || null, network: data.network || null,
+        client_name: data.name, phone: data.phone,
+        bank: data.bank || null, account: data.account || null,
+        client_wallet: data.clientWallet || null, status: 'pending',
+      });
+      const msg = data.mode === 'sell'
+        ? `🔴 <b>NEW SELL TRADE</b>\n─────────────────\n📌 Ref: <code>${data.ref}</code>\n💰 Coin: <b>${data.amount} ${data.coin}</b>\n🏦 Network: ${COINS[data.coin].sellNetwork}\n₦ Naira Out: <b>₦${Number(data.nairaOut).toLocaleString('en-NG')}</b>\n📊 Rate: ₦${Number(data.rateUsed).toLocaleString()} / ${data.coin}\n─────────────────\n👤 Client: ${data.name}\n📞 Phone: ${data.phone}\n🏛 Bank: ${data.bank}\n🔢 Account: ${data.account}\n─────────────────\n⚡ Action: Verify on-chain → pay Naira`
+        : `🟢 <b>NEW BUY TRADE</b>\n─────────────────\n📌 Ref: <code>${data.ref}</code>\n🛒 Buying: <b>${Number(data.cryptoOut).toFixed(6)} ${data.coin}</b>\n💳 Client Pays: ${data.totalPay} ${data.currency}\n🌐 Network: ${data.network}\n💸 Fee: $${Number(data.fee_usd).toFixed(2)}\n─────────────────\n👤 Client: ${data.name}\n📞 Phone: ${data.phone}\n👛 Wallet: <code>${data.clientWallet}</code>\n─────────────────\n⚡ Action: Verify payment → send ${data.coin} to wallet`;
+      await tgNotify(msg);
+    }
+
+    async function submitGcTrade(data) {
+      await dbInsert('giftcard_trades', {
+        ref: data.ref, action: data.action, card: data.card, card_name: data.cardName,
+        denom: data.denom, ecode: data.ecode || null, client_name: data.name,
+        phone: data.phone, bank: data.bank || null, account: data.account || null,
+        delivery: data.delivery || null, email: data.email || null, status: 'pending',
+      });
+      const msg = data.action === 'sell'
+        ? `🎁 <b>GIFT CARD — SELL</b>\n─────────────────\n📌 Ref: <code>${data.ref}</code>\n🃏 Card: <b>${data.cardName}</b>\n💵 Value: <b>$${data.denom}</b>\n🔑 Ecode: <code>${data.ecode}</code>\n─────────────────\n👤 Client: ${data.name}\n📞 Phone: ${data.phone}\n🏛 Bank: ${data.bank}\n🔢 Account: ${data.account}\n─────────────────\n⚡ Action: Check card → WhatsApp rate offer`
+        : `🎁 <b>GIFT CARD — BUY</b>\n─────────────────\n📌 Ref: <code>${data.ref}</code>\n🃏 Card: <b>${data.cardName}</b>\n💵 Value: <b>$${data.denom}</b>\n📦 Delivery: ${data.delivery || 'WhatsApp'}\n─────────────────\n👤 Client: ${data.name}\n📞 Phone: ${data.phone}\n─────────────────\n⚡ Action: WhatsApp price → confirm payment → send ecode`;
+      await tgNotify(msg);
+    }
+
+    // ══════════════════════════════════════
+    //  RATES PANEL (desktop)
+    // ══════════════════════════════════════
+    function buildRatesPanel() {
+      const container = document.getElementById('ratesPanelRows');
+      if (!container) return;
+      container.innerHTML = '';
+      Object.entries(COINS).forEach(([sym, d]) => {
+        const buy  = buyRate(sym);
+        const sell = sellRate(sym);
+        const isUp = d.dir === 'up';
+        const fmtRate = r => r >= 1000000
+          ? '₦' + (r / 1000000).toFixed(2) + 'M'
+          : '₦' + r.toLocaleString('en-NG');
+        const row = document.createElement('div');
+        row.className = 'rate-row';
+        row.innerHTML = `
+          <div class="rate-coin-icon">${d.icon}</div>
+          <div class="rate-coin-info">
+            <div class="rate-coin-name">${sym}</div>
+            <div class="rate-coin-sym">${d.sellNetwork}</div>
+          </div>
+          <div class="rate-col">
+            <div class="rate-col-val buy-val">${fmtRate(buy)}</div>
+          </div>
+          <div class="rate-col">
+            <div class="rate-col-val sell-val">${fmtRate(sell)}</div>
+            <div class="rate-col-val ${isUp ? 'change-up' : 'change-dn'}" style="font-size:10px;margin-top:2px">${d.change}</div>
+          </div>`;
+        container.appendChild(row);
+      });
+    }
+
+    // ══════════════════════════════════════
+    //  LIVE RATE FLICKER
+    // ══════════════════════════════════════
+    // ══════════════════════════════════════
+    //  LIVE RATES — CoinGecko API
+    // ══════════════════════════════════════
+
+    // CoinGecko IDs mapped to our coin symbols
+    const COINGECKO_IDS = {
+      BTC:  'bitcoin',
+      ETH:  'ethereum',
+      BNB:  'binancecoin',
+      SOL:  'solana',
+      XRP:  'ripple',
+    };
+
+    let lastFetchTime = 0;
+    let ratesFetching = false;
+
+    async function fetchLiveRates() {
+      if (ratesFetching) return;
+      ratesFetching = true;
+      try {
+        // Fetch BTC, ETH, BNB, SOL, XRP in NGN from CoinGecko
+        const ids = Object.values(COINGECKO_IDS).join(',');
+        const url = `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=ngn,usd&include_24hr_change=true`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('CoinGecko error');
+        const data = await res.json();
+
+        // Update each coin's rate from live data
+        Object.entries(COINGECKO_IDS).forEach(([sym, id]) => {
+          if (data[id] && data[id].ngn) {
+            const newRate = Math.round(data[id].ngn);
+            const prevRate = COINS[sym].rate;
+            const change24h = data[id].ngn_24h_change || 0;
+            COINS[sym].rate = newRate;
+            COINS[sym].dir = newRate >= prevRate ? 'up' : 'dn';
+            COINS[sym].change = (change24h >= 0 ? '+' : '') + change24h.toFixed(2) + '%';
+          }
+        });
+
+        // USDT: fetch live USD/NGN rate
+        // USDT ≈ $1, so USDT/NGN = USD/NGN rate
+        // Use BTC NGN / BTC USD to derive USD/NGN
+        if (data['bitcoin'] && data['bitcoin'].ngn && data['bitcoin'].usd) {
+          const usdNgn = Math.round(data['bitcoin'].ngn / data['bitcoin'].usd);
+          const prevUsdt = COINS['USDT'].rate;
+          COINS['USDT'].rate = usdNgn;
+          COINS['USDT'].dir = usdNgn >= prevUsdt ? 'up' : 'dn';
+          // USDT 24h change not directly available — use USD/NGN implied change
+          const usdChange = data['bitcoin'].ngn_24h_change - data['bitcoin'].usd_24h_change;
+          COINS['USDT'].change = (usdChange >= 0 ? '+' : '') + usdChange.toFixed(2) + '%';
+        }
+
+        lastFetchTime = Date.now();
+        updateRateIndicator(true);
+
+      } catch(e) {
+        console.warn('Live rate fetch failed, using last known rates:', e.message);
+        updateRateIndicator(false);
+      } finally {
+        ratesFetching = false;
+      }
+
+      // Update all UI with new rates
+      refreshAllRateUI();
+    }
+
+    function refreshAllRateUI() {
+      if (selectedCoin) updateConversion();
+      buildGrid();
+      buildRatesPanel();
+    }
+
+    function updateRateIndicator(live) {
+      const badge = document.getElementById('navBadge');
+      if (!badge) return;
+      if (live) {
+        badge.textContent = 'LIVE RATES';
+        badge.style.background = 'rgba(0,196,140,0.1)';
+        badge.style.borderColor = 'rgba(0,196,140,0.3)';
+        badge.style.color = 'var(--green, #00C48C)';
+      } else {
+        badge.textContent = 'RATES DELAYED';
+        badge.style.background = 'rgba(255,77,109,0.1)';
+        badge.style.borderColor = 'rgba(255,77,109,0.25)';
+        badge.style.color = 'var(--red, #FF4D6D)';
+      }
+    }
+
+    // ══════════════════════════════════════
+    //  NEWS TICKER
+    // ══════════════════════════════════════
+    function buildNewsTicker() {
+      const track = document.getElementById('newsTickerTrack');
+      if (!track) return;
+      track.innerHTML = '';
+      [...NEWS_HEADLINES, ...NEWS_HEADLINES].forEach(headline => {
+        const el = document.createElement('div');
+        el.className = 'news-tick-item';
+        el.innerHTML = `<span class="ntb-dot"></span><span class="headline">${headline}</span>`;
+        track.appendChild(el);
+      });
+    }
+
+    // ══════════════════════════════════════
+    //  INIT
+    // ══════════════════════════════════════
+    buildGrid();
+    buildRatesPanel();
+    buildNewsTicker();
+
+    // Fetch live rates immediately on load, then every 30 seconds
+    fetchLiveRates();
+    setInterval(fetchLiveRates, 30000);
+  </script>
+
+
+
+
+
+
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    if (closeBtn) closeBtn.classList.remove('visible');
+    document.body.style.overflow = '';
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('open');
+    if (closeBtn) closeBtn.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  menu.classList.remove('open');
+  btn.classList.remove('open');
+  if (closeBtn) closeBtn.classList.remove('visible');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+
+
+<!-- TRADE TRACKER MODAL -->
+<canvas id="confettiCanvas"></canvas>
+<div class="tracker-overlay" id="trackerOverlay" onclick="handleTrackerOverlay(event)">
+  <div class="tracker-modal">
+    <div class="tracker-handle"></div>
+    <div class="tracker-header">
+      <span class="tracker-title">📡 Track Your Trade</span>
+      <button class="tracker-close" onclick="closeTracker()">✕</button>
+    </div>
+
+    <div class="tracker-search">
+      <input class="tracker-input" id="trackerRefInput" placeholder="Enter reference e.g. BSI-123456" oninput="this.value=this.value.toUpperCase()">
+      <button class="tracker-btn" onclick="lookupTrade()">Track</button>
+    </div>
+
+    <div class="auto-refresh-bar" id="autoRefreshBar" style="display:none">
+      <span>Auto-refreshing every 30s</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span>Next in <span class="auto-refresh-countdown" id="arCountdown">30</span>s</span>
+        <button class="tracker-refresh" id="manualRefreshBtn" onclick="manualRefresh()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="tracker-result" id="trackerResult">
+
+      <!-- Trade info -->
+      <div class="trade-ref-display">
+        <div>
+          <div class="trade-ref-lbl">Reference</div>
+          <div class="trade-ref-val" id="trDispRef">—</div>
+        </div>
+        <span class="trade-type-badge" id="trDispBadge">—</span>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline" id="trTimeline"></div>
+    </div>
+
+    <div class="tracker-not-found" id="trackerNotFound" style="display:none">
+      <div class="tracker-not-found-icon">🔍</div>
+      <div class="tracker-not-found-text">No trade found with that reference.<br>Check the reference and try again.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+//  TRADE TRACKER
+// ══════════════════════════════════════
+const STATUS_STEPS_CRYPTO = [
+  { key: 'pending',   icon: '📋', title: 'Trade Submitted',       desc: 'Your trade request has been received and is awaiting payment.' },
+  { key: 'detected',  icon: '🔍', title: 'Payment Detected',      desc: 'We have detected your crypto transfer on the blockchain.' },
+  { key: 'verified',  icon: '✅', title: 'Payment Confirmed',     desc: 'Your payment has been confirmed on-chain. Processing payout.' },
+  { key: 'paid',      icon: '💳', title: 'Naira Sent',            desc: 'Your Naira payout has been sent to your bank account.' },
+  { key: 'complete',  icon: '🎉', title: 'Complete',              desc: 'Trade complete. Funds should reflect in your account shortly.' },
+];
+const STATUS_STEPS_GC = [
+  { key: 'pending',     icon: '📋', title: 'Trade Submitted',       desc: 'Your gift card trade has been received.' },
+  { key: 'rate_sent',   icon: '💬', title: 'Rate Sent',             desc: 'We have sent you a rate offer via WhatsApp.' },
+  { key: 'accepted',    icon: '✅', title: 'Rate Accepted',         desc: 'You have accepted the rate. Processing payment.' },
+  { key: 'paid',        icon: '💳', title: 'Naira Sent',            desc: 'Your Naira payout has been sent to your bank account.' },
+  { key: 'complete',    icon: '🎉', title: 'Complete',              desc: 'Trade complete. Funds should reflect in your account shortly.' },
+];
+
+let trackerInterval = null;
+let arInterval = null;
+let arSeconds = 30;
+let currentTrackerRef = '';
+let confettiShown = false;
+
+function openTracker(ref) {
+  document.getElementById('trackerOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (ref) {
+    document.getElementById('trackerRefInput').value = ref;
+    lookupTrade();
+  }
+}
+function closeTracker() {
+  document.getElementById('trackerOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  clearInterval(trackerInterval);
+  clearInterval(arInterval);
+}
+function handleTrackerOverlay(e) {
+  if (e.target === document.getElementById('trackerOverlay')) closeTracker();
+}
+
+async function lookupTrade() {
+  const ref = document.getElementById('trackerRefInput').value.trim().toUpperCase();
+  if (!ref) return;
+  currentTrackerRef = ref;
+  document.getElementById('trackerResult').classList.remove('show');
+  document.getElementById('trackerNotFound').style.display = 'none';
+
+  const btn = document.querySelector('.tracker-btn');
+  btn.textContent = '...'; btn.disabled = true;
+
+  try {
+    // Check crypto_trades first
+    let trade = null;
+    let tradeType = null;
+
+    const cryptoRes = await fetch(
+      BSI_CONFIG.supabaseUrl + '/rest/v1/crypto_trades?ref=eq.' + encodeURIComponent(ref) + '&select=*',
+      { headers: { 'apikey': BSI_CONFIG.supabaseKey, 'Authorization': 'Bearer ' + BSI_CONFIG.supabaseKey } }
+    );
+    const cryptoData = await cryptoRes.json();
+    if (cryptoData && cryptoData.length > 0) { trade = cryptoData[0]; tradeType = 'crypto'; }
+
+    // If not found check giftcard_trades
+    if (!trade) {
+      const gcRes = await fetch(
+        BSI_CONFIG.supabaseUrl + '/rest/v1/giftcard_trades?ref=eq.' + encodeURIComponent(ref) + '&select=*',
+        { headers: { 'apikey': BSI_CONFIG.supabaseKey, 'Authorization': 'Bearer ' + BSI_CONFIG.supabaseKey } }
+      );
+      const gcData = await gcRes.json();
+      if (gcData && gcData.length > 0) { trade = gcData[0]; tradeType = 'gc'; }
+    }
+
+    if (trade) {
+      renderTracker(trade, tradeType);
+      startAutoRefresh();
+    } else {
+      document.getElementById('trackerNotFound').style.display = 'block';
+    }
+  } catch(e) {
+    console.error('Tracker error:', e);
+    document.getElementById('trackerNotFound').style.display = 'block';
+  }
+
+  btn.textContent = 'Track'; btn.disabled = false;
+}
+
+function renderTracker(trade, type) {
+  const steps = type === 'crypto' ? STATUS_STEPS_CRYPTO : STATUS_STEPS_GC;
+  const currentStatus = trade.status;
+  const statusOrder = steps.map(s => s.key);
+  const currentIdx = statusOrder.indexOf(currentStatus);
+
+  // Badge
+  document.getElementById('trDispRef').textContent = trade.ref;
+  const badge = document.getElementById('trDispBadge');
+  if (type === 'crypto') {
+    badge.textContent = trade.mode === 'sell' ? '💰 Sell Crypto' : '🛒 Buy Crypto';
+    badge.className = 'trade-type-badge badge-sell';
+  } else {
+    badge.textContent = '🎁 Gift Card';
+    badge.className = 'trade-type-badge badge-gc';
+  }
+
+  // Build timeline
+  const tl = document.getElementById('trTimeline');
+  tl.innerHTML = '';
+  steps.forEach((step, idx) => {
+    let state = 'pending';
+    if (idx < currentIdx) state = 'done';
+    if (idx === currentIdx) state = 'active';
+    if (currentStatus === 'complete') state = 'done';
+
+    const item = document.createElement('div');
+    item.className = 'tl-item ' + state;
+    item.innerHTML = `
+      <div class="tl-dot">${state === 'done' ? '✓' : state === 'active' ? step.icon : ''}</div>
+      <div class="tl-content">
+        <div class="tl-title">${step.title}</div>
+        <div class="tl-desc">${step.desc}</div>
+      </div>`;
+    tl.appendChild(item);
+  });
+
+  document.getElementById('trackerResult').classList.add('show');
+
+  // Fire confetti if complete
+  if (currentStatus === 'complete' && !confettiShown) {
+    confettiShown = true;
+    fireConfetti();
+    clearInterval(trackerInterval);
+    clearInterval(arInterval);
+    document.getElementById('autoRefreshBar').style.display = 'none';
+  }
+}
+
+function startAutoRefresh() {
+  clearInterval(trackerInterval);
+  clearInterval(arInterval);
+  confettiShown = false;
+  arSeconds = 30;
+  document.getElementById('autoRefreshBar').style.display = 'flex';
+  document.getElementById('arCountdown').textContent = arSeconds;
+
+  arInterval = setInterval(() => {
+    arSeconds--;
+    document.getElementById('arCountdown').textContent = arSeconds;
+    if (arSeconds <= 0) {
+      arSeconds = 30;
+      lookupTrade();
+    }
+  }, 1000);
+}
+
+function manualRefresh() {
+  const btn = document.getElementById('manualRefreshBtn');
+  btn.classList.add('spinning');
+  arSeconds = 30;
+  lookupTrade().finally ? lookupTrade().finally(() => btn.classList.remove('spinning')) : lookupTrade();
+  setTimeout(() => btn.classList.remove('spinning'), 1000);
+}
+
+// ══ CONFETTI ══
+function fireConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = [];
+  const colors = ['#F5B800','#00C48C','#3B82F6','#FF4D6D','#FFFFFF','#8B5CF6'];
+
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.5,
+      w: 8 + Math.random() * 8,
+      h: 4 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      r: Math.random() * Math.PI * 2,
+      dr: (Math.random() - 0.5) * 0.15,
+      dy: 3 + Math.random() * 5,
+      dx: (Math.random() - 0.5) * 3,
+      opacity: 1,
+    });
+  }
+
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.dy; p.x += p.dx; p.r += p.dr;
+      if (frame > 120) p.opacity -= 0.012;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.r);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 220) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+</script>
+
+</body>
+</html>

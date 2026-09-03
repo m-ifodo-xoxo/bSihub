@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — bSiFinance Academy</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --gold: #c8952e;
+        --navy: #ffffff;
+        --off-white: #14120d;
+        --slate: #5c574c;
+        --border: rgba(0, 0, 0, 0.1);
+        --card: #fffdf6;
+        --red: #e0304b;
+        --green: #00a876;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f9f6f0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 40px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        font-size: 20px;
+        font-weight: 800;
+        text-decoration: none;
+        color: var(--off-white);
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .nav-back {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-back:hover {
+        color: var(--off-white);
+      }
+      .page-wrap {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 420px;
+      }
+      .card-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(200, 149, 46, 0.1);
+        border: 1px solid rgba(200, 149, 46, 0.25);
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      .card-title {
+        font-size: 26px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        margin-bottom: 6px;
+      }
+      .card-sub {
+        font-size: 14px;
+        color: var(--slate);
+        margin-bottom: 28px;
+        line-height: 1.5;
+      }
+      .field {
+        margin-bottom: 16px;
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--slate);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .field input {
+        width: 100%;
+        background: #fafaf8;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 15px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--off-white);
+        font-family: "Inter", sans-serif;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .field input:focus {
+        border-color: var(--gold);
+        background: #fff;
+      }
+      .field input::placeholder {
+        color: #b0aa9f;
+        font-weight: 400;
+      }
+      .field-err {
+        font-size: 11px;
+        color: var(--red);
+        margin-top: 5px;
+        display: none;
+      }
+      .field-err.show {
+        display: block;
+      }
+      .btn-main {
+        width: 100%;
+        background: var(--gold);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 15px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+        margin-top: 4px;
+      }
+      .btn-main:hover {
+        background: #b8841f;
+        transform: translateY(-1px);
+      }
+      .btn-main:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .divider span {
+        font-size: 12px;
+        color: #c0bab2;
+        white-space: nowrap;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .alert {
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: none;
+      }
+      .alert.show {
+        display: block;
+      }
+      .alert.error {
+        background: rgba(224, 48, 75, 0.08);
+        border: 1px solid rgba(224, 48, 75, 0.25);
+        color: var(--red);
+      }
+      .alert.success {
+        background: rgba(0, 168, 118, 0.08);
+        border: 1px solid rgba(0, 168, 118, 0.25);
+        color: var(--green);
+      }
+      .forgot-link {
+        display: block;
+        text-align: center;
+        font-size: 13px;
+        color: var(--slate);
+        text-decoration: none;
+        margin-top: 16px;
+      }
+      .forgot-link:hover {
+        color: var(--gold);
+      }
+      .footer-note {
+        text-align: center;
+        padding: 24px;
+        font-size: 12px;
+        color: #b0aa9f;
+      }
+      .footer-note a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+      .magic-sent {
+        text-align: center;
+        display: none;
+        padding: 8px 0;
+      }
+      .magic-sent.show {
+        display: block;
+      }
+      .magic-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+      .magic-title {
+        font-size: 20px;
+        font-weight: 900;
+        margin-bottom: 8px;
+      }
+      .magic-desc {
+        font-size: 14px;
+        color: var(--slate);
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+      .magic-email-shown {
+        background: #f5f0e8;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--gold);
+        margin-bottom: 20px;
+      }
+      .btn-secondary {
+        width: 100%;
+        background: none;
+        color: var(--slate);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 13px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        border-color: rgba(0, 0, 0, 0.2);
+        color: var(--off-white);
+      }
+      @media (max-width: 480px) {
+        nav {
+          padding: 16px 20px;
+        }
+        .card {
+          padding: 28px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="academy.html" class="logo">bSi<span>Finance</span></a>
+      <a href="academy.html" class="nav-back"> Back to Academy</a>
+    </nav>
+
+    <div class="page-wrap">
+      <div class="card">
+        <div id="loginForm">
+          <div class="card-badge">🎓 Student Login</div>
+          <div class="card-title">Welcome back.</div>
+          <div class="card-sub">
+            Enter your email and we'll send you a secure login link. No password
+            needed.
+          </div>
+
+          <div class="alert error" id="loginAlert"></div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" />
+            <div class="field-err" id="loginEmailErr">
+              Please enter a valid email
+            </div>
+          </div>
+
+          <button class="btn-main" id="loginBtn" onclick="sendMagicLink()">
+            Send Login Link
+          </button>
+
+          <div class="divider"><span>or</span></div>
+
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="pwEmail" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input
+              type="password"
+              id="pwPassword"
+              placeholder="Your password"
+            />
+            <div class="field-err" id="pwErr">Incorrect email or password</div>
+          </div>
+          <button
+            class="btn-main"
+            style="background: var(--off-white)"
+            id="pwBtn"
+            onclick="loginWithPassword()"
+          >
+            Login with Password
+          </button>
+          <a href="#" class="forgot-link" onclick="showForgot(event)"
+            >Forgot password?</a
+          >
+        </div>
+
+        <div class="magic-sent" id="magicSent">
+          <div class="magic-icon">📬</div>
+          <div class="magic-title">Check your email</div>
+          <div class="magic-desc">We sent a secure login link to:</div>
+          <div class="magic-email-shown" id="magicEmailShown"></div>
+          <div class="magic-desc" style="font-size: 13px">
+            Click the link in that email to access your dashboard. It expires in
+            1 hour.<br /><br />Check your spam folder if you don't see it.
+          </div>
+          <button class="btn-secondary" onclick="resetLoginForm()">
+            ← Use a different email
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Not enrolled yet? <a href="academy.html#paths">Join the Academy </a>
+    </div>
+
+    <script>
+      const SUPA_URL = "https://tcvqlqhbgxltnougqwbc.supabase.co";
+      const SUPA_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNzA1MDEsImV4cCI6MjEwMzk0NjUwMX0.c6vHCw1KUq87cRyKwi5diFscPNjG6HbExp7aQvyQMbo";
+
+      const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+      let passwordLoginInProgress = false;
+
+      async function findAdmin(user) {
+        const { data, error } = await supabaseClient
+          .from("admins")
+          .select("id, role")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (error) throw error;
+        return data;
+      }
+
+      async function sendMagicLink() {
+        const email = document.getElementById("loginEmail").value.trim();
+        const errEl = document.getElementById("loginEmailErr");
+        const alertEl = document.getElementById("loginAlert");
+
+        if (!email || !email.includes("@")) {
+          errEl.classList.add("show");
+          return;
+        }
+        errEl.classList.remove("show");
+        alertEl.classList.remove("show");
+
+        const btn = document.getElementById("loginBtn");
+        btn.textContent = "Sending…";
+        btn.disabled = true;
+
+        const { error } = await supabaseClient.auth.signInWithOtp({
+          email,
+          options: {
+            emailRedirectTo: window.location.origin + "/dashboard.html",
+          },
+        });
+
+        if (error) {
+          alertEl.textContent =
+            error.message || "Something went wrong. Try again.";
+          alertEl.classList.add("show", "error");
+          btn.textContent = "Send Login Link →";
+          btn.disabled = false;
+          return;
+        }
+
+        document.getElementById("magicEmailShown").textContent = email;
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("magicSent").classList.add("show");
+      }
+
+      async function loginWithPassword() {
+        const email = document.getElementById("pwEmail").value.trim();
+        const password = document.getElementById("pwPassword").value;
+        const errEl = document.getElementById("pwErr");
+
+        if (!email || !password) {
+          errEl.textContent = "Please enter both email and password";
+          errEl.classList.add("show");
+          return;
+        }
+
+        const btn = document.getElementById("pwBtn");
+        btn.textContent = "Logging in…";
+        btn.disabled = true;
+        passwordLoginInProgress = true;
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password,
+        });
+
+        if (error) {
+          errEl.textContent = "Incorrect email or password";
+          errEl.classList.add("show");
+          btn.textContent = "Login with Password →";
+          btn.disabled = false;
+          return;
+        }
+
+        try {
+          const adminData = await findAdmin(data.user);
+          window.location.href = adminData
+            ? "admin/dashboard.html"
+            : "dashboard.html";
+        } catch (lookupError) {
+          console.error("Admin lookup failed:", lookupError);
+          errEl.textContent = "Admin check failed. Fix the Supabase policy.";
+          errEl.classList.add("show");
+          btn.textContent = "Login with Password →";
+          btn.disabled = false;
+          passwordLoginInProgress = false;
+        }
+      }
+
+      function showForgot(e) {
+        e.preventDefault();
+        const email =
+          document.getElementById("pwEmail").value.trim() ||
+          document.getElementById("loginEmail").value.trim();
+        if (!email) {
+          alert("Enter your email address first, then click Forgot Password.");
+          return;
+        }
+        supabaseClient.auth
+          .resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + "/dashboard.html",
+          })
+          .then(({ error }) => {
+            if (error) {
+              alert("Error: " + error.message);
+              return;
+            }
+            alert(
+              "Password reset email sent to " + email + ". Check your inbox.",
+            );
+          });
+      }
+
+      function resetLoginForm() {
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("magicSent").classList.remove("show");
+        document.getElementById("loginEmail").value = "";
+      }
+
+      function showLoginError(message) {
+        const alertEl = document.getElementById("loginAlert");
+        alertEl.textContent = message;
+        alertEl.className = "alert show error";
+      }
+
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_IN" && session && !passwordLoginInProgress) {
+          findAdmin(session.user)
+            .then((adminData) => {
+              window.location.href = adminData
+                ? "admin/dashboard.html"
+                : "dashboard.html";
+            })
+            .catch((error) => {
+              console.error("Admin lookup failed:", error);
+              showLoginError("Admin check failed. Fix the Supabase policy.");
+            });
+        }
+      });
+    </script>
+  </body>
+</html>

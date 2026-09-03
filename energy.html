@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bSi Energies — Powering Nigeria's Growth</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A1628; --navy-mid: #0F2040; --navy-light: #1A3055;
+    --white: #FFFFFF; --off-white: #F8F9FC; --slate: #8892A4;
+    --gold: #F5B800; --green: #00C48C; --red: #FF4D6D; --blue: #3B82F6;
+    --card-bg: #0F2040; --border: rgba(255,255,255,0.09);
+    --bg: #060708; --bg-alt: #0C0D0F; --bg-card: #111214;
+    --radius: 16px; --radius-sm: 10px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--off-white); min-height: 100vh; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; position: sticky; top: 0; z-index: 100; background: rgba(6,7,8,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; color: var(--off-white); }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-link { padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--slate); transition: all 0.2s; }
+  .nav-link:hover { color: var(--off-white); background: rgba(255,255,255,0.05); }
+  .nav-link.active { color: var(--gold); background: rgba(245,184,0,0.08); }
+  .nav-cta { background: var(--gold); color: var(--navy); padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 800; text-decoration: none; transition: all 0.2s; }
+  .nav-cta:hover { background: #FFD040; }
+
+  /* ── HERO ── */
+  .hero { background: var(--bg); min-height: 94vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 80px 40px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(245,184,0,0.06) 0%, transparent 60%), radial-gradient(ellipse at 10% 80%, rgba(0,196,140,0.05) 0%, transparent 50%); pointer-events: none; }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 80px 80px; pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,184,0,0.1); border: 1px solid rgba(245,184,0,0.25); color: var(--gold); font-size: 11px; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; }
+  .hero h1 { font-size: clamp(38px, 6vw, 72px); font-weight: 900; line-height: 1.0; letter-spacing: -2.5px; color: var(--off-white); margin-bottom: 8px; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero-tagline { font-size: clamp(16px, 2.5vw, 22px); font-weight: 300; color: var(--slate); letter-spacing: 0.02em; margin-bottom: 24px; font-style: italic; }
+  .hero-tagline strong { color: var(--off-white); font-weight: 600; font-style: normal; }
+  .hero-desc { font-size: 16px; color: var(--slate); line-height: 1.7; max-width: 520px; margin-bottom: 40px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn-primary-light { background: var(--gold); color: var(--navy); border: none; border-radius: 10px; padding: 15px 32px; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; font-family: 'Inter', sans-serif; }
+  .btn-primary-light:hover { background: #FFD040; transform: translateY(-2px); box-shadow: 0 12px 36px rgba(245,184,0,0.25); }
+  .btn-ghost-light { background: none; color: var(--off-white); border: 1.5px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 15px 32px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-ghost-light:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+
+  /* Hero stats */
+  .hero-stats { display: grid; grid-template-columns: repeat(2, auto); column-gap: 48px; row-gap: 24px; }
+  .hero-stat-val { font-size: 28px; font-weight: 900; color: var(--off-white); letter-spacing: -1px; }
+  .hero-stat-val span { color: var(--gold); }
+  .hero-stat-lbl { font-size: 11px; color: var(--slate); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .hero-stat-divider { display: none; }
+
+  /* Hero image side */
+  .hero-visual { position: absolute; right: 0; top: 0; bottom: 0; width: 45%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-visual-inner { width: 100%; height: 100%; background: linear-gradient(135deg, rgba(245,184,0,0.05) 0%, rgba(10,22,40,0) 100%); display: flex; align-items: center; justify-content: center; }
+  .hero-icon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 40px; }
+  .hero-mode-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: all 0.3s; }
+  .hero-mode-card:hover { background: rgba(245,184,0,0.06); border-color: rgba(245,184,0,0.2); transform: translateY(-4px); }
+  .hero-mode-icon { font-size: 40px; margin-bottom: 10px; }
+  .hero-mode-name { font-size: 14px; font-weight: 800; color: var(--off-white); margin-bottom: 4px; }
+  .hero-mode-desc { font-size: 11px; color: var(--slate); line-height: 1.4; }
+
+  /* ── DIVIDER ── */
+  .divider-navy { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 0; }
+  .divider-white { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── SECTION ── */
+  .section { padding: 80px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-size: clamp(26px, 4vw, 44px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+  .section-title.light { color: var(--off-white); }
+  .section-sub { font-size: 15px; color: var(--slate); max-width: 520px; line-height: 1.65; margin-bottom: 52px; }
+
+  /* ── WHAT WE DO ── */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .service-card { background: var(--bg-card); color: var(--off-white); border-radius: 20px; padding: 36px 32px; position: relative; overflow: hidden; transition: all 0.3s; border: 1.5px solid rgba(255,255,255,0.06); }
+  .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .service-card.generation::before { background: linear-gradient(90deg, var(--gold), #C99800); }
+  .service-card.transmission::before { background: linear-gradient(90deg, var(--blue), #1D4ED8); }
+  .service-card.distribution::before { background: linear-gradient(90deg, var(--green), #059669); }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.3); }
+  .service-icon { font-size: 44px; margin-bottom: 20px; }
+  .service-name { font-size: 22px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .service-desc { font-size: 14px; color: var(--slate); line-height: 1.65; margin-bottom: 24px; }
+  .service-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .service-tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.04em; }
+  .generation .service-tag { background: rgba(245,184,0,0.1); color: var(--gold); border: 1px solid rgba(245,184,0,0.2); }
+  .transmission .service-tag { background: rgba(59,130,246,0.1); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+  .distribution .service-tag { background: rgba(0,196,140,0.1); color: var(--green); border: 1px solid rgba(0,196,140,0.2); }
+
+  /* ── WHY BSI ENERGIES ── */
+  .why-wrap { background: var(--bg); padding: 80px 0; }
+  .why-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: rgba(255,255,255,0.04); border-radius: var(--radius); overflow: hidden; }
+  .why-card { background: var(--bg-card); padding: 32px 28px; transition: background 0.2s; }
+  .why-card:hover { background: rgba(245,184,0,0.04); }
+  .why-icon { font-size: 28px; margin-bottom: 14px; }
+  .why-title { font-size: 16px; font-weight: 800; color: var(--off-white); margin-bottom: 8px; }
+  .why-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; position: relative; }
+  .how-step { padding: 40px 32px; position: relative; }
+  .how-step:not(:last-child)::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--gold); opacity: 0.4; z-index: 1; }
+  .how-num { font-size: 52px; font-weight: 900; color: rgba(245,184,0,0.12); letter-spacing: -3px; line-height: 1; margin-bottom: 12px; }
+  .how-icon { font-size: 28px; margin-bottom: 10px; }
+  .how-title { font-size: 15px; font-weight: 800; color: var(--off-white); margin-bottom: 8px; }
+  .how-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+  /* ── IMPACT NUMBERS ── */
+  .impact-wrap { background: var(--bg-alt); padding: 80px 40px; }
+  .impact-inner { max-width: 1200px; margin: 0 auto; }
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center; }
+  .impact-num { font-size: 48px; font-weight: 900; color: var(--off-white); letter-spacing: -2px; line-height: 1; margin-bottom: 8px; }
+  .impact-num span { color: var(--gold); }
+  .impact-lbl { font-size: 13px; color: var(--slate); font-weight: 500; line-height: 1.4; }
+
+  /* ── COVERAGE ── */
+  .coverage-wrap { background: var(--bg); padding: 80px 0; }
+  .coverage-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .coverage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .coverage-states { display: flex; flex-direction: column; gap: 16px; }
+  .state-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px 24px; display: flex; align-items: center; gap: 16px; transition: all 0.2s; }
+  .state-card:hover { background: rgba(245,184,0,0.05); border-color: rgba(245,184,0,0.2); }
+  .state-flag { font-size: 28px; }
+  .state-name { font-size: 16px; font-weight: 800; color: var(--off-white); }
+  .state-desc { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .state-badge { margin-left: auto; background: rgba(245,184,0,0.1); border: 1px solid rgba(245,184,0,0.25); color: var(--gold); font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.05em; white-space: nowrap; }
+  .coverage-info { color: var(--off-white); }
+  .coverage-info h3 { font-size: 28px; font-weight: 900; letter-spacing: -1px; margin-bottom: 16px; line-height: 1.2; }
+  .coverage-info p { font-size: 15px; color: var(--slate); line-height: 1.7; margin-bottom: 24px; }
+  .expanding-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,196,140,0.1); border: 1px solid rgba(0,196,140,0.25); color: var(--green); font-size: 12px; font-weight: 700; padding: 8px 16px; border-radius: 20px; }
+  .expanding-badge::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.5); } }
+
+  /* ── CTA / PARTNER ── */
+  .cta-wrap { background: var(--bg-alt); padding: 80px 40px; }
+  .cta-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .cta-left h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; color: var(--off-white); margin-bottom: 16px; }
+  .cta-left p { font-size: 15px; color: var(--slate); line-height: 1.7; margin-bottom: 32px; }
+  .contact-methods { display: flex; flex-direction: column; gap: 12px; }
+  .contact-method { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: rgba(255,255,255,0.03); border: 1.5px solid var(--border); border-radius: var(--radius-sm); transition: all 0.2s; text-decoration: none; }
+  .contact-method:hover { border-color: var(--gold); background: rgba(245,184,0,0.06); }
+  .contact-method:hover .cm-val { color: var(--gold); }
+  .cm-icon { font-size: 22px; flex-shrink: 0; }
+  .cm-lbl { font-size: 11px; color: var(--slate); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .cm-val { font-size: 14px; font-weight: 700; color: var(--off-white); margin-top: 2px; transition: color 0.2s; }
+
+  /* Partner card (static, no form) */
+  .partner-panel { background: var(--bg-card); border-radius: 20px; padding: 36px; }
+  .partner-panel-title { font-size: 20px; font-weight: 900; color: var(--off-white); margin-bottom: 10px; letter-spacing: -0.5px; }
+  .partner-panel-sub { font-size: 13px; color: var(--slate); line-height: 1.7; margin-bottom: 28px; }
+  .partner-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+  .partner-list-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--off-white); line-height: 1.5; }
+  .partner-list-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+  .btn-partner { display: block; width: 100%; text-align: center; background: var(--gold); color: var(--navy); border: none; border-radius: var(--radius-sm); padding: 15px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; text-decoration: none; }
+  .btn-partner:hover { background: #FFD040; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(245,184,0,0.3); }
+
+  /* ── FOOTER ── */
+  .log-footer { background: var(--bg); border-top: 1px solid var(--border); padding: 32px 40px; }
+  .log-footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .log-footer-logo { font-size: 18px; font-weight: 800; color: var(--off-white); }
+  .log-footer-logo span { color: var(--gold); }
+  .log-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .log-footer-links a { font-size: 13px; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+  .log-footer-links a:hover { color: var(--gold); }
+  .log-footer-copy { font-size: 12px; color: var(--slate); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 60px 24px; min-height: auto; }
+    .hero-visual { display: none; }
+    .section { padding: 60px 24px; }
+    .coverage-grid { grid-template-columns: 1fr; }
+    .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    .how-step:not(:last-child)::after { display: none; }
+    .log-footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (min-width: 1024px) {
+    nav { padding: 20px 60px; }
+    .logo { font-size: 24px; }
+    .hero { padding: 100px 60px; }
+    .section { padding: 100px 60px; max-width: 1300px; }
+  }
+
+  /* ── FULLSCREEN MENU ── */
+  .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; z-index: 10001; background: none !important; border: none !important; border-radius: 0 !important; padding: 6px; flex-shrink: 0; position: relative; -webkit-appearance: none; appearance: none; outline: none; box-shadow: none !important; }
+  .hamburger span { display: block; height: 2px; background: var(--off-white, #F8F9FC); border-radius: 2px; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); transform-origin: center; width: 24px; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .fullscreen-menu { position: fixed; inset: 0; background: #000000; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+  .fullscreen-menu.open { opacity: 1; pointer-events: all; }
+
+  .fs-close-btn { position: fixed; top: 20px; right: 20px; z-index: 10002; width: 44px; height: 44px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 18px; color: #fff; font-family: 'Inter', sans-serif; }
+  .fs-close-btn:hover { background: rgba(255,255,255,0.14); }
+  .fs-close-btn.visible { display: flex; }
+
+  .fs-links { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; padding: 0 32px; }
+
+  .fs-nav-item { display: flex; align-items: center; gap: 16px; padding: 14px 0; width: 100%; max-width: 320px; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .fs-nav-item:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+  .fullscreen-menu.open .fs-nav-item:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+  .fullscreen-menu.open .fs-nav-item:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: translateY(0); }
+  .fullscreen-menu.open .fs-nav-item:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+  .fullscreen-menu.open .fs-nav-item:nth-child(4) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+  .fullscreen-menu.open .fs-nav-item:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+  .fullscreen-menu.open .fs-nav-item:nth-child(6) { transition-delay: 0.30s; opacity: 1; transform: translateY(0); }
+
+  .fs-num { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold, #F5B800); letter-spacing: 0.08em; width: 20px; text-align: right; flex-shrink: 0; }
+  .fs-nav-link { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; line-height: 1; flex: 1; }
+  .fs-nav-link:hover { color: #fff; }
+  .fs-nav-link.fs-active { color: #fff; }
+  .fs-arrow { font-size: 14px; color: rgba(255,255,255,0.15); flex-shrink: 0; transition: all 0.2s; }
+  .fs-nav-item:hover .fs-arrow { color: var(--gold, #F5B800); transform: translateX(4px); }
+
+  .fs-cta-wrap { margin-top: 32px; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s; }
+  .fullscreen-menu.open .fs-cta-wrap { opacity: 1; transform: translateY(0); }
+  .fs-nav-cta { background: var(--gold, #F5B800); color: #0A1628; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; padding: 14px 36px; border-radius: 10px; text-decoration: none; display: inline-block; transition: all 0.2s; letter-spacing: -0.2px; }
+  .fs-nav-cta:hover { background: #FFD040; }
+
+  .fs-bottom { position: fixed; bottom: 32px; font-size: 10px; color: rgba(255,255,255,0.15); font-family: 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s ease 0.35s; }
+  .fullscreen-menu.open .fs-bottom { opacity: 1; }
+
+  @media (max-width: 768px) {
+    .hamburger { display: flex !important; }
+    .nav-right, .nav-links { display: none !important; }
+    nav { justify-content: space-between; }
+    html, body { overflow-x: hidden; max-width: 100vw; }
+  }
+</style>
+</head>
+<body>
+<button class="fs-close-btn" id="fsCloseBtn" onclick="closeMenu()">✕</button>
+<div class="fullscreen-menu" id="fsMenu">
+  <div class="fs-links">
+    <div class="fs-nav-item"><span class="fs-num">01</span><a href="exchange.html" class="fs-nav-link" onclick="closeMenu()">Exchange</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">02</span><a href="academy.html" class="fs-nav-link" onclick="closeMenu()">Academy</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">03</span><a href="invest.html" class="fs-nav-link" onclick="closeMenu()">Invest</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">04</span><a href="logistics.html" class="fs-nav-link" onclick="closeMenu()">Logistics</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">05</span><a href="foundation.html" class="fs-nav-link" onclick="closeMenu()">Foundation</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">06</span><a href="energy.html" class="fs-nav-link fs-active" onclick="closeMenu()">Energies</a><span class="fs-arrow">→</span></div>
+  </div>
+  <div class="fs-cta-wrap"><a href="energy.html#partner" class="fs-nav-cta" onclick="closeMenu()">Partner With Us →</a></div>
+  <div class="fs-bottom">bSiHub · All Rights Reserved</div>
+</div>
+
+<nav>
+  <a href="energy.html" class="logo">bSi<span>Energies</span></a>
+  <div class="nav-links">
+    <a href="exchange.html" class="nav-link">Exchange</a>
+    <a href="academy.html" class="nav-link">Academy</a>
+    <a href="invest.html" class="nav-link">Invest</a>
+    <a href="logistics.html" class="nav-link">Logistics</a>
+    <a href="foundation.html" class="nav-link">Foundation</a>
+    <a href="#" class="nav-link active">Energies</a>
+    <a href="#partner" class="nav-cta">Partner With Us</a>
+  </div>
+<button class="hamburger dark-bars" id="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⚡ bSi Energies</div>
+    <h1>Power the Home.<br><span class="gold">Power Progress.</span></h1>
+    <p class="hero-tagline"><strong>Reliable Power.</strong> Real Impact.</p>
+    <p class="hero-desc">bSi Energies generates electricity and delivers it directly to homes — no national grid, no middlemen. We install straight to the client's house and charge a simple usage fee, closing the energy gap one household at a time.</p>
+    <div class="hero-actions">
+      <a href="#partner" class="btn-primary-light">Partner With Us →</a>
+      <a href="#operations" class="btn-ghost-light">Our Operations</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">1</div>
+        <div class="hero-stat-lbl">Community Powered</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">Direct</div>
+        <div class="hero-stat-lbl">To the Client's Home</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">1</div>
+        <div class="hero-stat-lbl">Primary State — Delta</div>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">2</div>
+        <div class="hero-stat-lbl">Years Operating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-visual-inner">
+      <div class="hero-icon-grid">
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">⚡</div>
+          <div class="hero-mode-name">Generation</div>
+          <div class="hero-mode-desc">On-site power generation</div>
+        </div>
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">🏠</div>
+          <div class="hero-mode-name">Direct Delivery</div>
+          <div class="hero-mode-desc">Straight to the client's home</div>
+        </div>
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">🧾</div>
+          <div class="hero-mode-name">Simple Fee</div>
+          <div class="hero-mode-desc">Client pays a usage fee</div>
+        </div>
+        <div class="hero-mode-card">
+          <div class="hero-mode-icon">🌱</div>
+          <div class="hero-mode-name">Sustainability</div>
+          <div class="hero-mode-desc">Cleaner energy future</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- WHAT WE DO -->
+<section class="section" id="operations">
+  <div class="section-label">What We Do</div>
+  <div class="section-title">From Generation<br>to Your Doorstep.</div>
+  <p class="section-sub">bSi Energies keeps it simple — we generate the power and deliver it straight to the client, with no national grid in between.</p>
+  <div class="services-grid">
+
+    <!-- GENERATION -->
+    <div class="service-card generation">
+      <div class="service-icon">⚡</div>
+      <div class="service-name">Power Generation</div>
+      <p class="service-desc">Dependable, on-site generation capacity — built on efficient fuel sourcing and disciplined maintenance.</p>
+      <div class="service-tags">
+        <span class="service-tag">On-Site Generation</span>
+        <span class="service-tag">Reliable Output</span>
+      </div>
+    </div>
+
+    <!-- DISTRIBUTION -->
+    <div class="service-card distribution">
+      <div class="service-icon">🏠</div>
+      <div class="service-name">Direct Delivery</div>
+      <p class="service-desc">Power is delivered straight to the client's home — no national grid, no third-party distributor. The client simply pays a usage fee.</p>
+      <div class="service-tags">
+        <span class="service-tag">Straight to the Home</span>
+        <span class="service-tag">Pay-a-Fee Model</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- WHY BSI ENERGIES -->
+<div class="why-wrap">
+  <div class="why-inner">
+    <div class="section-label">Why bSi Energies</div>
+    <div class="section-title light" style="margin-bottom:16px">Built for Reliability</div>
+    <p class="section-sub" style="margin-bottom:40px">We treat power as infrastructure, not a commodity — and that shapes how we operate.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🛡️</div>
+        <div class="why-title">Consistent Output</div>
+        <div class="why-desc">Every installation is run with a focus on consistent, stable power — because unreliable power costs families more than they should ever pay.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <div class="why-title">Transparent Reporting</div>
+        <div class="why-desc">Clear reporting on what we generate, deliver and charge — no inflated numbers, just an honest account of what we deliver.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔧</div>
+        <div class="why-title">Disciplined Maintenance</div>
+        <div class="why-desc">Scheduled maintenance and proactive asset management keep downtime low and delivery reliable.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🌱</div>
+        <div class="why-title">Environmental Responsibility</div>
+        <div class="why-desc">We invest in cleaner-burning generation and offset initiatives, working toward a lower-carbon future for the communities we serve.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <div class="why-title">Community First</div>
+        <div class="why-desc">The community we power is a partner, not a bystander — we invest directly in the area where we operate.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏛️</div>
+        <div class="why-title">Regulatory Compliant</div>
+        <div class="why-desc">Full alignment with Nigeria's power sector regulations and licensing requirements at every stage of operation.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-white">
+
+<!-- HOW WE DELIVER POWER -->
+<section class="section" style="background:var(--bg-alt)">
+  <div class="section-label">Process</div>
+  <div class="section-title">How We Deliver<br>Power to You.</div>
+  <p class="section-sub">From fuel to full delivery — every stage is managed for consistency.</p>
+  <div style="background:var(--bg-card);border-radius:var(--radius);overflow:hidden">
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <div class="how-icon">⛽</div>
+        <div class="how-title">Fuel Sourcing</div>
+        <div class="how-desc">Securing a consistent, reliable supply of fuel for our generation setup.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <div class="how-icon">⚡</div>
+        <div class="how-title">Generation</div>
+        <div class="how-desc">Converting fuel into electricity through efficiently run and well-maintained equipment.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <div class="how-icon">🏠</div>
+        <div class="how-title">Direct Delivery</div>
+        <div class="how-desc">Routing power straight to the client's home — no national grid, no intermediary.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">04</div>
+        <div class="how-icon">🧾</div>
+        <div class="how-title">Simple Fee</div>
+        <div class="how-desc">The client pays a straightforward usage fee for the power delivered.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">05</div>
+        <div class="how-icon">✅</div>
+        <div class="how-title">Delivered Reliably</div>
+        <div class="how-desc">Power reaches the client — monitored, reported and backed by a team that stands behind its numbers.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider-navy">
+
+<!-- IMPACT NUMBERS -->
+<div class="impact-wrap">
+  <div class="impact-inner">
+    <div class="section-label">Our Impact</div>
+    <div class="section-title" style="margin-bottom:40px">Power in Numbers</div>
+    <div class="impact-grid">
+      <div>
+        <div class="impact-num">1</div>
+        <div class="impact-lbl">Community Powered</div>
+      </div>
+      <div>
+        <div class="impact-num">Direct</div>
+        <div class="impact-lbl">Delivery to the Client's Home</div>
+      </div>
+      <div>
+        <div class="impact-num">0</div>
+        <div class="impact-lbl">Reliance on the National Grid</div>
+      </div>
+      <div>
+        <div class="impact-num">2</div>
+        <div class="impact-lbl">Years of Operation</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-navy">
+
+<!-- WHERE WE OPERATE -->
+<div class="coverage-wrap">
+  <div class="coverage-inner">
+    <div class="coverage-grid">
+      <div class="coverage-states">
+        <div class="section-label">Coverage</div>
+        <div class="section-title light" style="margin-bottom:28px">Where We Operate</div>
+        <div class="state-card">
+          <div class="state-flag">🗺️</div>
+          <div>
+            <div class="state-name">Delta State</div>
+            <div class="state-desc">Effurun · Warri · Generation Hub</div>
+          </div>
+          <div class="state-badge">Primary Base</div>
+        </div>
+        <div style="font-size:12px;color:var(--slate);margin-top:4px;padding:0 4px">Currently powering one community directly, with plans to reach more households as we grow.</div>
+      </div>
+      <div class="coverage-info">
+        <h3>Rooted in Delta.<br>Built to Expand.</h3>
+        <p>bSi Energies operates out of Delta State, our home base — where our core operations and leadership team are based.</p>
+        <p>We're currently delivering power directly to one community, and we're working toward reaching more homes across Delta State and beyond.</p>
+        <div class="expanding-badge">Growing, One Community at a Time</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider-navy">
+
+<!-- PARTNER -->
+<div class="cta-wrap" id="partner">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <h2>Ready to Partner<br>With bSi Energies?</h2>
+      <p>Whether you're exploring bringing direct power delivery to your community, or an investment partnership — our team is ready to talk.</p>
+      <div class="contact-methods">
+        <a href="https://wa.me/2348140384773" class="contact-method" target="_blank">
+          <div class="cm-icon">💬</div>
+          <div>
+            <div class="cm-lbl">WhatsApp</div>
+            <div class="cm-val">Chat with the Energies Team</div>
+          </div>
+        </a>
+        <a href="tel:+2348140384773" class="contact-method">
+          <div class="cm-icon">📞</div>
+          <div>
+            <div class="cm-lbl">Phone</div>
+            <div class="cm-val">+234 814 038 4773</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="partner-panel">
+      <div class="partner-panel-title">Speak to Our Energy Team</div>
+      <div class="partner-panel-sub">We work with a range of partners as we grow:</div>
+      <div class="partner-list">
+        <div class="partner-list-item"><span class="dot"></span>Bringing direct power delivery to new communities</div>
+        <div class="partner-list-item"><span class="dot"></span>Generation &amp; equipment investment</div>
+        <div class="partner-list-item"><span class="dot"></span>Fuel supply partnerships</div>
+      </div>
+      <a href="https://wa.me/2348140384773" class="btn-partner" target="_blank">Start a Conversation →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="log-footer">
+  <div class="log-footer-inner">
+    <div>
+      <div class="log-footer-logo">bSi <span>Energies</span></div>
+      <div style="font-size:12px;color:var(--slate);margin-top:4px">A division of <a href="index.html" style="color:var(--slate);text-decoration:underline">bSiHub</a></div>
+    </div>
+    <div class="log-footer-links">
+      <a href="exchange.html">Exchange</a>
+      <a href="academy.html">Academy</a>
+      <a href="invest.html">Invest</a>
+      <a href="logistics.html">Logistics</a>
+      <a href="foundation.html">Foundation</a>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="log-footer-copy">© 2026 bSi Energies. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    if (closeBtn) closeBtn.classList.remove('visible');
+    document.body.style.overflow = '';
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('open');
+    if (closeBtn) closeBtn.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  menu.classList.remove('open');
+  btn.classList.remove('open');
+  if (closeBtn) closeBtn.classList.remove('visible');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+
+</body>
+</html>

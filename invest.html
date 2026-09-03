@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bSiFinance — Managed Investment Fund</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0A1628; --navy-mid: #0F2040; --navy-light: #1A3055;
+    --gold: #F5B800; --gold-dim: #C99800; --off-white: #F8F9FC;
+    --slate: #8892A4; --slate-light: #C4CAD6;
+    --green: #00C48C; --red: #FF4D6D; --blue: #3B82F6;
+    --card-bg: #0F2040; --border: rgba(255,255,255,0.07);
+    --radius: 16px; --radius-sm: 10px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--off-white); min-height: 100vh; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; position: sticky; top: 0; z-index: 100; background: rgba(10,22,40,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; color: var(--off-white); }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-link { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--slate); transition: all 0.2s; }
+  .nav-link:hover { color: var(--off-white); background: rgba(255,255,255,0.05); }
+  .nav-link.active { color: var(--gold); background: rgba(245,184,0,0.08); }
+  .nav-cta { background: var(--gold); color: var(--navy); padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 800; text-decoration: none; transition: all 0.2s; }
+  .nav-cta:hover { background: #FFD040; }
+
+  /* ── HERO ── */
+  .hero { min-height: 92vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 24px; position: relative; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 30%, rgba(245,184,0,0.07) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(59,130,246,0.05) 0%, transparent 50%), radial-gradient(ellipse at 20% 70%, rgba(0,196,140,0.04) 0%, transparent 50%); pointer-events: none; }
+  /* Animated grid lines */
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(245,184,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(245,184,0,0.03) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .fund-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(245,184,0,0.08); border: 1px solid rgba(245,184,0,0.25); color: var(--gold); font-size: 11px; font-weight: 700; padding: 6px 16px; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; }
+  .fund-badge::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.5); } }
+  .hero h1 { font-size: clamp(36px, 7vw, 76px); font-weight: 900; line-height: 1.0; letter-spacing: -3px; margin-bottom: 24px; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero h1 .dim { color: var(--slate); }
+  .hero-sub { font-size: 18px; color: var(--slate); max-width: 520px; margin: 0 auto 48px; line-height: 1.65; }
+  .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-gold { background: var(--gold); color: var(--navy); border: none; border-radius: 10px; padding: 16px 36px; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; font-family: 'Inter', sans-serif; letter-spacing: -0.3px; }
+  .btn-gold:hover { background: #FFD040; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(245,184,0,0.3); }
+  .btn-ghost { background: none; color: var(--off-white); border: 1.5px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 16px 36px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  /* Hero stats bar */
+  .hero-stats { display: flex; justify-content: center; gap: 0; flex-wrap: wrap; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; max-width: 680px; margin: 0 auto; }
+  .hero-stat { flex: 1; min-width: 140px; padding: 20px 24px; text-align: center; border-right: 1px solid var(--border); }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-val { font-size: 24px; font-weight: 900; color: var(--gold); letter-spacing: -1px; margin-bottom: 4px; }
+  .hero-stat-lbl { font-size: 11px; color: var(--slate); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ── SECTION ── */
+  .section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-size: clamp(26px, 4vw, 44px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+  .section-sub { font-size: 15px; color: var(--slate); max-width: 500px; line-height: 1.65; margin-bottom: 52px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── HOW IT WORKS ── */
+  .how-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2px; background: var(--border); border-radius: var(--radius); overflow: hidden; }
+  .how-step { background: var(--card-bg); padding: 32px 28px; position: relative; }
+  .how-step-num { font-size: 56px; font-weight: 900; color: rgba(245,184,0,0.07); letter-spacing: -3px; line-height: 1; margin-bottom: 16px; }
+  .how-step-icon { font-size: 28px; margin-bottom: 12px; }
+  .how-step-title { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+  .how-step-desc { font-size: 13px; color: var(--slate); line-height: 1.6; }
+
+  /* ── PLAN CARDS ── */
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .plan-card { background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 20px; padding: 36px 32px; position: relative; overflow: hidden; transition: all 0.3s; }
+  .plan-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .plan-card.short::before { background: var(--green); }
+  .plan-card.mid::before { background: var(--blue); }
+  .plan-card.long::before { background: var(--gold); }
+  .plan-card:hover { transform: translateY(-6px); box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+  .plan-card.featured { border-color: rgba(245,184,0,0.3); background: linear-gradient(135deg, #0F2040, #111d35); }
+  .featured-badge { position: absolute; top: 20px; right: 20px; background: var(--gold); color: var(--navy); font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 20px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .plan-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 20px; }
+  .short .plan-tag { background: rgba(0,196,140,0.12); color: var(--green); border: 1px solid rgba(0,196,140,0.25); }
+  .mid .plan-tag { background: rgba(59,130,246,0.12); color: var(--blue); border: 1px solid rgba(59,130,246,0.25); }
+  .long .plan-tag { background: rgba(245,184,0,0.1); color: var(--gold); border: 1px solid rgba(245,184,0,0.25); }
+  .plan-name { font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px; }
+  .plan-duration { font-size: 13px; color: var(--slate); margin-bottom: 28px; }
+  .plan-return { margin-bottom: 28px; }
+  .plan-return-val { font-size: 56px; font-weight: 900; letter-spacing: -3px; line-height: 1; }
+  .short .plan-return-val { color: var(--green); }
+  .mid .plan-return-val { color: var(--blue); }
+  .long .plan-return-val { color: var(--gold); }
+  .plan-return-lbl { font-size: 12px; color: var(--slate); margin-top: 4px; }
+  .plan-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 32px; }
+  .plan-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.4; color: var(--slate-light); }
+  .feat-check { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+  .short .feat-check { background: rgba(0,196,140,0.15); color: var(--green); }
+  .mid .feat-check { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .long .feat-check { background: rgba(245,184,0,0.12); color: var(--gold); }
+  .plan-min { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .plan-min-lbl { font-size: 12px; color: var(--slate); }
+  .plan-min-val { font-size: 16px; font-weight: 800; }
+  .btn-plan { width: 100%; border: none; border-radius: var(--radius-sm); padding: 15px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .short .btn-plan { background: var(--green); color: var(--navy); }
+  .short .btn-plan:hover { background: #00E0A0; box-shadow: 0 8px 24px rgba(0,196,140,0.3); }
+  .mid .btn-plan { background: var(--blue); color: #fff; }
+  .mid .btn-plan:hover { background: #5B9CF6; box-shadow: 0 8px 24px rgba(59,130,246,0.3); }
+  .long .btn-plan { background: var(--gold); color: var(--navy); }
+  .long .btn-plan:hover { background: #FFD040; box-shadow: 0 8px 24px rgba(245,184,0,0.3); }
+
+  /* ── MODEL SECTION ── */
+  .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .model-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+  .model-icon { font-size: 32px; margin-bottom: 16px; }
+  .model-title { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+  .model-desc { font-size: 14px; color: var(--slate); line-height: 1.7; }
+  .model-example { background: rgba(245,184,0,0.05); border: 1px solid rgba(245,184,0,0.15); border-radius: var(--radius-sm); padding: 16px; margin-top: 16px; font-size: 13px; color: var(--slate); line-height: 1.6; }
+  .model-example strong { color: var(--gold); display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-wrap { overflow-x: auto; }
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th { padding: 14px 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); text-align: left; border-bottom: 1px solid var(--border); }
+  .compare-table th:not(:first-child) { text-align: center; }
+  .compare-table td { padding: 16px 20px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .compare-table td:not(:first-child) { text-align: center; font-weight: 700; }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .fund-name { font-weight: 700; font-size: 14px; }
+  .fund-origin { font-size: 11px; color: var(--slate); margin-top: 2px; }
+  .ret-up { color: var(--green); }
+  .ret-dn { color: var(--red); }
+  .ret-na { color: var(--slate); }
+  .bsi-row td { background: rgba(245,184,0,0.04); }
+  .bsi-row td:not(:first-child) { color: var(--gold); }
+  .bsi-badge { display: inline-block; background: rgba(245,184,0,0.12); border: 1px solid rgba(245,184,0,0.3); color: var(--gold); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-left: 8px; letter-spacing: 0.05em; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 720px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; cursor: pointer; font-size: 15px; font-weight: 600; gap: 16px; transition: color 0.2s; }
+  .faq-q:hover { color: var(--gold); }
+  .faq-arrow { font-size: 20px; color: var(--slate); transition: transform 0.3s; flex-shrink: 0; }
+  .faq-a { font-size: 14px; color: var(--slate); line-height: 1.75; padding-bottom: 20px; display: none; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--gold); }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-q { color: var(--gold); }
+
+  /* ── CTA BANNER ── */
+  .cta-section { padding: 80px 24px; }
+  .cta-inner { max-width: 1100px; margin: 0 auto; background: linear-gradient(135deg, rgba(245,184,0,0.08) 0%, rgba(245,184,0,0.03) 50%, rgba(59,130,246,0.04) 100%); border: 1.5px solid rgba(245,184,0,0.2); border-radius: 24px; padding: 72px 48px; text-align: center; position: relative; overflow: hidden; }
+  .cta-inner::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at center, rgba(245,184,0,0.04) 0%, transparent 60%); pointer-events: none; }
+  .cta-inner h2 { font-size: clamp(28px, 5vw, 52px); font-weight: 900; letter-spacing: -2px; margin-bottom: 16px; line-height: 1.1; }
+  .cta-inner p { font-size: 16px; color: var(--slate); max-width: 480px; margin: 0 auto 36px; line-height: 1.6; }
+  .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  .invest-footer { border-top: 1px solid var(--border); padding: 32px 40px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
+  .footer-logo { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .footer-logo span { color: var(--gold); }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+  .footer-links a { font-size: 13px; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-disclaimer { font-size: 11px; color: var(--slate); line-height: 1.7; max-width: 720px; opacity: 0.7; }
+
+  /* ── MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 24px 24px 0 0; width: 100%; max-width: 560px; padding: 28px; max-height: 92vh; overflow-y: auto; transform: translateY(40px); transition: transform 0.3s; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 24px; }
+  .modal-plan-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .modal-plan-icon { font-size: 28px; }
+  .modal-plan-name { font-size: 18px; font-weight: 900; }
+  .modal-plan-detail { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .modal-section { margin-bottom: 20px; }
+  .modal-label { font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+  .modal-input { width: 100%; background: var(--navy); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 13px 16px; font-size: 14px; font-weight: 500; color: var(--off-white); font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; }
+  .modal-input:focus { border-color: var(--gold); }
+  .modal-input::placeholder { color: var(--slate); font-weight: 400; }
+  .modal-select { width: 100%; background: var(--navy); border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 13px 16px; font-size: 14px; color: var(--off-white); font-family: 'Inter', sans-serif; outline: none; cursor: pointer; }
+  .modal-select option { background: var(--navy-mid); }
+  .pay-method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pay-method { background: var(--navy-light); border: 1.5px solid transparent; border-radius: var(--radius-sm); padding: 14px; cursor: pointer; transition: all 0.2s; text-align: center; }
+  .pay-method:hover { border-color: rgba(245,184,0,0.3); }
+  .pay-method.selected { border-color: var(--gold); background: rgba(245,184,0,0.06); }
+  .pay-method-icon { font-size: 22px; margin-bottom: 6px; }
+  .pay-method-name { font-size: 13px; font-weight: 700; }
+  .pay-method-sub { font-size: 10px; color: var(--slate); margin-top: 2px; }
+  .payment-info { background: var(--navy); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-top: 10px; display: none; }
+  .payment-info.show { display: block; }
+  .pay-info-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .pay-info-row:last-child { border-bottom: none; }
+  .pay-info-row .lbl { color: var(--slate); }
+  .pay-info-row .val { font-weight: 700; }
+  .copy-inline { background: none; border: none; color: var(--gold); font-size: 11px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; }
+  .proof-area { border: 1.5px dashed var(--border); border-radius: var(--radius-sm); padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; margin-top: 8px; }
+  .proof-area:hover { border-color: var(--gold); }
+  .proof-area input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .proof-icon { font-size: 24px; margin-bottom: 6px; }
+  .proof-text { font-size: 13px; color: var(--slate); }
+  .proof-text strong { color: var(--gold); }
+  .proof-preview { font-size: 11px; color: var(--green); margin-top: 6px; display: none; font-weight: 600; }
+  .field-error { font-size: 11px; color: var(--red); margin-top: 5px; display: none; }
+  .field-error.show { display: block; }
+  .amount-row { position: relative; }
+  .amount-row .modal-input { padding-right: 60px; font-size: 22px; font-weight: 700; }
+  .amount-suffix { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 13px; font-weight: 700; color: var(--gold); }
+  .contract-box { background: rgba(245,184,0,0.04); border: 1px solid rgba(245,184,0,0.15); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+  .contract-box input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--gold); flex-shrink: 0; margin-top: 2px; cursor: pointer; }
+  .contract-box label { font-size: 12px; color: var(--slate); line-height: 1.6; cursor: pointer; }
+  .contract-box label a { color: var(--gold); text-decoration: none; font-weight: 600; }
+  .invest-total { background: var(--navy); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .invest-total-lbl { font-size: 12px; color: var(--slate); }
+  .invest-total-val { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .btn-invest-submit { width: 100%; background: var(--gold); color: var(--navy); border: none; border-radius: var(--radius-sm); padding: 16px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .btn-invest-submit:hover { background: #FFD040; }
+
+  /* SUCCESS */
+  .modal-success { display: none; text-align: center; padding: 8px 0; }
+  .modal-success.show { display: block; }
+  .modal-form.hidden { display: none; }
+  .success-circle { width: 72px; height: 72px; background: rgba(245,184,0,0.1); border: 2px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 20px; animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes popIn { 0% { transform:scale(0.4); opacity:0; } 100% { transform:scale(1); opacity:1; } }
+  .success-title { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+  .success-sub { font-size: 14px; color: var(--slate); line-height: 1.6; margin-bottom: 24px; }
+  .ref-box { background: var(--navy); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+  .ref-lbl { font-size: 11px; color: var(--slate); letter-spacing: 0.06em; text-transform: uppercase; }
+  .ref-val { font-size: 17px; font-weight: 900; color: var(--gold); letter-spacing: 0.05em; }
+  .next-steps { background: rgba(0,196,140,0.06); border: 1px solid rgba(0,196,140,0.2); border-radius: var(--radius-sm); padding: 16px; text-align: left; margin-bottom: 20px; }
+  .next-steps-title { font-size: 11px; font-weight: 700; color: var(--green); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+  .next-step { display: flex; gap: 10px; font-size: 13px; color: var(--slate); margin-bottom: 9px; line-height: 1.4; }
+  .next-step:last-child { margin-bottom: 0; }
+  .ns-num { background: rgba(0,196,140,0.15); color: var(--green); font-weight: 800; font-size: 11px; min-width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .close-btn { background: var(--navy-light); border: none; border-radius: var(--radius-sm); padding: 12px 24px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; color: var(--slate); transition: all 0.2s; }
+  .close-btn:hover { color: var(--off-white); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero { min-height: 100svh; padding: 60px 20px; }
+    .hero h1 { letter-spacing: -2px; }
+    .model-grid { grid-template-columns: 1fr; }
+    .cta-inner { padding: 48px 24px; }
+    .footer-inner { flex-direction: column; }
+    .modal { border-radius: 20px 20px 0 0; }
+  }
+  @media (min-width: 1024px) {
+    nav { padding: 20px 60px; }
+    .logo { font-size: 24px; }
+    .section { padding: 100px 60px; max-width: 1200px; }
+    .plans-grid { grid-template-columns: repeat(3, 1fr); }
+    .how-steps { grid-template-columns: repeat(5, 1fr); }
+    .modal-overlay { align-items: center; }
+    .modal { border-radius: 20px; }
+  }
+
+
+    
+
+  
+    /* ── FULLSCREEN MENU ── */
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; z-index: 10001; background: none !important; border: none !important; border-radius: 0 !important; padding: 6px; flex-shrink: 0; position: relative; -webkit-appearance: none; appearance: none; outline: none; box-shadow: none !important; }
+    .hamburger span { display: block; height: 2px; background: var(--off-white, #F8F9FC); border-radius: 2px; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); transform-origin: center; width: 24px; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .fullscreen-menu { position: fixed; inset: 0; background: #070F1E; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .fullscreen-menu.open { opacity: 1; pointer-events: all; }
+
+    /* Close X button — always visible on top */
+    .fs-close-btn { position: fixed; top: 20px; right: 20px; z-index: 10002; width: 44px; height: 44px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 18px; color: #fff; font-family: 'Inter', sans-serif; }
+    .fs-close-btn:hover { background: rgba(255,255,255,0.14); }
+    .fs-close-btn.visible { display: flex; }
+
+    .fs-links { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; padding: 0 32px; }
+
+    .fs-nav-item { display: flex; align-items: center; gap: 16px; padding: 14px 0; width: 100%; max-width: 320px; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .fs-nav-item:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(4) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(6) { transition-delay: 0.30s; opacity: 1; transform: translateY(0); }
+
+    .fs-num { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold, #F5B800); letter-spacing: 0.08em; width: 20px; text-align: right; flex-shrink: 0; }
+    .fs-nav-link { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; line-height: 1; flex: 1; }
+    .fs-nav-link:hover { color: #fff; }
+    .fs-nav-link.fs-active { color: #fff; }
+    .fs-arrow { font-size: 14px; color: rgba(255,255,255,0.15); flex-shrink: 0; transition: all 0.2s; }
+    .fs-nav-item:hover .fs-arrow { color: var(--gold, #F5B800); transform: translateX(4px); }
+
+    .fs-cta-wrap { margin-top: 32px; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s; }
+    .fullscreen-menu.open .fs-cta-wrap { opacity: 1; transform: translateY(0); }
+    .fs-nav-cta { background: var(--gold, #F5B800); color: #0A1628; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; padding: 14px 36px; border-radius: 10px; text-decoration: none; display: inline-block; transition: all 0.2s; letter-spacing: -0.2px; }
+    .fs-nav-cta:hover { background: #FFD040; }
+
+    .fs-bottom { position: fixed; bottom: 32px; font-size: 10px; color: rgba(255,255,255,0.15); font-family: 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s ease 0.35s; }
+    .fullscreen-menu.open .fs-bottom { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex !important; }
+      .nav-right, .nav-links { display: none !important; }
+      nav { justify-content: space-between; }
+      html, body { overflow-x: hidden; max-width: 100vw; }
+    }
+
+  </style>
+</head>
+<body>
+<button class="fs-close-btn" id="fsCloseBtn" onclick="closeMenu()">✕</button>
+<div class="fullscreen-menu" id="fsMenu">
+  <div class="fs-links">
+    <div class="fs-nav-item"><span class="fs-num">01</span><a href="exchange.html" class="fs-nav-link" onclick="closeMenu()">Exchange</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">02</span><a href="academy.html" class="fs-nav-link" onclick="closeMenu()">Academy</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">03</span><a href="invest.html" class="fs-nav-link fs-active" onclick="closeMenu()">Invest</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">04</span><a href="logistics.html" class="fs-nav-link" onclick="closeMenu()">Logistics</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">05</span><a href="foundation.html" class="fs-nav-link" onclick="closeMenu()">Foundation</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">06</span><a href="energy.html" class="fs-nav-link" onclick="closeMenu()">Energies</a><span class="fs-arrow">→</span></div>
+  </div>
+  <div class="fs-cta-wrap"><a href="invest.html#plans" class="fs-nav-cta" onclick="closeMenu()">Start Investing →</a></div>
+  <div class="fs-bottom">bSiHub · All Rights Reserved</div>
+</div>
+
+<nav>
+  <a href="exchange.html" class="logo">bSi<span>Finance</span></a>
+  <div class="nav-links">
+    <a href="exchange.html" class="nav-link">Exchange</a>
+    <a href="academy.html" class="nav-link">Academy</a>
+    <a href="#" class="nav-link active">Invest</a>
+    <a href="logistics.html" class="nav-link">Logistics</a>
+    <a href="foundation.html" class="nav-link">Foundation</a>
+    <a href="energy.html" class="nav-link">Energies</a>
+    <a href="#plans" class="nav-cta">Start Investing</a>
+  </div>
+<button class="hamburger light-bars" id="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="fund-badge">bSiFinance Managed Fund</div>
+    <h1>Your Money.<br><span class="gold">Working</span> <span class="dim">While</span><br>You Sleep.</h1>
+    <p class="hero-sub">A professionally managed diversified fund trading global indices, futures and investing in cashflow-positive businesses — with transparent returns, zero management fees, and full returns passed to you if we fall short of target.</p>
+    <div class="hero-actions">
+      <a href="#plans" class="btn-gold">View Investment Plans →</a>
+      <a href="#model" class="btn-ghost">How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-val">$200</div>
+        <div class="hero-stat-lbl">Minimum Entry</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">0%</div>
+        <div class="hero-stat-lbl">bSiFinance Earns if Below Target</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-lbl">Investment Tiers</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">100%</div>
+        <div class="hero-stat-lbl">of Returns Go to You if Below Target</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- HOW IT WORKS -->
+<section class="section" id="model">
+  <div class="section-label">Process</div>
+  <div class="section-title">Simple. Transparent.<br>Fully Managed.</div>
+  <p class="section-sub">No trading experience needed. We handle everything — you watch your capital grow.</p>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-step-num">01</div>
+      <div class="how-step-icon">🎯</div>
+      <div class="how-step-title">Choose Your Plan</div>
+      <div class="how-step-desc">Select the investment duration that fits your goals — 1 month, 6 months, or 1 year.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">02</div>
+      <div class="how-step-icon">💳</div>
+      <div class="how-step-title">Send Your Capital</div>
+      <div class="how-step-desc">Transfer via crypto or Nigerian bank transfer. Minimum $200 equivalent.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">03</div>
+      <div class="how-step-icon">📄</div>
+      <div class="how-step-title">Sign Agreement</div>
+      <div class="how-step-desc">Receive and sign your investment contract via WhatsApp. Clear terms, no hidden clauses.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">04</div>
+      <div class="how-step-icon">📈</div>
+      <div class="how-step-title">We Trade For You</div>
+      <div class="how-step-desc">Your capital enters the bSiFinance managed fund. We trade actively across crypto markets.</div>
+    </div>
+    <div class="how-step">
+      <div class="how-step-num">05</div>
+      <div class="how-step-icon">💰</div>
+      <div class="how-step-title">Receive Returns</div>
+      <div class="how-step-desc">At maturity, your capital plus returns are paid directly to your bank or crypto wallet.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- INVESTMENT PLANS -->
+<section class="section" id="plans">
+  <div class="section-label">Investment Plans</div>
+  <div class="section-title">Three Paths.<br>One Goal.</div>
+  <p class="section-sub">Choose your duration. We target the return. If we underperform your target, you keep 100% of the profit we did make — we earn nothing.</p>
+  <div class="plans-grid">
+
+    <!-- SHORT TERM -->
+    <div class="plan-card short">
+      <span class="plan-tag">Short Term</span>
+      <div class="plan-name">Sprint</div>
+      <div class="plan-duration">⏱ 1 Month Duration</div>
+      <div class="plan-return">
+        <div class="plan-return-val">5%</div>
+        <div class="plan-return-lbl">Target return at maturity</div>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><div class="feat-check">✓</div><span>Ideal for first-time investors testing the fund</span></li>
+        <li><div class="feat-check">✓</div><span>Capital + full 5% return paid at 30-day maturity</span></li>
+        <li><div class="feat-check">✓</div><span>If we fall short, you get 100% of profits made — we earn $0</span></li>
+        <li><div class="feat-check">✓</div><span>Zero management fees, zero hidden charges</span></li>
+        <li><div class="feat-check">✓</div><span>Signed investment agreement via WhatsApp</span></li>
+      </ul>
+      <div class="plan-min">
+        <span class="plan-min-lbl">Minimum investment</span>
+        <span class="plan-min-val">$200</span>
+      </div>
+      <button class="btn-plan" onclick="openModal('short')">Invest in Sprint →</button>
+    </div>
+
+    <!-- MID TERM -->
+    <div class="plan-card mid featured">
+      <div class="featured-badge">⭐ Most Popular</div>
+      <span class="plan-tag">Mid Term</span>
+      <div class="plan-name">Momentum</div>
+      <div class="plan-duration">⏱ 6 Month Duration</div>
+      <div class="plan-return">
+        <div class="plan-return-val">20%</div>
+        <div class="plan-return-lbl">Target return at maturity</div>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><div class="feat-check">✓</div><span>Best balance of risk, time, and return potential</span></li>
+        <li><div class="feat-check">✓</div><span>Capital + full 20% return paid at 6-month maturity</span></li>
+        <li><div class="feat-check">✓</div><span>If we fall short, you get 100% of profits made — we earn $0</span></li>
+        <li><div class="feat-check">✓</div><span>Zero management fees, zero hidden charges</span></li>
+        <li><div class="feat-check">✓</div><span>Monthly progress updates via WhatsApp</span></li>
+        <li><div class="feat-check">✓</div><span>Signed investment agreement via WhatsApp</span></li>
+      </ul>
+      <div class="plan-min">
+        <span class="plan-min-lbl">Minimum investment</span>
+        <span class="plan-min-val">$200</span>
+      </div>
+      <button class="btn-plan" onclick="openModal('mid')">Invest in Momentum →</button>
+    </div>
+
+    <!-- LONG TERM -->
+    <div class="plan-card long">
+      <span class="plan-tag">Long Term</span>
+      <div class="plan-name">Legacy</div>
+      <div class="plan-duration">⏱ 1 Year Duration</div>
+      <div class="plan-return">
+        <div class="plan-return-val">40%</div>
+        <div class="plan-return-lbl">Target return at maturity</div>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><div class="feat-check">✓</div><span>Maximum return potential for patient capital</span></li>
+        <li><div class="feat-check">✓</div><span>Capital + full 40% return paid at 12-month maturity</span></li>
+        <li><div class="feat-check">✓</div><span>If we fall short, you get 100% of profits made — we earn $0</span></li>
+        <li><div class="feat-check">✓</div><span>Zero management fees, zero hidden charges</span></li>
+        <li><div class="feat-check">✓</div><span>Monthly progress updates via WhatsApp</span></li>
+        <li><div class="feat-check">✓</div><span>Signed investment agreement via WhatsApp</span></li>
+      </ul>
+      <div class="plan-min">
+        <span class="plan-min-lbl">Minimum investment</span>
+        <span class="plan-min-val">$200</span>
+      </div>
+      <button class="btn-plan" onclick="openModal('long')">Invest in Legacy →</button>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- OUR MODEL -->
+<section class="section">
+  <div class="section-label">Our Model</div>
+  <div class="section-title">We Only Win<br>When You Win.</div>
+  <p class="section-sub">No management fees. No fixed charges. Our payment is only the excess above your target return.</p>
+  <div class="model-grid">
+    <div class="model-card">
+      <div class="model-icon">📉</div>
+      <div class="model-title">If We Fall Short of Target</div>
+      <div class="model-desc">If the fund performs below your target return, you receive your full capital back plus <strong style="color:var(--off-white)">100% of whatever the fund actually made</strong>. bSiFinance takes zero fee. We only earn when we hit or exceed your target — not before.</div>
+      <div class="model-example">
+        <strong>Example — Sprint Plan</strong>
+        You invest $500. Target is 5%. Fund returns 3% (below target).<br>You receive: <strong style="color:var(--green)">$515</strong> — full capital + the entire 3% profit.<br>bSiFinance earns: <strong style="color:var(--red)">$0</strong>.
+      </div>
+    </div>
+    <div class="model-card">
+      <div class="model-icon">📈</div>
+      <div class="model-title">If We Exceed Target</div>
+      <div class="model-desc">If the fund outperforms your target return, you receive your capital plus your agreed target return. We keep the surplus above your target as our performance fee.</div>
+      <div class="model-example">
+        <strong>Example — Momentum Plan</strong>
+        You invest $500. Fund returns 35% (above 20% target).<br>You receive: <strong style="color:var(--gold)">$600</strong> (capital + your 20%).<br>bSiFinance earns the remaining 15%.
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- INDUSTRY COMPARISON -->
+<section class="section">
+  <div class="section-label">Industry Context</div>
+  <div class="section-title">How the World's Top<br>Diversified Funds Have Performed</div>
+  <p class="section-sub">Real reported figures from institutional funds trading indices, futures and diversified assets — the same markets bSiFinance operates in.</p>
+  <div class="compare-wrap">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Fund</th>
+          <th>Strategy</th>
+          <th>2023</th>
+          <th>2024</th>
+          <th>2025</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="fund-name">Bridgewater Pure Alpha II</div><div class="fund-origin">Connecticut, USA · $92B AUM · Ray Dalio</div></td>
+          <td style="color:var(--slate);font-size:12px">Global macro · Indices + bonds + FX</td>
+          <td class="ret-na">~+3%</td>
+          <td class="ret-na">~+3%</td>
+          <td class="ret-up">+26%</td>
+        </tr>
+        <tr>
+          <td><div class="fund-name">Man AHL Diversified Futures</div><div class="fund-origin">London, UK · ~400 global futures markets</div></td>
+          <td style="color:var(--slate);font-size:12px">Systematic futures · Indices + commodities + FX</td>
+          <td class="ret-dn">−5.22%</td>
+          <td class="ret-up">+1.78%</td>
+          <td class="ret-up">+4.44%</td>
+        </tr>
+        <tr>
+          <td><div class="fund-name">Winton Fund</div><div class="fund-origin">London, UK · $13.1B · Quant multi-strategy</div></td>
+          <td style="color:var(--slate);font-size:12px">All-quant · Equities + futures + indices</td>
+          <td class="ret-na">N/D</td>
+          <td class="ret-up">+10.3%</td>
+          <td class="ret-na">N/D</td>
+        </tr>
+        <tr>
+          <td><div class="fund-name">AQR Helix (Trend-Following)</div><div class="fund-origin">Connecticut, USA · Cliff Asness</div></td>
+          <td style="color:var(--slate);font-size:12px">Systematic trend · Futures + indices</td>
+          <td class="ret-na">N/D</td>
+          <td class="ret-up">+17.9%</td>
+          <td class="ret-up">+15%+</td>
+        </tr>
+        <tr>
+          <td><div class="fund-name">Marshall Wace TOPS Fund</div><div class="fund-origin">London, UK · $70.9B AUM</div></td>
+          <td style="color:var(--slate);font-size:12px">Alpha-capture · Global equities + indices</td>
+          <td class="ret-na">N/D</td>
+          <td class="ret-up">+22.7%</td>
+          <td class="ret-na">N/D</td>
+        </tr>
+        <tr>
+          <td><div class="fund-name">PIMCO TRENDS Managed Futures</div><div class="fund-origin">Global · ~70 markets · Commodities + FX + rates</div></td>
+          <td style="color:var(--slate);font-size:12px">Systematic trend · Diversified futures</td>
+          <td class="ret-up">+8.7%*</td>
+          <td class="ret-up">+8.7%*</td>
+          <td class="ret-up">+8.7%*</td>
+        </tr>
+        <tr>
+          <td><div class="fund-name">S&P 500 Index (benchmark)</div><div class="fund-origin">USA · Broad equity market reference</div></td>
+          <td style="color:var(--slate);font-size:12px">Passive index benchmark</td>
+          <td class="ret-up">+24%</td>
+          <td class="ret-up">+23%</td>
+          <td class="ret-up">+17%</td>
+        </tr>
+        <tr class="bsi-row">
+          <td><div class="fund-name">bSiFinance Managed Fund <span class="bsi-badge">Our Target</span></div><div class="fund-origin">Nigeria · Indices · Futures · Business investments</div></td>
+          <td style="color:var(--slate);font-size:12px">Diversified active fund</td>
+          <td style="color:var(--gold);font-weight:700">5–40%*</td>
+          <td style="color:var(--gold);font-weight:700">5–40%*</td>
+          <td style="color:var(--gold);font-weight:700">5–40%*</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:var(--slate);margin-top:16px;opacity:0.7">* Target returns per plan tier. Not guaranteed. PIMCO figure is 5-year annualised through Dec 2023. Bridgewater 2025 figure reported through Sept 2025. Past performance of referenced funds is not indicative of bSiFinance fund performance. N/D = Not publicly disclosed.</p>
+  </div>
+  <p style="font-size:11px;color:var(--slate);margin-top:16px;opacity:0.7">* Target returns per plan tier. Not guaranteed. Past performance of other funds is not indicative of bSiFinance fund performance. N/D = Not disclosed publicly.</p>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-label">FAQ</div>
+  <div class="section-title">Questions Answered</div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What exactly do you do with my money? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">Your capital is deployed across three categories: global index and equity trading (US30, S&P500, Germany40 and others), futures markets (commodity futures, interest rate futures and crypto futures), and direct investments in cashflow-positive businesses with strong return profiles. We diversify across these asset classes so that no single market condition can wipe out the fund's performance. We do not lend your money to third parties or deposit it into unvetted protocols without your knowledge.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What happens if you lose money? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">If the fund performs below your target return for the investment period, you receive your full capital back plus 100% of whatever profit the fund actually generated — even if that profit is below your target. For example, if your target was 5% but the fund only made 3%, you receive your capital plus the full 3%. We take zero fee in this scenario. You do not lose your principal, and you're never shorted on the actual gains made.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Are the returns guaranteed? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">No. The percentages listed (5%, 20%, 40%) are target returns, not guarantees. Crypto markets are volatile and no fund can guarantee returns. What we guarantee is that if we fall short, you receive your capital plus 100% of whatever profit was actually made — we earn nothing in that case. If we exceed the target, you receive your capital plus your full target return — we keep only the surplus above target as our fee.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How and when do I receive my returns? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">Returns are paid at the end of your investment period — 30 days for Sprint, 6 months for Momentum, and 12 months for Legacy. Payment is made to your Nigerian bank account or crypto wallet, whichever you prefer. We do not offer early withdrawal during the investment period.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the minimum investment? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">The minimum across all three plans is $200 (or Naira equivalent at current rate). There is no maximum — larger investments are welcome and managed with the same care.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I pay? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">You can invest via crypto transfer (USDT, BTC, ETH, BNB, SOL) or Nigerian bank transfer. After submitting your investment application, you send your capital and upload proof. We verify and send your signed investment agreement via WhatsApp within 24 hours.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is there a contract? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">Yes. Every investor receives a signed investment agreement before any capital is deployed. The contract outlines your plan, duration, target return, capital protection clause, and payout terms. You must accept the agreement before your investment begins.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I invest in multiple plans at once? <span class="faq-arrow">⌄</span></div>
+      <div class="faq-a">Yes. You can hold multiple plans simultaneously — for example, a Sprint plan while waiting for a Momentum plan to mature. Each investment is treated as a separate contract with its own start date, maturity date, and payout.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2>Put Your Capital<br>to Work Today.</h2>
+    <p>Start with as little as $200. No fees. No guesswork. A managed fund that only profits when you do.</p>
+    <div class="cta-actions">
+      <button class="btn-gold" onclick="openModal('short')">⚡ Sprint — 1 Month · 5%</button>
+      <button class="btn-gold" style="background:var(--blue);color:#fff" onclick="openModal('mid')">📈 Momentum — 6 Months · 20%</button>
+      <button class="btn-gold" style="background:linear-gradient(135deg,#C99800,#F5B800)" onclick="openModal('long')">🏆 Legacy — 1 Year · 40%</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="invest-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">bSi<span>Finance</span></div>
+      <div style="font-size:12px;color:var(--slate);margin-bottom:12px">A division of <a href="index.html" style="color:var(--slate);text-decoration:underline">bSiHub</a></div>
+      <div class="footer-links">
+        <a href="exchange.html">Exchange</a>
+        <a href="academy.html">Academy</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-disclaimer">
+      <strong style="color:var(--slate-light);font-size:12px;display:block;margin-bottom:6px">Important Disclaimers</strong>
+      bSiFinance is not a licensed securities dealer, broker, or registered investment adviser. The bSiFinance Managed Fund is a private fund agreement between bSiFinance and individual investors. Returns are not guaranteed. All investments carry risk including the potential loss of principal. Past performance of referenced third-party funds is not indicative of bSiFinance fund performance or future results. Crypto markets are highly volatile. Only invest capital you can afford to lock for the agreed duration. This page is for informational purposes only and does not constitute financial advice.
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════ INVEST MODAL ══════════════════ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+
+    <!-- FORM -->
+    <div class="modal-form" id="modalForm">
+      <div class="modal-plan-header" id="modalPlanHeader"></div>
+
+      <div class="modal-section">
+        <div class="modal-label">Your details</div>
+        <input class="modal-input" id="invName" placeholder="Full name" style="margin-bottom:10px">
+        <div class="field-error" id="invNameErr">Required</div>
+        <input class="modal-input" id="invPhone" placeholder="WhatsApp number" style="margin-top:4px">
+        <div class="field-error" id="invPhoneErr">Required</div>
+        <input class="modal-input" id="invEmail" placeholder="Email address (optional)" style="margin-top:10px">
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-label">Investment amount</div>
+        <div class="amount-row" style="position:relative">
+          <input class="modal-input" id="invAmount" type="number" placeholder="200" min="200" step="1" oninput="updateTotal()" style="padding-right:60px;font-size:22px;font-weight:700">
+          <span class="amount-suffix">USD</span>
+        </div>
+        <div class="field-error" id="invAmtErr">Minimum investment is $200</div>
+        <div style="font-size:11px;color:var(--slate);margin-top:6px">≈ ₦<span id="ngnEquiv">330,000</span> at current rate</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-label">Payment method</div>
+        <div class="pay-method-grid">
+          <div class="pay-method selected" id="pmCrypto" onclick="selectPM('crypto')">
+            <div class="pay-method-icon">🔐</div>
+            <div class="pay-method-name">Crypto</div>
+            <div class="pay-method-sub">USDT, BTC, ETH…</div>
+          </div>
+          <div class="pay-method" id="pmBank" onclick="selectPM('bank')">
+            <div class="pay-method-icon">🏦</div>
+            <div class="pay-method-name">Bank Transfer</div>
+            <div class="pay-method-sub">Naira equivalent</div>
+          </div>
+        </div>
+        <!-- Crypto info -->
+        <div class="payment-info show" id="cryptoInfo">
+          <div class="modal-label" style="margin-bottom:8px">Select coin</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="cryptoOpts">
+            <button class="crypto-opt selected" onclick="selectCoin('USDT','TRC-20','TQn8xJcF2mH9k7rLpVwYeZsAo5bDuXNq3R',this)" style="background:var(--navy-light);border:1.5px solid var(--gold);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;color:var(--off-white)">USDT</button>
+            <button class="crypto-opt" onclick="selectCoin('BTC','Bitcoin','bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh',this)" style="background:var(--navy-light);border:1.5px solid transparent;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;color:var(--slate)">BTC</button>
+            <button class="crypto-opt" onclick="selectCoin('ETH','ERC-20','0x742d35Cc6634C0532925a3b8D4C9e8f2Ab0E9fA3',this)" style="background:var(--navy-light);border:1.5px solid transparent;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;color:var(--slate)">ETH</button>
+            <button class="crypto-opt" onclick="selectCoin('BNB','BEP-20','0x742d35Cc6634C0532925a3b8D4C9e8f2Ab0E9fA3',this)" style="background:var(--navy-light);border:1.5px solid transparent;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;color:var(--slate)">BNB</button>
+            <button class="crypto-opt" onclick="selectCoin('SOL','Solana','7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU',this)" style="background:var(--navy-light);border:1.5px solid transparent;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;color:var(--slate)">SOL</button>
+          </div>
+          <div style="background:var(--navy-light);border-radius:8px;padding:12px 14px">
+            <div style="font-size:10px;color:var(--slate);font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px">Send to wallet</div>
+            <div style="font-size:11px;font-weight:600;color:var(--gold);word-break:break-all;letter-spacing:0.02em;line-height:1.6;margin-bottom:8px" id="investWalletAddr">TQn8xJcF2mH9k7rLpVwYeZsAo5bDuXNq3R</div>
+            <div style="font-size:10px;color:var(--slate);margin-bottom:8px" id="investNetDisplay">Network: TRC-20</div>
+            <button onclick="copyInvestWallet()" style="background:rgba(245,184,0,0.1);border:1px solid rgba(245,184,0,0.3);border-radius:6px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--gold);cursor:pointer;font-family:Inter,sans-serif" id="copyInvestBtn">📋 Copy Address</button>
+          </div>
+        </div>
+        <!-- Bank info -->
+        <div class="payment-info" id="bankInfo">
+          <div class="pay-info-row"><span class="lbl">Bank</span><span class="val">KUDA Bank</span></div>
+          <div class="pay-info-row"><span class="lbl">Account Name</span><span class="val">Tevasda Industries</span></div>
+          <div class="pay-info-row"><span class="lbl">Account Number</span><span class="val">3000649071 <button class="copy-inline" onclick="copyText('3000649071',this)">Copy</button></span></div>
+          <div class="pay-info-row"><span class="lbl">Amount (NGN)</span><span class="val" id="ngnBank">₦330,000</span></div>
+          <div style="font-size:11px;color:var(--slate);margin-top:8px">Use your full name as payment reference</div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-label">Upload payment proof</div>
+        <div class="proof-area">
+          <input type="file" accept="image/*,.pdf" onchange="handleProof(this)">
+          <div class="proof-icon">📸</div>
+          <div class="proof-text">Screenshot or receipt<br><strong>JPG, PNG or PDF</strong></div>
+          <div class="proof-preview" id="proofPreview"></div>
+        </div>
+        <div class="field-error" id="proofErr">Please upload proof of payment</div>
+      </div>
+
+      <div class="modal-section">
+        <div class="contract-box">
+          <input type="checkbox" id="contractCheck">
+          <label for="contractCheck">I understand this is an investment with target (not guaranteed) returns. I agree to the investment terms and will sign the full contract sent via WhatsApp before my capital is deployed.</label>
+        </div>
+        <div class="field-error" id="contractErr">Please accept the investment terms to continue</div>
+      </div>
+
+      <div class="invest-total">
+        <div class="invest-total-lbl" id="totalLbl">Investment total</div>
+        <div class="invest-total-val" id="totalVal">$200</div>
+      </div>
+
+      <button class="btn-invest-submit" onclick="submitInvestment()">Submit Investment Application →</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-circle">🏆</div>
+      <div class="success-title">Application Submitted!</div>
+      <div class="success-sub">Your investment application has been received. We'll verify your payment and send your signed investment agreement via WhatsApp within 24 hours.</div>
+      <div class="ref-box">
+        <div>
+          <div class="ref-lbl">Reference number</div>
+          <div class="ref-val" id="invRefNum">BSI-INV-000000</div>
+        </div>
+        <button class="copy-inline" onclick="copyRef()" style="font-size:13px">Copy</button>
+      </div>
+      <div class="next-steps">
+        <div class="next-steps-title">What happens next</div>
+        <div class="next-step"><div class="ns-num">1</div><span>We verify your payment (within a few hours)</span></div>
+        <div class="next-step"><div class="ns-num">2</div><span>We send your investment contract via WhatsApp for your signature</span></div>
+        <div class="next-step"><div class="ns-num">3</div><span>Once signed, your capital enters the fund and your duration begins</span></div>
+        <div class="next-step"><div class="ns-num">4</div><span>At maturity, your capital + returns are paid to your preferred account</span></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──
+const USDT_NGN_RATE = 1650;
+const INVEST_WALLETS = {
+  USDT: { addr: 'TQn8xJcF2mH9k7rLpVwYeZsAo5bDuXNq3R', net: 'TRC-20' },
+  BTC:  { addr: 'bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh', net: 'Bitcoin' },
+  ETH:  { addr: '0x742d35Cc6634C0532925a3b8D4C9e8f2Ab0E9fA3', net: 'ERC-20' },
+  BNB:  { addr: '0x742d35Cc6634C0532925a3b8D4C9e8f2Ab0E9fA3', net: 'BEP-20' },
+  SOL:  { addr: '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU', net: 'Solana' },
+};
+const PLANS = {
+  short: { name: 'Sprint', tag: 'Short Term', icon: '⚡', duration: '1 Month', target: '5%', color: 'var(--green)' },
+  mid:   { name: 'Momentum', tag: 'Mid Term', icon: '📈', duration: '6 Months', target: '20%', color: 'var(--blue)' },
+  long:  { name: 'Legacy', tag: 'Long Term', icon: '🏆', duration: '1 Year', target: '40%', color: 'var(--gold)' },
+};
+const BSI_CONFIG = {
+  supabaseUrl:    'https://tewuwhomunxgjbubirtm.supabase.co',
+  supabaseKey:    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRld3V3aG9tdW54Z2pidWJpcnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5OTE4NjQsImV4cCI6MjA5NzU2Nzg2NH0.eCX5ZuzdrE8iOEZeuMKvM_3ZQi3W95RHZL9uKk6OpEY',
+  telegramToken:  '8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms',
+  telegramChatId: '928078874',
+};
+
+let currentPlan = 'short';
+let currentPM = 'crypto';
+let currentCoin = 'USDT';
+let proofUploaded = false;
+let invRef = '';
+
+// ── MODAL ──
+function openModal(plan) {
+  currentPlan = plan;
+  proofUploaded = false;
+  document.getElementById('proofPreview').style.display = 'none';
+  document.getElementById('invAmount').value = '';
+  document.getElementById('ngnEquiv').textContent = '330,000';
+  document.getElementById('ngnBank').textContent = '₦330,000';
+  document.getElementById('totalVal').textContent = '$200';
+
+  const p = PLANS[plan];
+  document.getElementById('modalPlanHeader').innerHTML = `
+    <div class="modal-plan-icon">${p.icon}</div>
+    <div>
+      <div class="modal-plan-name" style="color:${p.color}">${p.name} Plan</div>
+      <div class="modal-plan-detail">${p.duration} · Target ${p.target} return · Min $200</div>
+    </div>`;
+  document.getElementById('totalLbl').textContent = `${p.name} Plan — ${p.duration} · ${p.target} target`;
+  document.getElementById('modalForm').classList.remove('hidden');
+  document.getElementById('modalSuccess').classList.remove('show');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ── PAYMENT ──
+function selectPM(method) {
+  currentPM = method;
+  document.getElementById('pmCrypto').classList.toggle('selected', method === 'crypto');
+  document.getElementById('pmBank').classList.toggle('selected', method === 'bank');
+  document.getElementById('cryptoInfo').classList.toggle('show', method === 'crypto');
+  document.getElementById('bankInfo').classList.toggle('show', method === 'bank');
+}
+
+function selectCoin(coin, net, addr, el) {
+  currentCoin = coin;
+  document.querySelectorAll('.crypto-opt').forEach(b => {
+    b.style.borderColor = 'transparent'; b.style.color = 'var(--slate)';
+  });
+  el.style.borderColor = 'var(--gold)'; el.style.color = 'var(--off-white)';
+  document.getElementById('investWalletAddr').textContent = addr;
+  document.getElementById('investNetDisplay').textContent = 'Network: ' + net;
+}
+
+function updateTotal() {
+  const amt = parseFloat(document.getElementById('invAmount').value) || 200;
+  const ngn = Math.round(amt * USDT_NGN_RATE);
+  document.getElementById('ngnEquiv').textContent = ngn.toLocaleString('en-NG');
+  document.getElementById('ngnBank').textContent = '₦' + ngn.toLocaleString('en-NG');
+  document.getElementById('totalVal').textContent = '$' + amt.toLocaleString();
+}
+
+function copyInvestWallet() {
+  const addr = document.getElementById('investWalletAddr').textContent;
+  navigator.clipboard.writeText(addr).then(() => {
+    const btn = document.getElementById('copyInvestBtn');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy Address', 2000);
+  });
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent; btn.textContent = '✓';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+
+function handleProof(input) {
+  const file = input.files[0]; if (!file) return;
+  proofUploaded = true;
+  const prev = document.getElementById('proofPreview');
+  prev.textContent = '✓ ' + file.name; prev.style.display = 'block';
+  document.getElementById('proofErr').classList.remove('show');
+}
+
+function copyRef() {
+  navigator.clipboard.writeText(invRef).then(() => {});
+}
+
+// ── SUBMIT ──
+async function submitInvestment() {
+  const name    = document.getElementById('invName').value.trim();
+  const phone   = document.getElementById('invPhone').value.trim();
+  const email   = document.getElementById('invEmail').value.trim();
+  const amount  = parseFloat(document.getElementById('invAmount').value);
+  const checked = document.getElementById('contractCheck').checked;
+  let ok = true;
+
+  if (!name)  { document.getElementById('invNameErr').classList.add('show');  ok = false; } else document.getElementById('invNameErr').classList.remove('show');
+  if (!phone) { document.getElementById('invPhoneErr').classList.add('show'); ok = false; } else document.getElementById('invPhoneErr').classList.remove('show');
+  if (!amount || amount < 200) { document.getElementById('invAmtErr').classList.add('show'); ok = false; } else document.getElementById('invAmtErr').classList.remove('show');
+  if (!proofUploaded) { document.getElementById('proofErr').classList.add('show'); ok = false; } else document.getElementById('proofErr').classList.remove('show');
+  if (!checked) { document.getElementById('contractErr').classList.add('show'); ok = false; } else document.getElementById('contractErr').classList.remove('show');
+  if (!ok) return;
+
+  const btn = document.querySelector('.btn-invest-submit');
+  btn.textContent = 'Submitting…'; btn.disabled = true;
+
+  invRef = 'BSI-INV-' + Date.now().toString().slice(-6);
+  const p = PLANS[currentPlan];
+
+  try {
+    // Supabase
+    await fetch(`${BSI_CONFIG.supabaseUrl}/rest/v1/investments`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': BSI_CONFIG.supabaseKey,
+        'Authorization': `Bearer ${BSI_CONFIG.supabaseKey}`,
+        'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({
+        ref: invRef, plan: currentPlan, plan_name: p.name,
+        duration: p.duration, target_return: p.target,
+        amount_usd: amount, pay_method: currentPM,
+        crypto_coin: currentPM === 'crypto' ? currentCoin : null,
+        client_name: name, phone, email: email || null, status: 'pending',
+      }),
+    });
+    // Telegram
+    const msg = `💼 <b>NEW INVESTMENT APPLICATION</b>
+─────────────────
+📌 Ref: <code>${invRef}</code>
+📊 Plan: <b>${p.icon} ${p.name}</b> (${p.tag})
+⏱ Duration: ${p.duration}
+🎯 Target: ${p.target} return
+💵 Amount: <b>$${amount.toLocaleString()}</b> (≈ ₦${Math.round(amount * USDT_NGN_RATE).toLocaleString('en-NG')})
+💳 Payment: ${currentPM === 'crypto' ? '🔐 ' + currentCoin : '🏦 Bank Transfer'}
+─────────────────
+👤 Name: ${name}
+📞 Phone: ${phone}
+${email ? '📧 Email: ' + email : ''}
+─────────────────
+⚡ Action: Verify payment → send signed investment contract via WhatsApp`;
+    await fetch(`https://api.telegram.org/bot${BSI_CONFIG.telegramToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: BSI_CONFIG.telegramChatId, text: msg, parse_mode: 'HTML' }),
+    });
+  } catch(e) { console.error('Submission error:', e); }
+
+  btn.disabled = false;
+  document.getElementById('invRefNum').textContent = invRef;
+  document.getElementById('modalForm').classList.add('hidden');
+  document.getElementById('modalSuccess').classList.add('show');
+}
+
+// ── FAQ ──
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+</script>
+
+
+
+
+
+
+
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    if (closeBtn) closeBtn.classList.remove('visible');
+    document.body.style.overflow = '';
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('open');
+    if (closeBtn) closeBtn.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  menu.classList.remove('open');
+  btn.classList.remove('open');
+  if (closeBtn) closeBtn.classList.remove('visible');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+
+</body>
+</html>

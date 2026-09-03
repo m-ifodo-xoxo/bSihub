@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Elohim Channel — Not For Ourselves. For Everyone.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --peach: #FAE8D8;
+    --peach-mid: #F5D5BC;
+    --peach-deep: #E8B899;
+    --white: #FFFFFF;
+    --cream: #FFFAF6;
+    --blue-soft: #D6E8F5;
+    --blue-accent: #6BA3C8;
+    --navy: #0A1628;
+    --slate: #6B7280;
+    --slate-light: #9CA3AF;
+    --gold: #C8973A;
+    --green-soft: #D1EAD8;
+    --green-accent: #4A9B6F;
+    --border: rgba(0,0,0,0.07);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--navy); min-height: 100vh; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; position: sticky; top: 0; z-index: 100; background: rgba(255,250,246,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .logo-wrap { display: flex; flex-direction: column; gap: 1px; text-decoration: none; }
+  .logo-main { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 900; color: var(--navy); line-height: 1; letter-spacing: -0.3px; }
+  .logo-main span { color: var(--gold); }
+  .logo-sub { font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate-light); }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-link { padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--slate); transition: all 0.2s; }
+  .nav-link:hover { color: var(--navy); background: rgba(0,0,0,0.04); }
+  .nav-link.active { color: var(--navy); font-weight: 700; }
+  .nav-cta { background: var(--navy); color: var(--white); padding: 9px 18px; border-radius: 8px; font-size: 13px; font-weight: 800; text-decoration: none; transition: all 0.2s; }
+  .nav-cta:hover { background: #1A3055; }
+
+  /* ── HERO ── */
+  .hero { background: linear-gradient(160deg, var(--peach) 0%, var(--white) 55%, var(--blue-soft) 100%); min-height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 24px; position: relative; overflow: hidden; }
+  .hero-circles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .hero-circle { position: absolute; border-radius: 50%; opacity: 0.35; }
+  .hero-circle-1 { width: 500px; height: 500px; background: radial-gradient(circle, var(--peach-mid), transparent 70%); top: -100px; left: -150px; }
+  .hero-circle-2 { width: 400px; height: 400px; background: radial-gradient(circle, var(--blue-soft), transparent 70%); bottom: -100px; right: -100px; }
+  .hero-circle-3 { width: 200px; height: 200px; background: radial-gradient(circle, var(--peach-deep), transparent 70%); top: 40%; right: 10%; opacity: 0.2; }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.8); border: 1px solid var(--peach-deep); color: var(--gold); font-size: 11px; font-weight: 700; padding: 6px 16px; border-radius: 20px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; backdrop-filter: blur(8px); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 6vw, 72px); font-weight: 900; line-height: 1.1; letter-spacing: -1px; color: var(--navy); margin-bottom: 12px; }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-tagline { font-family: 'Playfair Display', serif; font-size: clamp(16px, 2.5vw, 22px); font-style: italic; color: var(--slate); margin-bottom: 20px; letter-spacing: 0.01em; }
+  .hero-verse { font-size: 13px; color: var(--slate-light); margin-bottom: 40px; font-style: italic; }
+  .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn-primary { background: var(--navy); color: var(--white); border: none; border-radius: 10px; padding: 14px 30px; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block; font-family: 'Inter', sans-serif; }
+  .btn-primary:hover { background: #1A3055; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,22,40,0.18); }
+  .btn-outline { background: none; color: var(--navy); border: 1.5px solid rgba(10,22,40,0.2); border-radius: 10px; padding: 14px 30px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--navy); background: rgba(10,22,40,0.04); }
+
+  /* ── SECTIONS ── */
+  .section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(26px, 4vw, 44px); font-weight: 900; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 16px; color: var(--navy); }
+  .section-sub { font-size: 15px; color: var(--slate); max-width: 500px; line-height: 1.7; margin-bottom: 48px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ── MISSION CARDS ── */
+  .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .mission-card { border-radius: var(--radius-lg); padding: 36px 30px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .mission-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+  .mission-card.faith { background: linear-gradient(135deg, var(--peach), var(--peach-mid)); border: 1.5px solid var(--peach-deep); }
+  .mission-card.community { background: linear-gradient(135deg, var(--blue-soft), #E8F4FF); border: 1.5px solid var(--blue-accent); }
+  .mission-card.education { background: linear-gradient(135deg, var(--green-soft), #E0F2E8); border: 1.5px solid var(--green-accent); }
+  .mission-icon { font-size: 40px; margin-bottom: 18px; }
+  .mission-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .mission-desc { font-size: 14px; color: var(--slate); line-height: 1.7; }
+
+  /* ── WHAT WE DO ── */
+  .pillars-section { background: var(--navy); padding: 80px 40px; }
+  .pillars-inner { max-width: 1100px; margin: 0 auto; }
+  .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px; background: rgba(255,255,255,0.05); border-radius: var(--radius-lg); overflow: hidden; }
+  .pillar { background: rgba(255,255,255,0.03); padding: 36px 28px; transition: background 0.2s; }
+  .pillar:hover { background: rgba(255,255,255,0.06); }
+  .pillar-icon { font-size: 32px; margin-bottom: 16px; }
+  .pillar-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+  .pillar-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+  .pillar-tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 12px; margin-bottom: 14px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .tag-faith { background: rgba(200,151,58,0.2); color: var(--gold); border: 1px solid rgba(200,151,58,0.3); }
+  .tag-community { background: rgba(107,163,200,0.2); color: var(--blue-accent); border: 1px solid rgba(107,163,200,0.3); }
+  .tag-edu { background: rgba(74,155,111,0.2); color: #6EC494; border: 1px solid rgba(74,155,111,0.3); }
+
+  /* ── VERSE BANNER ── */
+  .verse-section { background: var(--peach); padding: 72px 40px; text-align: center; position: relative; overflow: hidden; }
+  .verse-section::before { content: '❝'; font-size: 200px; font-family: 'Playfair Display', serif; position: absolute; top: -40px; left: 20px; color: var(--peach-deep); opacity: 0.3; line-height: 1; }
+  .verse-text { font-family: 'Playfair Display', serif; font-size: clamp(18px, 3vw, 28px); font-style: italic; font-weight: 700; color: var(--navy); max-width: 700px; margin: 0 auto 16px; line-height: 1.55; position: relative; z-index: 1; }
+  .verse-ref { font-size: 13px; color: var(--gold); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; position: relative; z-index: 1; }
+
+  /* ── IMPACT NUMBERS ── */
+  .impact-section { background: var(--white); padding: 72px 40px; }
+  .impact-inner { max-width: 1100px; margin: 0 auto; }
+  .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center; }
+  .impact-num { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 900; color: var(--navy); letter-spacing: -2px; line-height: 1; margin-bottom: 8px; }
+  .impact-num span { color: var(--gold); }
+  .impact-lbl { font-size: 13px; color: var(--slate); font-weight: 500; line-height: 1.4; }
+
+  /* ── BACKER SECTION ── */
+  .backer-section { background: var(--blue-soft); padding: 72px 40px; }
+  .backer-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .backer-text .section-label { color: var(--blue-accent); }
+  .backer-card { background: var(--white); border-radius: var(--radius-lg); padding: 36px; box-shadow: 0 8px 40px rgba(10,22,40,0.08); text-align: center; }
+  .backer-logo { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+  .backer-logo span { color: var(--gold); }
+  .backer-logo-sub { font-size: 10px; color: var(--slate-light); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+  .backer-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+  .backer-quote { font-family: 'Playfair Display', serif; font-size: 15px; font-style: italic; color: var(--slate); line-height: 1.65; }
+
+  /* ── PARTNER SECTION ── */
+  .partner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .partner-card { border-radius: var(--radius-lg); padding: 36px 32px; border: 1.5px solid var(--border); background: var(--white); transition: all 0.3s; }
+  .partner-card:hover { border-color: var(--peach-deep); box-shadow: 0 8px 32px rgba(0,0,0,0.07); transform: translateY(-4px); }
+  .partner-card.financial { border-left: 4px solid var(--gold); }
+  .partner-card.mission { border-left: 4px solid var(--blue-accent); }
+  .partner-icon { font-size: 36px; margin-bottom: 16px; }
+  .partner-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .partner-desc { font-size: 14px; color: var(--slate); line-height: 1.7; margin-bottom: 24px; }
+  .partner-perks { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+  .partner-perks li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--navy); line-height: 1.4; }
+  .perk-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+  .financial .perk-dot { background: var(--gold); }
+  .mission .perk-dot { background: var(--blue-accent); }
+  .btn-partner-gold { width: 100%; background: var(--navy); color: var(--white); border: none; border-radius: var(--radius-sm); padding: 14px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .btn-partner-gold:hover { background: #1A3055; }
+  .btn-partner-blue { width: 100%; background: var(--blue-accent); color: var(--white); border: none; border-radius: var(--radius-sm); padding: 14px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .btn-partner-blue:hover { background: #5490B5; }
+
+  /* ── CONTACT MODAL ── */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(10,22,40,0.65); z-index: 1000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--white); border-radius: 24px 24px 0 0; width: 100%; max-width: 540px; padding: 28px; max-height: 92vh; overflow-y: auto; transform: translateY(40px); transition: transform 0.3s; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 24px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .modal-sub { font-size: 13px; color: var(--slate); margin-bottom: 24px; line-height: 1.55; }
+  .modal-type-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 20px; margin-bottom: 20px; }
+  .badge-financial { background: rgba(200,151,58,0.1); color: var(--gold); border: 1px solid rgba(200,151,58,0.25); }
+  .badge-mission { background: rgba(107,163,200,0.12); color: var(--blue-accent); border: 1px solid rgba(107,163,200,0.3); }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 11px; font-weight: 700; color: var(--navy); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  .form-input { width: 100%; background: var(--cream); border: 1.5px solid rgba(0,0,0,0.1); border-radius: var(--radius-sm); padding: 12px 15px; font-size: 14px; font-weight: 500; color: var(--navy); font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--navy); background: var(--white); }
+  .form-input::placeholder { color: var(--slate-light); font-weight: 400; }
+  .form-select { width: 100%; background: var(--cream); border: 1.5px solid rgba(0,0,0,0.1); border-radius: var(--radius-sm); padding: 12px 15px; font-size: 14px; color: var(--navy); font-family: 'Inter', sans-serif; outline: none; cursor: pointer; }
+  .form-textarea { width: 100%; background: var(--cream); border: 1.5px solid rgba(0,0,0,0.1); border-radius: var(--radius-sm); padding: 12px 15px; font-size: 14px; color: var(--navy); font-family: 'Inter', sans-serif; outline: none; resize: vertical; min-height: 90px; }
+  .form-textarea:focus { border-color: var(--navy); background: var(--white); }
+  .field-error { font-size: 11px; color: var(--red, #FF4D6D); margin-top: 4px; display: none; }
+  .field-error.show { display: block; }
+  .btn-submit-modal { width: 100%; background: var(--navy); color: var(--white); border: none; border-radius: var(--radius-sm); padding: 15px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; margin-top: 8px; }
+  .btn-submit-modal:hover { background: #1A3055; }
+  .btn-submit-modal.blue { background: var(--blue-accent); }
+  .btn-submit-modal.blue:hover { background: #5490B5; }
+
+  /* SUCCESS */
+  .modal-success { display: none; text-align: center; padding: 16px 0; }
+  .modal-success.show { display: block; }
+  .modal-form.hidden { display: none; }
+  .success-icon-wrap { font-size: 56px; margin-bottom: 16px; }
+  .success-title { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .success-sub { font-size: 14px; color: var(--slate); line-height: 1.65; margin-bottom: 24px; }
+  .ref-pill { display: inline-block; background: var(--peach); border: 1px solid var(--peach-deep); border-radius: 20px; padding: 8px 20px; font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+  .close-btn { background: var(--navy); color: var(--white); border: none; border-radius: var(--radius-sm); padding: 12px 28px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Inter', sans-serif; }
+
+  /* ── CTA ── */
+  .cta-section { background: linear-gradient(135deg, var(--navy), #1A2E50); padding: 80px 40px; text-align: center; }
+  .cta-inner { max-width: 600px; margin: 0 auto; }
+  .cta-inner h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 5vw, 48px); font-weight: 900; color: var(--white); margin-bottom: 16px; line-height: 1.15; }
+  .cta-inner h2 em { font-style: italic; color: var(--peach-mid); }
+  .cta-inner p { font-size: 15px; color: rgba(255,255,255,0.45); margin-bottom: 36px; line-height: 1.65; }
+  .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn-cta-light { background: var(--white); color: var(--navy); border: none; border-radius: 10px; padding: 14px 28px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-cta-light:hover { background: var(--off-white, #F8F9FC); transform: translateY(-2px); }
+  .btn-cta-peach { background: var(--peach-mid); color: var(--navy); border: none; border-radius: 10px; padding: 14px 28px; font-size: 14px; font-weight: 800; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+  .btn-cta-peach:hover { background: var(--peach-deep); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--cream); border-top: 1px solid var(--border); padding: 36px 40px; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--navy); }
+  .footer-logo span { color: var(--gold); }
+  .footer-backed { font-size: 11px; color: var(--slate-light); margin-top: 3px; }
+  .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+  .footer-links a { font-size: 13px; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--navy); }
+  .footer-copy { width: 100%; font-size: 11px; color: var(--slate-light); padding-top: 16px; border-top: 1px solid var(--border); margin-top: 8px; text-align: center; }
+
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 60px 20px; min-height: auto; }
+    .section { padding: 60px 20px; }
+    .pillars-section, .verse-section, .impact-section, .backer-section, .cta-section { padding: 60px 20px; }
+    .backer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .partner-grid { grid-template-columns: 1fr; }
+    .modal { border-radius: 20px 20px 0 0; }
+    footer { padding: 28px 20px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+  }
+  @media (min-width: 1024px) {
+    nav { padding: 18px 60px; }
+    .section { padding: 100px 60px; max-width: 1200px; }
+    .pillars-section { padding: 100px 60px; }
+    .pillars-grid { grid-template-columns: repeat(4, 1fr); }
+    .modal-overlay { align-items: center; }
+    .modal { border-radius: 20px; }
+  }
+
+
+    
+
+  
+    /* ── FULLSCREEN MENU ── */
+    .hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 40px; height: 40px; cursor: pointer; z-index: 10001; background: none !important; border: none !important; border-radius: 0 !important; padding: 6px; flex-shrink: 0; position: relative; -webkit-appearance: none; appearance: none; outline: none; box-shadow: none !important; }
+    .hamburger span { display: block; height: 2px; background: var(--off-white, #F8F9FC); border-radius: 2px; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); transform-origin: center; width: 24px; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .fullscreen-menu { position: fixed; inset: 0; background: #070F1E; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+    .fullscreen-menu.open { opacity: 1; pointer-events: all; }
+
+    /* Close X button — always visible on top */
+    .fs-close-btn { position: fixed; top: 20px; right: 20px; z-index: 10002; width: 44px; height: 44px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; font-size: 18px; color: #fff; font-family: 'Inter', sans-serif; }
+    .fs-close-btn:hover { background: rgba(255,255,255,0.14); }
+    .fs-close-btn.visible { display: flex; }
+
+    .fs-links { display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; padding: 0 32px; }
+
+    .fs-nav-item { display: flex; align-items: center; gap: 16px; padding: 14px 0; width: 100%; max-width: 320px; justify-content: center; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease, transform 0.4s ease; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .fs-nav-item:first-child { border-top: 1px solid rgba(255,255,255,0.05); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(2) { transition-delay: 0.10s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(4) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+    .fullscreen-menu.open .fs-nav-item:nth-child(6) { transition-delay: 0.30s; opacity: 1; transform: translateY(0); }
+
+    .fs-num { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold, #F5B800); letter-spacing: 0.08em; width: 20px; text-align: right; flex-shrink: 0; }
+    .fs-nav-link { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; line-height: 1; flex: 1; }
+    .fs-nav-link:hover { color: #fff; }
+    .fs-nav-link.fs-active { color: #fff; }
+    .fs-arrow { font-size: 14px; color: rgba(255,255,255,0.15); flex-shrink: 0; transition: all 0.2s; }
+    .fs-nav-item:hover .fs-arrow { color: var(--gold, #F5B800); transform: translateX(4px); }
+
+    .fs-cta-wrap { margin-top: 32px; opacity: 0; transform: translateY(20px); transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s; }
+    .fullscreen-menu.open .fs-cta-wrap { opacity: 1; transform: translateY(0); }
+    .fs-nav-cta { background: var(--gold, #F5B800); color: #0A1628; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 800; padding: 14px 36px; border-radius: 10px; text-decoration: none; display: inline-block; transition: all 0.2s; letter-spacing: -0.2px; }
+    .fs-nav-cta:hover { background: #FFD040; }
+
+    .fs-bottom { position: fixed; bottom: 32px; font-size: 10px; color: rgba(255,255,255,0.15); font-family: 'Inter', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.4s ease 0.35s; }
+    .fullscreen-menu.open .fs-bottom { opacity: 1; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex !important; }
+      .nav-right, .nav-links { display: none !important; }
+      nav { justify-content: space-between; }
+      html, body { overflow-x: hidden; max-width: 100vw; }
+    }
+
+  </style>
+</head>
+<body>
+<button class="fs-close-btn" id="fsCloseBtn" onclick="closeMenu()">✕</button>
+<div class="fullscreen-menu" id="fsMenu">
+  <div class="fs-links">
+    <div class="fs-nav-item"><span class="fs-num">01</span><a href="exchange.html" class="fs-nav-link" onclick="closeMenu()">Exchange</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">02</span><a href="academy.html" class="fs-nav-link" onclick="closeMenu()">Academy</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">03</span><a href="invest.html" class="fs-nav-link" onclick="closeMenu()">Invest</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">04</span><a href="logistics.html" class="fs-nav-link" onclick="closeMenu()">Logistics</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">05</span><a href="foundation.html" class="fs-nav-link fs-active" onclick="closeMenu()">Foundation</a><span class="fs-arrow">→</span></div>
+    <div class="fs-nav-item"><span class="fs-num">06</span><a href="energy.html" class="fs-nav-link" onclick="closeMenu()">Energies</a><span class="fs-arrow">→</span></div>
+  </div>
+  <div class="fs-cta-wrap"><a href="foundation.html#partner" class="fs-nav-cta" onclick="closeMenu()">Partner With Us →</a></div>
+  <div class="fs-bottom">bSiHub · All Rights Reserved</div>
+</div>
+
+<nav>
+  <a href="index.html" class="logo-wrap">
+    <div class="logo-main">The <span>Elohim</span> Channel</div>
+    <div class="logo-sub">Backed by bSiHub</div>
+  </a>
+  <div class="nav-links">
+    <a href="exchange.html" class="nav-link">Exchange</a>
+    <a href="academy.html" class="nav-link">Academy</a>
+    <a href="invest.html" class="nav-link">Invest</a>
+    <a href="logistics.html" class="nav-link">Logistics</a>
+    <a href="energy.html" class="nav-link">Energies</a>
+    <a href="#" class="nav-link active">Foundation</a>
+    <a href="#partner" class="nav-cta">Partner With Us</a>
+  </div>
+<button class="hamburger dark-bars" id="hamburger" onclick="toggleMenu()" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-circles">
+    <div class="hero-circle hero-circle-1"></div>
+    <div class="hero-circle hero-circle-2"></div>
+    <div class="hero-circle hero-circle-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ The Elohim Channel Foundation</div>
+    <h1>Not For Ourselves.<br><em>For Everyone.</em></h1>
+    <div class="hero-tagline">Faith. Community. Education.</div>
+    <div class="hero-verse">Philippians 2:3–4 — "In humility, value others above yourselves."</div>
+    <div class="hero-actions">
+      <a href="#partner" class="btn-primary">Partner With Us →</a>
+      <a href="#mission" class="btn-outline">Our Mission</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- MISSION -->
+<section class="section" id="mission">
+  <div class="section-label">Our Mission</div>
+  <div class="section-title">Three Pillars.<br>One Purpose.</div>
+  <p class="section-sub">The Elohim Channel exists to serve all people through the Gospel, community impact and access to education — regardless of background or circumstance.</p>
+  <div class="mission-grid">
+    <div class="mission-card faith">
+      <div class="mission-icon">✝️</div>
+      <div class="mission-title">Faith</div>
+      <div class="mission-desc">Advancing the Gospel through partnerships with ministries and churches. Sponsoring events that bring communities together in worship, purpose and spiritual growth.</div>
+    </div>
+    <div class="mission-card community">
+      <div class="mission-icon">🤲</div>
+      <div class="mission-title">Community</div>
+      <div class="mission-desc">Reaching people where they are — through outreaches, sponsored community events and programmes designed to create meaningful, lasting impact in everyday lives.</div>
+    </div>
+    <div class="mission-card education">
+      <div class="mission-icon">📖</div>
+      <div class="mission-title">Education</div>
+      <div class="mission-desc">Providing scholarships and educational support to those who need it most, opening doors that financial barriers would otherwise keep closed.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSE BANNER -->
+<div class="verse-section">
+  <div class="verse-text">"Do nothing out of selfish ambition or vain conceit — in humility, value others above yourselves."</div>
+  <div class="verse-ref">Philippians 2:3 · The Foundation of Everything We Do</div>
+</div>
+
+<!-- PILLARS — WHAT WE DO -->
+<div class="pillars-section">
+  <div class="pillars-inner">
+    <div class="section-label" style="color:var(--gold)">What We Do</div>
+    <div class="section-title" style="color:var(--white);font-family:'Playfair Display',serif">Every Action<br>Rooted in Purpose.</div>
+    <p class="section-sub" style="color:rgba(255,255,255,0.45)">From the pulpit to the classroom to the street — the Elohim Channel shows up.</p>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <span class="pillar-tag tag-faith">Faith</span>
+        <div class="pillar-icon">🕊️</div>
+        <div class="pillar-title">Gospel Outreaches</div>
+        <div class="pillar-desc">Organised outreach programmes bringing the message of hope, love and the Gospel to communities across Nigeria.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-tag tag-community">Community</span>
+        <div class="pillar-icon">🎪</div>
+        <div class="pillar-title">Impact Events</div>
+        <div class="pillar-desc">Sponsoring and organising community events that create tangible, meaningful impact — from welfare drives to empowerment programmes.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-tag tag-edu">Education</span>
+        <div class="pillar-icon">🎓</div>
+        <div class="pillar-title">Scholarships</div>
+        <div class="pillar-desc">Identifying and funding deserving students who lack the financial means to access quality education at all levels.</div>
+      </div>
+      <div class="pillar">
+        <span class="pillar-tag tag-faith">Faith</span>
+        <div class="pillar-icon">⛪</div>
+        <div class="pillar-title">Church & Ministry Partnerships</div>
+        <div class="pillar-desc">Collaborating with churches and ministries to amplify their reach, support their programmes and push the Gospel further.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- IMPACT NUMBERS -->
+<div class="impact-section">
+  <div class="impact-inner">
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-label" style="justify-content:center;display:flex">Impact</div>
+      <div class="section-title" style="text-align:center;max-width:500px;margin:0 auto">Every Number<br>Is a Life Touched.</div>
+    </div>
+    <div class="impact-grid">
+      <div>
+        <div class="impact-num">3<span>+</span></div>
+        <div class="impact-lbl">Years of active community service and outreach</div>
+      </div>
+      <div>
+        <div class="impact-num">∞</div>
+        <div class="impact-lbl">Lives reached through Gospel outreaches and events</div>
+      </div>
+      <div>
+        <div class="impact-num">2<span>+</span></div>
+        <div class="impact-lbl">Ministry and church partnerships active</div>
+      </div>
+      <div>
+        <div class="impact-num">1</div>
+        <div class="impact-lbl">Mission — serve others before ourselves</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- BACKER SECTION -->
+<div class="backer-section">
+  <div class="backer-inner">
+    <div class="backer-text">
+      <div class="section-label">Our Backer</div>
+      <div class="section-title">Backed by<br>bSiHub.</div>
+      <p style="font-size:15px;color:var(--slate);line-height:1.7;margin-bottom:0">The Elohim Channel is financially backed by bSiHub — a Nigerian fintech company operating across crypto exchange, education, investment and logistics. The backing reflects a belief that businesses have a responsibility to serve communities, not just markets.</p>
+    </div>
+    <div class="backer-card">
+      <div class="backer-logo">bSi<span>Finance</span></div>
+      <div class="backer-logo-sub">Primary Backer · bSiHub.com</div>
+      <div class="backer-divider"></div>
+      <div class="backer-quote">"We built bSiHub to create value — but value means nothing if it doesn't reach beyond the boardroom. The Elohim Channel is how we give back."</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- PARTNER SECTION -->
+<section class="section" id="partner">
+  <div class="section-label">Partnership</div>
+  <div class="section-title">Join the Mission.<br>Two Ways to Partner.</div>
+  <p class="section-sub">Whether you want to support the work financially or invite us to partner with your ministry, church or organisation — we want to hear from you.</p>
+  <div class="partner-grid">
+
+    <!-- FINANCIAL PARTNER -->
+    <div class="partner-card financial">
+      <div class="partner-icon">💛</div>
+      <div class="partner-title">Financial Partnership</div>
+      <p class="partner-desc">Support the cause by contributing financially to the Elohim Channel's programmes — outreaches, scholarships, events and ministry partnerships.</p>
+      <ul class="partner-perks">
+        <li><div class="perk-dot"></div><span>Fund scholarships for deserving students</span></li>
+        <li><div class="perk-dot"></div><span>Sponsor community outreach events and programmes</span></li>
+        <li><div class="perk-dot"></div><span>Support Gospel advancement through church partnerships</span></li>
+        <li><div class="perk-dot"></div><span>Receive regular updates on impact of your contribution</span></li>
+      </ul>
+      <button class="btn-partner-gold" onclick="openModal('financial')">Partner Financially →</button>
+    </div>
+
+    <!-- MISSION PARTNER -->
+    <div class="partner-card mission">
+      <div class="partner-icon">🤝</div>
+      <div class="partner-title">Mission Partnership</div>
+      <p class="partner-desc">Are you a ministry, church, NGO or organisation whose mission aligns with ours? Reach out and let's explore how we can serve together.</p>
+      <ul class="partner-perks">
+        <li><div class="perk-dot"></div><span>Co-organise outreaches, crusades or community events</span></li>
+        <li><div class="perk-dot"></div><span>Access financial backing for qualifying programmes</span></li>
+        <li><div class="perk-dot"></div><span>Expand your reach through the Elohim Channel network</span></li>
+        <li><div class="perk-dot"></div><span>Build a long-term partnership rooted in shared purpose</span></li>
+      </ul>
+      <button class="btn-partner-blue" onclick="openModal('mission')">Seek Partnership →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <h2>Not For Ourselves.<br><em>For Everyone.</em></h2>
+    <p>The Elohim Channel exists to serve. Join us — as a partner, a supporter, or simply someone who believes that faith and generosity can change communities.</p>
+    <div class="cta-actions">
+      <button class="btn-cta-light" onclick="openModal('financial')">💛 Give Financially</button>
+      <button class="btn-cta-peach" onclick="openModal('mission')">🤝 Partner With Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">The <span>Elohim</span> Channel</div>
+      <div class="footer-backed">A foundation backed by bSiHub · <a href="index.html" style="color:var(--slate)">bsihub.com</a></div>
+    </div>
+    <div class="footer-links">
+      <a href="exchange.html">Exchange</a>
+      <a href="academy.html">Academy</a>
+      <a href="invest.html">Invest</a>
+      <a href="logistics.html">Logistics</a>
+    </div>
+    <div class="footer-copy">© 2026 The Elohim Channel · "Not For Ourselves. For Everyone." · Philippians 2:3–4</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlay(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-form" id="modalForm">
+      <div class="modal-title" id="modalTitle">Partner With Us</div>
+      <div class="modal-sub" id="modalSub">Fill in your details and we'll reach out to discuss how we can work together.</div>
+      <div class="modal-type-badge badge-financial" id="modalBadge">💛 Financial Partnership</div>
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-input" id="pName" placeholder="Your full name">
+        <div class="field-error" id="pNameErr">Required</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Organisation / Church / Ministry</label>
+        <input class="form-input" id="pOrg" placeholder="Name of your organisation (optional)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp</label>
+        <input class="form-input" id="pPhone" placeholder="Your WhatsApp number">
+        <div class="field-error" id="pPhoneErr">Required</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="pEmail" placeholder="you@email.com">
+        <div class="field-error" id="pEmailErr">Required</div>
+      </div>
+      <div class="form-group" id="financialAmtGroup">
+        <label class="form-label">How would you like to contribute?</label>
+        <select class="form-select" id="pContrib">
+          <option value="">— Select —</option>
+          <option>One-time donation</option>
+          <option>Monthly giving</option>
+          <option>Sponsor a specific programme / event</option>
+          <option>Fund a scholarship</option>
+          <option>Other — I'll explain below</option>
+        </select>
+      </div>
+      <div class="form-group" id="missionTypeGroup" style="display:none">
+        <label class="form-label">Type of Partnership Sought</label>
+        <select class="form-select" id="pPartnerType">
+          <option value="">— Select —</option>
+          <option>Co-organise outreach / crusade</option>
+          <option>Sponsor our programme / event</option>
+          <option>Request funding support for our ministry</option>
+          <option>Long-term ministry partnership</option>
+          <option>Other — I'll explain below</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell us more</label>
+        <textarea class="form-textarea" id="pMessage" placeholder="Share more about yourself, your organisation, and how you'd like to partner with The Elohim Channel..."></textarea>
+        <div class="field-error" id="pMsgErr">Please tell us a bit more</div>
+      </div>
+
+      <button class="btn-submit-modal" id="modalSubmitBtn" onclick="submitPartner()">Submit →</button>
+    </div>
+
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-icon-wrap">🕊️</div>
+      <div class="success-title">Message Received!</div>
+      <div class="success-sub">Thank you for reaching out. The Elohim Channel team will contact you via WhatsApp or email within 24–48 hours.</div>
+      <div class="ref-pill" id="partnerRef">TEC-000000</div>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BSI_CONFIG = {
+  supabaseUrl:    'https://tewuwhomunxgjbubirtm.supabase.co',
+  supabaseKey:    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRld3V3aG9tdW54Z2pidWJpcnRtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5OTE4NjQsImV4cCI6MjA5NzU2Nzg2NH0.eCX5ZuzdrE8iOEZeuMKvM_3ZQi3W95RHZL9uKk6OpEY',
+  telegramToken:  '8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms',
+  telegramChatId: '928078874',
+};
+
+let partnerType = 'financial';
+
+function openModal(type) {
+  partnerType = type;
+  const isFinancial = type === 'financial';
+  document.getElementById('modalTitle').textContent = isFinancial ? 'Financial Partnership' : 'Mission Partnership';
+  document.getElementById('modalSub').textContent = isFinancial
+    ? 'Tell us how you\'d like to support the Elohim Channel and we\'ll reach out to discuss.'
+    : 'Share details about your ministry or organisation and let\'s explore working together.';
+  document.getElementById('modalBadge').textContent = isFinancial ? '💛 Financial Partnership' : '🤝 Mission Partnership';
+  document.getElementById('modalBadge').className = 'modal-type-badge ' + (isFinancial ? 'badge-financial' : 'badge-mission');
+  document.getElementById('financialAmtGroup').style.display = isFinancial ? 'block' : 'none';
+  document.getElementById('missionTypeGroup').style.display = isFinancial ? 'none' : 'block';
+  const btn = document.getElementById('modalSubmitBtn');
+  btn.className = 'btn-submit-modal' + (isFinancial ? '' : ' blue');
+  document.getElementById('modalForm').classList.remove('hidden');
+  document.getElementById('modalSuccess').classList.remove('show');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlay(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+async function submitPartner() {
+  const name    = document.getElementById('pName').value.trim();
+  const phone   = document.getElementById('pPhone').value.trim();
+  const email   = document.getElementById('pEmail').value.trim();
+  const message = document.getElementById('pMessage').value.trim();
+  const org     = document.getElementById('pOrg').value.trim();
+  let ok = true;
+  if (!name)    { document.getElementById('pNameErr').classList.add('show');  ok=false; } else document.getElementById('pNameErr').classList.remove('show');
+  if (!phone)   { document.getElementById('pPhoneErr').classList.add('show'); ok=false; } else document.getElementById('pPhoneErr').classList.remove('show');
+  if (!email)   { document.getElementById('pEmailErr').classList.add('show'); ok=false; } else document.getElementById('pEmailErr').classList.remove('show');
+  if (!message) { document.getElementById('pMsgErr').classList.add('show');   ok=false; } else document.getElementById('pMsgErr').classList.remove('show');
+  if (!ok) return;
+
+  const btn = document.getElementById('modalSubmitBtn');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+
+  const ref = 'TEC-' + Date.now().toString().slice(-6);
+  const contrib = partnerType === 'financial'
+    ? document.getElementById('pContrib').value
+    : document.getElementById('pPartnerType').value;
+
+  try {
+    await fetch(`${BSI_CONFIG.supabaseUrl}/rest/v1/foundation_partners`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': BSI_CONFIG.supabaseKey,
+        'Authorization': `Bearer ${BSI_CONFIG.supabaseKey}`,
+        'Prefer': 'return=minimal',
+      },
+      body: JSON.stringify({
+        ref, type: partnerType, name, organisation: org || null,
+        phone, email, contribution_type: contrib || null,
+        message, status: 'new',
+      }),
+    });
+
+    const emoji = partnerType === 'financial' ? '💛' : '🤝';
+    const label = partnerType === 'financial' ? 'FINANCIAL PARTNER' : 'MISSION PARTNER';
+    const msg = `${emoji} <b>NEW ELOHIM CHANNEL ${label}</b>
+─────────────────
+📌 Ref: <code>${ref}</code>
+🏷 Type: ${label}
+${contrib ? '📋 Intent: ' + contrib : ''}
+─────────────────
+👤 Name: ${name}
+${org ? '🏛 Organisation: ' + org : ''}
+📞 Phone: ${phone}
+📧 Email: ${email}
+📝 Message: ${message}
+─────────────────
+⚡ Action: Reach out via WhatsApp or email within 24hrs`;
+
+    await fetch(`https://api.telegram.org/bot${BSI_CONFIG.telegramToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: BSI_CONFIG.telegramChatId, text: msg, parse_mode: 'HTML' }),
+    });
+  } catch(e) { console.error(e); }
+
+  btn.disabled = false;
+  document.getElementById('partnerRef').textContent = ref;
+  document.getElementById('modalForm').classList.add('hidden');
+  document.getElementById('modalSuccess').classList.add('show');
+}
+</script>
+
+
+
+
+
+
+
+<script>
+function toggleMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  const isOpen = menu.classList.contains('open');
+  if (isOpen) {
+    menu.classList.remove('open');
+    btn.classList.remove('open');
+    if (closeBtn) closeBtn.classList.remove('visible');
+    document.body.style.overflow = '';
+  } else {
+    menu.classList.add('open');
+    btn.classList.add('open');
+    if (closeBtn) closeBtn.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeMenu() {
+  const menu = document.getElementById('fsMenu');
+  const btn  = document.getElementById('hamburger');
+  const closeBtn = document.getElementById('fsCloseBtn');
+  menu.classList.remove('open');
+  btn.classList.remove('open');
+  if (closeBtn) closeBtn.classList.remove('visible');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+</script>
+
+</body>
+</html>

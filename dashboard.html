@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard — bSiFinance Academy</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --gold: #c8952e;
+        --off-white: #14120d;
+        --slate: #5c574c;
+        --border: rgba(0, 0, 0, 0.1);
+        --purple: #8b5cf6;
+        --orange: #f97316;
+        --green: #00a876;
+        --red: #e0304b;
+        --bg: #f9f6f0;
+        --card: #fff;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--off-white);
+        min-height: 100vh;
+      }
+      .topbar {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .logo {
+        font-size: 18px;
+        font-weight: 800;
+        text-decoration: none;
+        color: var(--off-white);
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .user-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate);
+      }
+      .btn-logout {
+        background: none;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        color: var(--slate);
+        transition: all 0.2s;
+      }
+      .btn-logout:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        min-height: calc(100vh - 57px);
+      }
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--border);
+        padding: 24px 0;
+      }
+      .sidebar-section {
+        margin-bottom: 8px;
+      }
+      .sidebar-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: #b0aa9f;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0 20px;
+        margin-bottom: 6px;
+      }
+      .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate);
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        background: none;
+        width: 100%;
+        font-family: "Inter", sans-serif;
+        transition: all 0.15s;
+        border-left: 3px solid transparent;
+      }
+      .sidebar-link:hover {
+        color: var(--off-white);
+        background: rgba(0, 0, 0, 0.03);
+      }
+      .sidebar-link.active {
+        color: var(--gold);
+        background: rgba(200, 149, 46, 0.06);
+        border-left-color: var(--gold);
+      }
+      .sidebar-link .icon {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+      }
+      .content {
+        padding: 32px;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .page-title {
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+      }
+      .page-sub {
+        font-size: 14px;
+        color: var(--slate);
+        margin-bottom: 28px;
+      }
+      .welcome-card {
+        background: linear-gradient(135deg, #1a0a3d, #0d1f3d);
+        border-radius: 16px;
+        padding: 28px 32px;
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .welcome-card.cfd {
+        background: linear-gradient(135deg, #2d1200, #1a1209);
+      }
+      .welcome-card.sabsi {
+        background: linear-gradient(135deg, #111, #0a0a0a);
+        border: 1px solid rgba(200, 160, 40, 0.3);
+      }
+      .welcome-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+      }
+      .welcome-card.futures::after {
+        background: linear-gradient(90deg, var(--purple), #3b82f6);
+      }
+      .welcome-card.cfd::after {
+        background: linear-gradient(90deg, var(--orange), var(--gold));
+      }
+      .welcome-card.sabsi::after {
+        background: linear-gradient(90deg, transparent, #c8a028, transparent);
+      }
+      .welcome-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 20px;
+        margin-bottom: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .futures .welcome-badge {
+        background: rgba(139, 92, 246, 0.2);
+        color: var(--purple);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+      }
+      .cfd .welcome-badge {
+        background: rgba(249, 115, 22, 0.15);
+        color: var(--orange);
+        border: 1px solid rgba(249, 115, 22, 0.3);
+      }
+      .sabsi .welcome-badge {
+        background: rgba(200, 160, 40, 0.1);
+        color: #c8a028;
+        border: 1px solid rgba(200, 160, 40, 0.3);
+      }
+      .welcome-title {
+        font-size: 20px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .welcome-sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        line-height: 1.5;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .stat-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .stat-card-num {
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--gold);
+        letter-spacing: -1px;
+        margin-bottom: 4px;
+      }
+      .stat-card-lbl {
+        font-size: 12px;
+        color: var(--slate);
+        font-weight: 500;
+      }
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .section-head-title {
+        font-size: 16px;
+        font-weight: 800;
+      }
+      .videos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .video-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .video-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+      .video-thumb {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #e8e2d6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        position: relative;
+      }
+      .video-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .video-thumb-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .video-card:hover .video-thumb-overlay {
+        opacity: 1;
+      }
+      .play-btn {
+        width: 48px;
+        height: 48px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+      .video-info {
+        padding: 16px;
+      }
+      .video-module {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--slate);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 4px;
+      }
+      .video-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        line-height: 1.35;
+      }
+      .video-meta {
+        font-size: 12px;
+        color: var(--slate);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .video-duration {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .completed-badge {
+        background: rgba(0, 168, 118, 0.12);
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 10px;
+      }
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+      }
+      .empty-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+      .empty-title {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .empty-desc {
+        font-size: 14px;
+        color: var(--slate);
+        line-height: 1.5;
+      }
+      .video-player-wrap {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 200;
+        flex-direction: column;
+      }
+      .video-player-wrap.open {
+        display: flex;
+      }
+      .player-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .player-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .player-close {
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      .player-body {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .player-body video {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 12px;
+      }
+      .player-body iframe {
+        width: 100%;
+        max-width: 900px;
+        aspect-ratio: 16/9;
+        border: none;
+        border-radius: 12px;
+      }
+      .profile-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px;
+        max-width: 500px;
+      }
+      .profile-field {
+        margin-bottom: 20px;
+      }
+      .profile-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--slate);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .profile-value {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .profile-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 20px;
+      }
+      .loading-screen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .spinner {
+        width: 36px;
+        height: 36px;
+        border: 3px solid var(--border);
+        border-top-color: var(--gold);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-text {
+        font-size: 14px;
+        color: var(--slate);
+      }
+      @media (max-width: 768px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+        }
+        .sidebar.mobile-open {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 100;
+          overflow-y: auto;
+        }
+        .content {
+          padding: 20px;
+        }
+        .stats-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .mobile-menu-btn {
+          display: flex;
+        }
+      }
+      .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 12px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .cert-preview {
+        background: linear-gradient(135deg, #1a0a3d, #0d1f3d);
+        border-radius: 16px;
+        padding: 32px;
+        max-width: 500px;
+        border: 1.5px solid rgba(139, 92, 246, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+      .cert-preview.cfd-cert {
+        background: linear-gradient(135deg, #2d1200, #1a1209);
+        border-color: rgba(249, 115, 22, 0.3);
+      }
+      .cert-watermark {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        font-size: 100px;
+        opacity: 0.04;
+      }
+      .cert-issuer {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+      .futures .cert-issuer {
+        color: var(--purple);
+      }
+      .cfd .cert-issuer {
+        color: var(--orange);
+      }
+      .cert-for {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 4px;
+      }
+      .cert-name-display {
+        font-size: 22px;
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .cert-course-display {
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .futures .cert-course-display {
+        color: var(--purple);
+      }
+      .cfd-cert .cert-course-display {
+        color: var(--orange);
+      }
+      .cert-divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        margin-bottom: 16px;
+      }
+      .cert-footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .cert-sig-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .cert-sig-role {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .cert-seal {
+        font-size: 28px;
+      }
+      .locked-cert {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px;
+        text-align: center;
+        max-width: 500px;
+      }
+      .locked-cert-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+      }
+      .locked-cert-title {
+        font-size: 16px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .locked-cert-desc {
+        font-size: 13px;
+        color: var(--slate);
+        line-height: 1.6;
+      }
+      .progress-bar-wrap {
+        background: #e8e2d6;
+        border-radius: 20px;
+        height: 6px;
+        margin: 16px 0 4px;
+      }
+      .progress-bar-fill {
+        height: 6px;
+        border-radius: 20px;
+        background: var(--gold);
+        transition: width 0.5s ease;
+      }
+      .progress-label {
+        font-size: 12px;
+        color: var(--slate);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading-screen" id="loadingScreen">
+      <div class="spinner"></div>
+      <div class="loading-text" id="loadingStatus">Loading your dashboard…</div>
+    </div>
+
+    <div id="appWrap" style="display: none">
+      <div class="topbar">
+        <a href="academy.html" class="logo">bSi<span>Finance</span></a>
+        <div class="topbar-right">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <span class="user-name" id="topbarName">—</span>
+          <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="sidebar" id="sidebar">
+          <div class="sidebar-section">
+            <div class="sidebar-label">Main</div>
+            <button
+              class="sidebar-link active"
+              onclick="showPage('home', this)"
+            >
+              <span class="icon">🏠</span> Dashboard
+            </button>
+            <button class="sidebar-link" onclick="showPage('videos', this)">
+              <span class="icon">🎬</span> My Videos
+            </button>
+            <button
+              class="sidebar-link"
+              onclick="showPage('certificate', this)"
+            >
+              <span class="icon">🏆</span> Certificate
+            </button>
+          </div>
+          <div class="sidebar-section" style="margin-top: 16px">
+            <div class="sidebar-label">Account</div>
+            <button class="sidebar-link" onclick="showPage('profile', this)">
+              <span class="icon">👤</span> Profile
+            </button>
+            <button class="sidebar-link" onclick="logout()">
+              <span class="icon">🚪</span> Logout
+            </button>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="page active" id="page-home">
+            <div class="page-title">Dashboard</div>
+            <div class="page-sub" id="homeSubText">Welcome back</div>
+            <div class="welcome-card" id="welcomeCard">
+              <div class="welcome-badge" id="welcomeBadge">Loading…</div>
+              <div class="welcome-title" id="welcomeTitle">—</div>
+              <div class="welcome-sub" id="welcomeSub">—</div>
+            </div>
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-card-num" id="statVideos">—</div>
+                <div class="stat-card-lbl">Total Videos</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-num" id="statWatched">0</div>
+                <div class="stat-card-lbl">Watched</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-card-num" id="statProgress">0%</div>
+                <div class="stat-card-lbl">Complete</div>
+              </div>
+            </div>
+            <div class="section-head">
+              <div class="section-head-title">Continue Learning</div>
+            </div>
+            <div class="videos-grid" id="homeVideosGrid"></div>
+          </div>
+
+          <div class="page" id="page-videos">
+            <div class="page-title">My Videos</div>
+            <div class="page-sub">All modules in your course</div>
+            <div class="videos-grid" id="allVideosGrid"></div>
+          </div>
+
+          <div class="page" id="page-certificate">
+            <div class="page-title">Certificate</div>
+            <div class="page-sub">Issued on completion of your course</div>
+            <div id="certWrap"></div>
+          </div>
+
+          <div class="page" id="page-profile">
+            <div class="page-title">Profile</div>
+            <div class="page-sub">Your account details</div>
+            <div class="profile-card">
+              <div class="profile-field">
+                <div class="profile-label">Full Name</div>
+                <div class="profile-value" id="profileName">—</div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-label">Email</div>
+                <div class="profile-value" id="profileEmail">—</div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-label">WhatsApp</div>
+                <div class="profile-value" id="profilePhone">—</div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-label">Enrolled Path</div>
+                <div id="profilePath"></div>
+              </div>
+              <div class="profile-field">
+                <div class="profile-label">Member Since</div>
+                <div class="profile-value" id="profileSince">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="video-player-wrap" id="videoPlayer">
+      <div class="player-topbar">
+        <div class="player-title" id="playerTitle">Video</div>
+        <button class="player-close" onclick="closePlayer()">✕ Close</button>
+      </div>
+      <div class="player-body" id="playerBody"></div>
+    </div>
+
+    <script>
+      const SUPA_URL = "https://tcvqlqhbgxltnougqwbc.supabase.co";
+      const SUPA_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNzA1MDEsImV4cCI6MjEwMzk0NjUwMX0.c6vHCw1KUq87cRyKwi5diFscPNjG6HbExp7aQvyQMbo";
+      const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+      let currentUser = null;
+      let userProfile = null;
+      let allVideos = [];
+      let watchedIds = JSON.parse(localStorage.getItem("bsi_watched") || "[]");
+
+      const PATH_INFO = {
+        futures: {
+          label: "📈 Futures Masterclass",
+          badge: "📈 Futures Path",
+          color: "var(--purple)",
+          welcomeTitle: "Your Futures Masterclass is ready.",
+          welcomeSub:
+            "Work through each module in order. Take your time — lifetime access means no rush.",
+          cardClass: "futures",
+        },
+        cfd: {
+          label: "📊 CFD Masterclass",
+          badge: "📊 CFD Path",
+          color: "var(--orange)",
+          welcomeTitle: "Your CFD Masterclass is ready.",
+          welcomeSub:
+            "Start from Module 1 and build your foundation before moving to live setups.",
+          cardClass: "cfd",
+        },
+        sabsi: {
+          label: "✦ SABSI Mentorship",
+          badge: "✦ SABSI Programme",
+          color: "#C8A028",
+          welcomeTitle: "Welcome to SABSI.",
+          welcomeSub:
+            "Your private mentorship materials and sessions are available below.",
+          cardClass: "sabsi",
+        },
+        futures_cfd: {
+          label: "🎯 Futures + CFD Bundle",
+          badge: "🎯 Full Bundle",
+          color: "var(--gold)",
+          welcomeTitle: "Full Bundle Access Unlocked.",
+          welcomeSub:
+            "You have access to both the Futures and CFD Masterclass. Start with whichever excites you.",
+          cardClass: "futures",
+        },
+      };
+
+      async function init() {
+        try {
+          const {
+            data: { session },
+          } = await supabaseClient.auth.getSession();
+
+          if (!session) {
+            window.location.href = "login.html";
+            return;
+          }
+
+          currentUser = session.user;
+
+          const { data: profile, error } = await supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("id", currentUser.id)
+            .maybeSingle();
+
+          if (error) throw error;
+          if (!profile) {
+            window.location.href = "login.html";
+            return;
+          }
+
+          userProfile = profile;
+          renderDashboard();
+          await loadVideos();
+          document.getElementById("loadingScreen").style.display = "none";
+          document.getElementById("appWrap").style.display = "block";
+        } catch (error) {
+          console.error("Dashboard loading failed:", error);
+          const status = document.getElementById("loadingStatus");
+          status.innerHTML = `Unable to load your dashboard: ${error.message || "Supabase request failed."}<br><br><a href="login.html">Return to login</a>`;
+          status.style.color = "var(--red)";
+        }
+      }
+
+      function renderDashboard() {
+        const info = PATH_INFO[userProfile.path] || PATH_INFO.futures;
+        const firstName = userProfile.full_name.split(" ")[0];
+
+        document.getElementById("topbarName").textContent = firstName;
+        document.getElementById("homeSubText").textContent =
+          "Good to see you, " + firstName;
+
+        const wc = document.getElementById("welcomeCard");
+        wc.className = "welcome-card " + info.cardClass;
+
+        document.getElementById("welcomeBadge").textContent = info.badge;
+        document.getElementById("welcomeBadge").style.color = info.color;
+        document.getElementById("welcomeTitle").textContent = info.welcomeTitle;
+        document.getElementById("welcomeSub").textContent = info.welcomeSub;
+
+        document.getElementById("profileName").textContent =
+          userProfile.full_name;
+        document.getElementById("profileEmail").textContent = currentUser.email;
+        document.getElementById("profilePhone").textContent =
+          userProfile.phone || "—";
+        document.getElementById("profileSince").textContent = new Date(
+          userProfile.created_at,
+        ).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+
+        const pathBadge = document.getElementById("profilePath");
+        pathBadge.innerHTML = `<span class="profile-badge" style="background:${info.color}18;color:${info.color};border:1px solid ${info.color}40">${info.label}</span>`;
+      }
+
+      async function loadVideos() {
+        let courseQuery = supabaseClient.from("courses").select("id, path");
+
+        if (userProfile.path === "futures_cfd") {
+          courseQuery = courseQuery.in("path", ["futures", "cfd"]);
+        } else if (userProfile.path === "sabsi") {
+          courseQuery = courseQuery.in("path", ["futures", "cfd", "sabsi"]);
+        } else {
+          courseQuery = courseQuery.eq("path", userProfile.path);
+        }
+
+        const { data: courses } = await courseQuery;
+        if (!courses || courses.length === 0) {
+          renderEmptyVideos();
+          return;
+        }
+
+        const courseIds = courses.map((c) => c.id);
+        const { data: videos } = await supabaseClient
+          .from("videos")
+          .select("*")
+          .in("course_id", courseIds)
+          .eq("is_active", true)
+          .order("module_number", { ascending: true });
+
+        allVideos = videos || [];
+
+        document.getElementById("statVideos").textContent = allVideos.length;
+        document.getElementById("statWatched").textContent = watchedIds.length;
+
+        const pct =
+          allVideos.length > 0
+            ? Math.round((watchedIds.length / allVideos.length) * 100)
+            : 0;
+        document.getElementById("statProgress").textContent = pct + "%";
+
+        renderVideoGrid("homeVideosGrid", allVideos.slice(0, 4));
+        renderVideoGrid("allVideosGrid", allVideos);
+        renderCertificate(pct);
+      }
+
+      function renderVideoGrid(containerId, videos) {
+        const container = document.getElementById(containerId);
+
+        if (!videos || videos.length === 0) {
+          container.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title">No videos yet</div>
+        <div class="empty-desc">Your instructor hasn't uploaded videos yet.<br>Check back soon.</div>
+      </div>`;
+          return;
+        }
+
+        container.innerHTML = videos
+          .map((v) => {
+            const watched = watchedIds.includes(v.id);
+            const thumbContent = v.thumbnail_url
+              ? `<img src="${v.thumbnail_url}" alt="${v.title}">`
+              : `<span style="font-size:40px">🎬</span>`;
+
+            return `
+      <div class="video-card" onclick="openVideo('${v.id}','${escHtml(v.title)}','${escHtml(v.video_url)}')">
+        <div class="video-thumb">
+          ${thumbContent}
+          <div class="video-thumb-overlay"><div class="play-btn">▶</div></div>
+        </div>
+        <div class="video-info">
+          <div class="video-module">Module ${v.module_number}</div>
+          <div class="video-title">${escHtml(v.title)}</div>
+          <div class="video-meta">
+            ${v.duration_minutes ? `<span class="video-duration">⏱ ${v.duration_minutes} min</span>` : ""}
+            ${watched ? '<span class="completed-badge">✓ Watched</span>' : ""}
+          </div>
+        </div>
+      </div>`;
+          })
+          .join("");
+      }
+
+      function renderEmptyVideos() {
+        const empty = `
+    <div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <div class="empty-title">Videos coming soon</div>
+      <div class="empty-desc">Your course content is being uploaded.<br>You'll get notified when it's ready.</div>
+    </div>`;
+        document.getElementById("homeVideosGrid").innerHTML = empty;
+        document.getElementById("allVideosGrid").innerHTML = empty;
+        document.getElementById("statVideos").textContent = "0";
+        document.getElementById("statProgress").textContent = "0%";
+      }
+
+      function renderCertificate(progressPct) {
+        const wrap = document.getElementById("certWrap");
+        const info = PATH_INFO[userProfile.path] || PATH_INFO.futures;
+        const completed = progressPct >= 100;
+
+        if (completed) {
+          const isCfd = userProfile.path === "cfd";
+          wrap.innerHTML = `
+      <div class="cert-preview ${isCfd ? "cfd-cert" : ""}">
+        <div class="cert-watermark">${isCfd ? "📊" : "📈"}</div>
+        <div class="cert-issuer" style="color:${info.color}">🎓 bSiFinance Academy</div>
+        <div class="cert-for">This certifies that</div>
+        <div class="cert-name-display">${escHtml(userProfile.full_name)}</div>
+        <div class="cert-course-display" style="color:${info.color}">${info.label.replace(/^[^ ]+ /, "")}</div>
+        <div class="cert-divider"></div>
+        <div class="cert-footer-row">
+          <div><div class="cert-sig-name">Geoffrey · bSiFinance</div><div class="cert-sig-role">Lead Instructor</div></div>
+          <div class="cert-seal">🏆</div>
+        </div>
+      </div>`;
+        } else {
+          wrap.innerHTML = `
+      <div class="locked-cert">
+        <div class="locked-cert-icon">🔒</div>
+        <div class="locked-cert-title">Certificate Not Yet Earned</div>
+        <div class="locked-cert-desc">Complete all course videos to unlock your certificate.</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" style="width:${progressPct}%"></div>
+        </div>
+        <div class="progress-label">${progressPct}% complete — ${allVideos.length - watchedIds.length} video${allVideos.length - watchedIds.length !== 1 ? "s" : ""} remaining</div>
+      </div>`;
+        }
+      }
+
+      function openVideo(id, title, url) {
+        document.getElementById("playerTitle").textContent = title;
+        const body = document.getElementById("playerBody");
+
+        const isYoutube =
+          url.includes("youtube.com") || url.includes("youtu.be");
+        const isVimeo = url.includes("vimeo.com");
+
+        if (isYoutube) {
+          const vidId = url.includes("youtu.be")
+            ? url.split("youtu.be/")[1]
+            : new URLSearchParams(new URL(url).search).get("v");
+          body.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`;
+        } else if (isVimeo) {
+          const vidId = url.split("vimeo.com/")[1];
+          body.innerHTML = `<iframe src="https://player.vimeo.com/video/${vidId}?autoplay=1" allowfullscreen allow="autoplay"></iframe>`;
+        } else {
+          body.innerHTML = `<video controls autoplay src="${url}" style="max-width:900px;width:100%;border-radius:12px"></video>`;
+        }
+
+        document.getElementById("videoPlayer").classList.add("open");
+        document.body.style.overflow = "hidden";
+
+        if (!watchedIds.includes(id)) {
+          watchedIds.push(id);
+          localStorage.setItem("bsi_watched", JSON.stringify(watchedIds));
+          document.getElementById("statWatched").textContent =
+            watchedIds.length;
+          const pct = Math.round((watchedIds.length / allVideos.length) * 100);
+          document.getElementById("statProgress").textContent = pct + "%";
+        }
+      }
+
+      function closePlayer() {
+        const body = document.getElementById("playerBody");
+        body.innerHTML = "";
+        document.getElementById("videoPlayer").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function showPage(name, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".sidebar-link")
+          .forEach((l) => l.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        if (btn) btn.classList.add("active");
+        if (window.innerWidth <= 768) {
+          document.getElementById("sidebar").classList.remove("mobile-open");
+        }
+      }
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("mobile-open");
+      }
+
+      async function logout() {
+        await supabaseClient.auth.signOut();
+        window.location.href = "login.html";
+      }
+
+      function escHtml(str) {
+        if (!str) return "";
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closePlayer();
+      });
+
+      init();
+    </script>
+  </body>
+</html>

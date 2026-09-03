@@ -1,0 +1,1860 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — bSiFinance Academy</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --gold: #c8952e;
+        --off-white: #14120d;
+        --slate: #5c574c;
+        --border: rgba(0, 0, 0, 0.1);
+        --green: #00a876;
+        --red: #e0304b;
+        --purple: #8b5cf6;
+        --orange: #f97316;
+        --bg: #f4f1eb;
+        --card: #fff;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--off-white);
+        min-height: 100vh;
+      }
+      .topbar {
+        background: #fff;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .logo {
+        font-size: 17px;
+        font-weight: 800;
+        text-decoration: none;
+        color: var(--off-white);
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .admin-badge {
+        background: rgba(200, 149, 46, 0.1);
+        border: 1px solid rgba(200, 149, 46, 0.2);
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 20px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-left: 10px;
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .admin-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate);
+      }
+      .btn-sm {
+        background: none;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        color: var(--slate);
+        transition: all 0.2s;
+      }
+      .btn-sm:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        min-height: calc(100vh - 53px);
+      }
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--border);
+        padding: 20px 0;
+      }
+      .sidebar-lbl {
+        font-size: 10px;
+        font-weight: 700;
+        color: #b0aa9f;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0 18px;
+        margin-bottom: 4px;
+      }
+      .slink {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--slate);
+        cursor: pointer;
+        border: none;
+        background: none;
+        width: 100%;
+        font-family: "Inter", sans-serif;
+        transition: all 0.15s;
+        border-left: 3px solid transparent;
+      }
+      .slink:hover {
+        color: var(--off-white);
+        background: rgba(0, 0, 0, 0.03);
+      }
+      .slink.active {
+        color: var(--gold);
+        background: rgba(200, 149, 46, 0.06);
+        border-left-color: var(--gold);
+      }
+      .slink .ico {
+        font-size: 15px;
+        width: 18px;
+        text-align: center;
+      }
+      .content {
+        padding: 28px;
+      }
+      .page {
+        display: none;
+      }
+      .page.active {
+        display: block;
+      }
+      .pg-title {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+      }
+      .pg-sub {
+        font-size: 13px;
+        color: var(--slate);
+        margin-bottom: 24px;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .stat-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .stat-box-num {
+        font-size: 30px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        margin-bottom: 4px;
+      }
+      .stat-box-lbl {
+        font-size: 12px;
+        color: var(--slate);
+      }
+      .pending-num {
+        color: var(--orange);
+      }
+      .approved-num {
+        color: var(--green);
+      }
+      .revenue-num {
+        color: var(--gold);
+      }
+      .total-num {
+        color: var(--off-white);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 20px;
+      }
+      .card-head {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .card-head-title {
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .filter-tabs {
+        display: flex;
+        gap: 4px;
+      }
+      .filter-tab {
+        background: none;
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        color: var(--slate);
+        transition: all 0.15s;
+      }
+      .filter-tab.active {
+        background: var(--off-white);
+        color: #fff;
+        border-color: var(--off-white);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th {
+        padding: 10px 16px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--slate);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border);
+        background: #fafaf8;
+      }
+      td {
+        padding: 13px 16px;
+        font-size: 13px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(0, 0, 0, 0.015);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 20px;
+      }
+      .badge.pending {
+        background: rgba(249, 115, 22, 0.1);
+        color: var(--orange);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+      }
+      .badge.approved {
+        background: rgba(0, 168, 118, 0.1);
+        color: var(--green);
+        border: 1px solid rgba(0, 168, 118, 0.2);
+      }
+      .badge.rejected {
+        background: rgba(224, 48, 75, 0.1);
+        color: var(--red);
+        border: 1px solid rgba(224, 48, 75, 0.2);
+      }
+      .badge.futures {
+        background: rgba(139, 92, 246, 0.1);
+        color: var(--purple);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+      }
+      .badge.cfd {
+        background: rgba(249, 115, 22, 0.1);
+        color: var(--orange);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+      }
+      .badge.sabsi {
+        background: rgba(200, 149, 46, 0.1);
+        color: var(--gold);
+        border: 1px solid rgba(200, 149, 46, 0.2);
+      }
+      .btn-approve {
+        background: var(--green);
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        padding: 6px 12px;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+      }
+      .btn-approve:hover {
+        background: #008f65;
+      }
+      .btn-reject {
+        background: none;
+        color: var(--red);
+        border: 1.5px solid rgba(224, 48, 75, 0.3);
+        border-radius: 7px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+        margin-left: 4px;
+      }
+      .btn-reject:hover {
+        background: rgba(224, 48, 75, 0.06);
+      }
+      .btn-proof {
+        background: none;
+        color: var(--gold);
+        border: 1.5px solid rgba(200, 149, 46, 0.3);
+        border-radius: 7px;
+        padding: 5px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        margin-left: 4px;
+      }
+      .btn-proof:hover {
+        background: rgba(200, 149, 46, 0.06);
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: #fff;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 18px;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+        transition: all 0.2s;
+      }
+      .btn-primary:hover {
+        background: #b8841f;
+      }
+      .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .upload-form {
+        padding: 20px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .form-field {
+        margin-bottom: 0;
+      }
+      .form-field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--slate);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        width: 100%;
+        background: #fafaf8;
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        padding: 11px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--off-white);
+        font-family: "Inter", sans-serif;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .form-field input:focus,
+      .form-field select:focus,
+      .form-field textarea:focus {
+        border-color: var(--gold);
+      }
+      .form-field textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+      .form-field select option {
+        background: #fff;
+      }
+      .file-drop {
+        border: 2px dashed var(--border);
+        border-radius: 9px;
+        padding: 24px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+      }
+      .file-drop:hover {
+        border-color: var(--gold);
+      }
+      .file-drop input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .file-drop-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+      }
+      .file-drop-text {
+        font-size: 13px;
+        color: var(--slate);
+      }
+      .file-drop-text strong {
+        color: var(--gold);
+      }
+      .file-chosen {
+        font-size: 12px;
+        color: var(--green);
+        margin-top: 6px;
+        font-weight: 600;
+        display: none;
+      }
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s;
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal {
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px;
+        width: 100%;
+        max-width: 480px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .modal-title {
+        font-size: 18px;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+      .modal-sub {
+        font-size: 13px;
+        color: var(--slate);
+        margin-bottom: 20px;
+      }
+      .modal-close {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        float: right;
+        margin-top: -4px;
+      }
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+      .info-row:last-child {
+        border-bottom: none;
+      }
+      .info-lbl {
+        color: var(--slate);
+      }
+      .info-val {
+        font-weight: 700;
+      }
+      .proof-img {
+        width: 100%;
+        border-radius: 10px;
+        margin: 12px 0;
+        border: 1px solid var(--border);
+      }
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .btn-approve-lg {
+        flex: 1;
+        background: var(--green);
+        color: #fff;
+        border: none;
+        border-radius: 9px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-approve-lg:hover {
+        background: #008f65;
+      }
+      .btn-approve-lg:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-reject-lg {
+        flex: 1;
+        background: none;
+        color: var(--red);
+        border: 1.5px solid rgba(224, 48, 75, 0.3);
+        border-radius: 9px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: "Inter", sans-serif;
+      }
+      .btn-reject-lg:hover {
+        background: rgba(224, 48, 75, 0.06);
+      }
+      .alert {
+        padding: 10px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 14px;
+        display: none;
+      }
+      .alert.show {
+        display: block;
+      }
+      .alert.ok {
+        background: rgba(0, 168, 118, 0.08);
+        border: 1px solid rgba(0, 168, 118, 0.25);
+        color: var(--green);
+      }
+      .alert.err {
+        background: rgba(224, 48, 75, 0.08);
+        border: 1px solid rgba(224, 48, 75, 0.25);
+        color: var(--red);
+      }
+      .loading-screen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .spinner {
+        width: 32px;
+        height: 32px;
+        border: 3px solid var(--border);
+        border-top-color: var(--gold);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .empty-row td {
+        text-align: center;
+        padding: 40px;
+        color: var(--slate);
+        font-size: 13px;
+      }
+      .users-table-wrap {
+        overflow-x: auto;
+      }
+      .note-input {
+        width: 100%;
+        background: #fafaf8;
+        border: 1.5px solid var(--border);
+        border-radius: 9px;
+        padding: 10px 13px;
+        font-size: 12px;
+        font-family: "Inter", sans-serif;
+        color: var(--off-white);
+        outline: none;
+        resize: none;
+        margin-top: 10px;
+      }
+      .note-input:focus {
+        border-color: var(--gold);
+      }
+      .video-list {
+        padding: 0;
+      }
+      .video-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .video-row:last-child {
+        border-bottom: none;
+      }
+      .video-row-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .video-row-title {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .video-row-meta {
+        font-size: 11px;
+        color: var(--slate);
+      }
+      .btn-delete {
+        background: none;
+        border: none;
+        color: var(--red);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        opacity: 0.6;
+      }
+      .btn-delete:hover {
+        opacity: 1;
+      }
+      .sabsi-table-wrap {
+        overflow-x: auto;
+      }
+      .score-pill {
+        display: inline-block;
+        background: #f0ebe0;
+        border-radius: 20px;
+        padding: 2px 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      @media (max-width: 900px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          display: none;
+        }
+      }
+
+      /* Simple dashboard theme */
+      .topbar {
+        padding: 12px 22px;
+        box-shadow: none;
+      }
+      .layout {
+        grid-template-columns: 200px 1fr;
+      }
+      .sidebar {
+        padding: 14px 0;
+      }
+      .content {
+        max-width: 1280px;
+        padding: 24px;
+      }
+      .slink {
+        padding: 9px 16px;
+        border-left-width: 2px;
+      }
+      .stats-grid {
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .stat-box,
+      .card {
+        border-radius: 6px;
+        box-shadow: none;
+      }
+      .stat-box {
+        padding: 14px;
+      }
+      .stat-box-num {
+        font-size: 26px;
+      }
+      .card {
+        margin-bottom: 16px;
+      }
+      .card-head {
+        padding: 13px 16px;
+      }
+      th,
+      td {
+        padding: 10px 12px;
+      }
+      .btn-sm,
+      .filter-tab,
+      .btn-approve,
+      .btn-reject,
+      .btn-proof,
+      .btn-primary,
+      .btn-approve-lg,
+      .btn-reject-lg,
+      .form-field input,
+      .form-field select,
+      .form-field textarea,
+      .note-input {
+        border-radius: 5px;
+      }
+      .modal {
+        border-radius: 6px;
+        padding: 22px;
+      }
+      .badge,
+      .admin-badge,
+      .score-pill {
+        border-radius: 4px;
+      }
+      @media (max-width: 900px) {
+        .content {
+          padding: 16px;
+        }
+        .topbar {
+          padding: 12px 16px;
+        }
+        .layout {
+          display: block;
+        }
+        .sidebar {
+          display: block;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          padding: 6px 8px;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+        .sidebar > div {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          padding: 0 !important;
+        }
+        .sidebar-lbl {
+          display: none;
+        }
+        .slink {
+          display: inline-flex;
+          width: auto;
+          padding: 8px 10px;
+          border-left: none;
+          border-bottom: 2px solid transparent;
+        }
+        .slink.active {
+          border-left-color: transparent;
+          border-bottom-color: var(--gold);
+        }
+        .content {
+          width: 100%;
+          min-width: 0;
+        }
+        .card-head {
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .filter-tabs {
+          flex-wrap: wrap;
+        }
+        .users-table-wrap,
+        .sabsi-table-wrap {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+        table {
+          min-width: 680px;
+        }
+        .modal {
+          width: calc(100% - 24px);
+          max-height: calc(100vh - 24px);
+        }
+        .modal-actions {
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 520px) {
+        .admin-name {
+          display: none;
+        }
+        .topbar-right {
+          gap: 6px;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+        .pg-title {
+          font-size: 20px;
+        }
+        .card-head .btn-primary {
+          width: 100%;
+        }
+        .upload-form {
+          padding: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loading-screen" id="loadingScreen">
+      <div class="spinner"></div>
+      <div id="accessStatus" style="font-size: 14px; color: var(--slate)">
+        Verifying admin access…
+      </div>
+    </div>
+
+    <div id="appWrap" style="display: none">
+      <div class="topbar">
+        <div style="display: flex; align-items: center">
+          <a href="../academy.html" class="logo">bSi<span>Finance</span></a>
+          <span class="admin-badge">Admin</span>
+        </div>
+        <div class="topbar-right">
+          <span class="admin-name" id="adminName">—</span>
+          <button class="btn-sm" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="sidebar">
+          <div style="padding: 16px 0">
+            <div class="sidebar-lbl">Dashboard</div>
+            <button class="slink active" onclick="showPage('overview', this)">
+              Overview
+            </button>
+            <button class="slink" onclick="showPage('enrollments', this)">
+              Enrollments
+            </button>
+            <button class="slink" onclick="showPage('students', this)">
+              Students
+            </button>
+            <button class="slink" onclick="showPage('sabsi', this)">
+              SABSI Apps
+            </button>
+          </div>
+          <div style="padding: 8px 0">
+            <div class="sidebar-lbl">Content</div>
+            <button class="slink" onclick="showPage('videos', this)">
+              Videos
+            </button>
+            <button class="slink" onclick="showPage('upload', this)">
+              Upload Video
+            </button>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- OVERVIEW -->
+          <div class="page active" id="page-overview">
+            <div class="pg-title">Overview</div>
+            <div class="pg-sub">Everything at a glance</div>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <div class="stat-box-num pending-num" id="ovPending">—</div>
+                <div class="stat-box-lbl">Pending Approvals</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-num approved-num" id="ovApproved">—</div>
+                <div class="stat-box-lbl">Active Students</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-num revenue-num" id="ovRevenue">—</div>
+                <div class="stat-box-lbl">Total Revenue</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-box-num total-num" id="ovVideos">—</div>
+                <div class="stat-box-lbl">Videos Uploaded</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title">Recent Enrollments</div>
+              </div>
+              <div class="users-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Path</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentEnrollBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ENROLLMENTS -->
+          <div class="page" id="page-enrollments">
+            <div class="pg-title">Enrollments</div>
+            <div class="pg-sub">Review and approve student payments</div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title">All Enrollments</div>
+                <div class="filter-tabs">
+                  <button
+                    class="filter-tab active"
+                    onclick="filterEnrollments('all', this)"
+                  >
+                    All
+                  </button>
+                  <button
+                    class="filter-tab"
+                    onclick="filterEnrollments('pending', this)"
+                  >
+                    Pending
+                  </button>
+                  <button
+                    class="filter-tab"
+                    onclick="filterEnrollments('approved', this)"
+                  >
+                    Approved
+                  </button>
+                </div>
+              </div>
+              <div class="users-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Name</th>
+                      <th>Path</th>
+                      <th>Method</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="enrollBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- STUDENTS -->
+          <div class="page" id="page-students">
+            <div class="pg-title">Students</div>
+            <div class="pg-sub">All active accounts</div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title">Active Students</div>
+              </div>
+              <div class="users-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Path</th>
+                      <th>Phone</th>
+                      <th>Joined</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SABSI APPLICATIONS -->
+          <div class="page" id="page-sabsi">
+            <div class="pg-title">SABSI Applications</div>
+            <div class="pg-sub">
+              Quiz submissions from potential SABSI candidates
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title">All Applications</div>
+              </div>
+              <div class="sabsi-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ref</th>
+                      <th>Score</th>
+                      <th>Status</th>
+                      <th>Submitted</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sabsiBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIDEOS LIST -->
+          <div class="page" id="page-videos">
+            <div class="pg-title">Videos</div>
+            <div class="pg-sub">All uploaded course content</div>
+            <div class="card">
+              <div class="card-head">
+                <div class="card-head-title">All Videos</div>
+                <button
+                  class="btn-primary"
+                  onclick="
+                    showPage(
+                      'upload',
+                      document.querySelector('.slink:nth-child(6)'),
+                    )
+                  "
+                >
+                  + Upload Video
+                </button>
+              </div>
+              <div class="video-list" id="videoList"></div>
+            </div>
+          </div>
+
+          <!-- UPLOAD VIDEO -->
+          <div class="page" id="page-upload">
+            <div class="pg-title">Upload Video</div>
+            <div class="pg-sub">Add a new video to a course</div>
+            <div class="card">
+              <div class="upload-form">
+                <div class="alert ok" id="uploadAlert"></div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label>Course / Path</label>
+                    <select id="uploadCourse"></select>
+                  </div>
+                  <div class="form-field">
+                    <label>Module Number</label>
+                    <input
+                      type="number"
+                      id="uploadModule"
+                      placeholder="e.g. 1"
+                      min="1"
+                    />
+                  </div>
+                </div>
+                <div class="form-field" style="margin-bottom: 16px">
+                  <label>Video Title</label>
+                  <input
+                    type="text"
+                    id="uploadTitle"
+                    placeholder="e.g. What is Crypto Futures Trading"
+                  />
+                </div>
+                <div class="form-field" style="margin-bottom: 16px">
+                  <label>Description (optional)</label>
+                  <textarea
+                    id="uploadDesc"
+                    placeholder="Brief description of what this video covers…"
+                  ></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label>Duration (minutes)</label>
+                    <input
+                      approve
+                      type="number"
+                      id="uploadDuration"
+                      placeholder="e.g. 25"
+                      min="1"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label>Video Type</label>
+                    <select id="uploadType">
+                      <option value="file">Upload Video File</option>
+                      <option value="youtube">YouTube Link</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="fileUploadSection" style="margin-bottom: 16px">
+                  <label
+                    style="
+                      display: block;
+                      font-size: 11px;
+                      font-weight: 700;
+                      color: var(--slate);
+                      letter-spacing: 0.07em;
+                      text-transform: uppercase;
+                      margin-bottom: 6px;
+                    "
+                    >Video File</label
+                  >
+                  <div class="file-drop">
+                    <input
+                      type="file"
+                      accept="video/*"
+                      onchange="handleVideoFile(this)"
+                      id="videoFileInput"
+                    />
+                    <div class="file-drop-icon"></div>
+                    <div class="file-drop-text">
+                      Drop video file here or <strong>browse</strong>
+                    </div>
+                    <div class="file-chosen" id="videoFileChosen"></div>
+                  </div>
+                </div>
+
+                <div
+                  id="linkSection"
+                  style="margin-bottom: 16px; display: none"
+                >
+                  <div class="form-field">
+                    <label>Video URL</label>
+                    <input
+                      type="url"
+                      id="uploadUrl"
+                      placeholder="https://youtube.com/watch?v=..."
+                    />
+                  </div>
+                </div>
+
+                <button
+                  class="btn-primary"
+                  id="uploadBtn"
+                  onclick="uploadVideo()"
+                  style="min-width: 160px"
+                >
+                  Upload Video
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENROLLMENT DETAIL MODAL -->
+    <div
+      class="modal-overlay"
+      id="enrollModal"
+      onclick="closeEnrollModal(event)"
+    >
+      <div class="modal">
+        <button
+          class="modal-close"
+          onclick="
+            document.getElementById('enrollModal').classList.remove('open')
+          "
+        >
+          ✕
+        </button>
+        <div class="modal-title">Enrollment Detail</div>
+        <div class="modal-sub" id="modalRef">—</div>
+        <div id="modalBody"></div>
+        <textarea
+          class="note-input"
+          id="adminNote"
+          placeholder="Admin note (optional — e.g. payment confirmed, reason for rejection…)"
+          rows="2"
+        ></textarea>
+        <div class="modal-actions">
+          <button
+            class="btn-approve-lg"
+            id="modalApproveBtn"
+            onclick="approveEnrollment()"
+          >
+            Approve & Send Login
+          </button>
+          <button class="btn-reject-lg" onclick="rejectEnrollment()">
+            Reject
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const SUPA_URL = "https://tcvqlqhbgxltnougqwbc.supabase.co";
+      const SUPA_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNzA1MDEsImV4cCI6MjEwMzk0NjUwMX0.c6vHCw1KUq87cRyKwi5diFscPNjG6HbExp7aQvyQMbo";
+      const SUPA_SERVICE_KEY =
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4ODM3MDUwMSwiZXhwIjoyMTAzOTQ2NTAxfQ.P7CxdnRSx8bWP-Kx-bSFLRUr6CfTXRMTLKSMATv_H38";
+      const TG_TOKEN = "8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms";
+      const TG_CHAT = "928078874";
+      const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+
+      let currentAdmin = null;
+      let allEnrollments = [];
+      let selectedEnroll = null;
+      let videoFileToUpload = null;
+      let courses = [];
+
+      async function findAdmin(user) {
+        const { data, error } = await supabaseClient
+          .from("admins")
+          .select("*")
+          .eq("id", user.id)
+          .maybeSingle();
+        if (error) throw error;
+        return data;
+      }
+
+      function showAccessError(message) {
+        const status = document.getElementById("accessStatus");
+        status.innerHTML = `${message}<br><br><a href="../login.html">Return to login</a>`;
+        status.style.color = "var(--red)";
+      }
+
+      const PATH_LABELS = {
+        futures: "Futures",
+        cfd: "CFD",
+        sabsi: "SABSI",
+        futures_cfd: "Bundle",
+      };
+
+      async function init() {
+        try {
+          const {
+            data: { session },
+          } = await supabaseClient.auth.getSession();
+          if (!session) {
+            window.location.href = "../login.html";
+            return;
+          }
+
+          currentAdmin = await findAdmin(session.user);
+          if (!currentAdmin) {
+            showAccessError(
+              "Your account is signed in, but it is not listed as an admin.",
+            );
+            return;
+          }
+
+          document.getElementById("adminName").textContent =
+            currentAdmin.full_name || session.user.email;
+          document.getElementById("loadingScreen").style.display = "none";
+          document.getElementById("appWrap").style.display = "block";
+
+          await loadAll();
+        } catch (error) {
+          console.error("Admin access check failed:", error);
+          showAccessError("Admin check failed. Fix the Supabase policy.");
+        }
+      }
+
+      async function loadAll() {
+        await Promise.all([
+          loadEnrollments(),
+          loadStudents(),
+          loadVideos(),
+          loadCourses(),
+          loadSabsiApps(),
+        ]);
+      }
+
+      async function loadEnrollments() {
+        const { data } = await supabaseClient
+          .from("enrollments")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        allEnrollments = data || [];
+        renderEnrollments(allEnrollments);
+        renderRecentEnrollments(allEnrollments.slice(0, 6));
+        updateStats();
+      }
+
+      function updateStats() {
+        const pending = allEnrollments.filter(
+          (e) => e.status === "pending",
+        ).length;
+        const approved = allEnrollments.filter(
+          (e) => e.status === "approved",
+        ).length;
+        const revenue = allEnrollments
+          .filter((e) => e.status === "approved")
+          .reduce((sum, e) => sum + (e.amount_usd || 0), 0);
+
+        document.getElementById("ovPending").textContent = pending;
+        document.getElementById("ovApproved").textContent = approved;
+        document.getElementById("ovRevenue").textContent =
+          "$" + revenue.toLocaleString();
+      }
+
+      function renderEnrollments(list) {
+        const body = document.getElementById("enrollBody");
+        if (!list.length) {
+          body.innerHTML =
+            '<tr class="empty-row"><td colspan="8">No enrollments found</td></tr>';
+          return;
+        }
+        body.innerHTML = list
+          .map(
+            (e) => `
+    <tr>
+      <td><code style="font-size:11px">${e.ref}</code></td>
+      <td><strong>${escHtml(e.client_name)}</strong><br><span style="font-size:11px;color:var(--slate)">${e.phone}</span></td>
+      <td><span class="badge ${e.path}">${PATH_LABELS[e.path] || e.path}</span></td>
+      <td>${e.pay_method === "crypto" ? "" + (e.crypto_coin || "") : "Bank"}</td>
+      <td><strong>$${e.amount_usd}</strong></td>
+      <td><span class="badge ${e.status}">${e.status}</span></td>
+      <td style="font-size:12px;color:var(--slate)">${fmtDate(e.created_at)}</td>
+      <td>
+        <button class="btn-approve" onclick="openEnrollModal('${e.id}')">View</button>
+        ${e.proof_url ? `<button class="btn-proof" onclick="window.open('${e.proof_url}','_blank')">Proof</button>` : ""}
+      </td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      function renderRecentEnrollments(list) {
+        const body = document.getElementById("recentEnrollBody");
+        if (!list.length) {
+          body.innerHTML =
+            '<tr class="empty-row"><td colspan="6">No enrollments yet</td></tr>';
+          return;
+        }
+        body.innerHTML = list
+          .map(
+            (e) => `
+    <tr>
+      <td><strong>${escHtml(e.client_name)}</strong></td>
+      <td><span class="badge ${e.path}">${PATH_LABELS[e.path] || e.path}</span></td>
+      <td>${e.pay_method === "crypto" ? "Crypto" : " Bank"}</td>
+      <td><span class="badge ${e.status}">${e.status}</span></td>
+      <td style="font-size:12px;color:var(--slate)">${fmtDate(e.created_at)}</td>
+      <td><button class="btn-approve" onclick="openEnrollModal('${e.id}')">Review</button></td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      function filterEnrollments(status, btn) {
+        document
+          .querySelectorAll(".filter-tab")
+          .forEach((t) => t.classList.remove("active"));
+        btn.classList.add("active");
+        const filtered =
+          status === "all"
+            ? allEnrollments
+            : allEnrollments.filter((e) => e.status === status);
+        renderEnrollments(filtered);
+      }
+
+      function openEnrollModal(id) {
+        selectedEnroll = allEnrollments.find((e) => e.id === id);
+        if (!selectedEnroll) return;
+
+        document.getElementById("modalRef").textContent =
+          "Ref: " + selectedEnroll.ref;
+        document.getElementById("adminNote").value =
+          selectedEnroll.admin_note || "";
+
+        const e = selectedEnroll;
+        document.getElementById("modalBody").innerHTML = `
+    <div class="info-row"><span class="info-lbl">Name</span><span class="info-val">${escHtml(e.client_name)}</span></div>
+    <div class="info-row"><span class="info-lbl">Email</span><span class="info-val">${escHtml(e.email || "—")}</span></div>
+    <div class="info-row"><span class="info-lbl">WhatsApp</span><span class="info-val">${escHtml(e.phone)}</span></div>
+    <div class="info-row"><span class="info-lbl">Path</span><span class="info-val">${PATH_LABELS[e.path] || e.path}</span></div>
+    <div class="info-row"><span class="info-lbl">Payment</span><span class="info-val">${e.pay_method === "crypto" ? " Crypto · " + (e.crypto_coin || "") : " Bank Transfer"}</span></div>
+    <div class="info-row"><span class="info-lbl">Amount</span><span class="info-val" style="color:var(--gold)">$${e.amount_usd}</span></div>
+    <div class="info-row"><span class="info-lbl">Status</span><span class="info-val"><span class="badge ${e.status}">${e.status}</span></span></div>
+    <div class="info-row"><span class="info-lbl">Submitted</span><span class="info-val">${fmtDate(e.created_at)}</span></div>
+    ${e.proof_url ? `<div style="margin:12px 0"><img src="${e.proof_url}" class="proof-img" onerror="this.style.display='none'"><br><a href="${e.proof_url}" target="_blank" style="font-size:12px;color:var(--gold)">Open full image →</a></div>` : '<div style="font-size:13px;color:var(--slate);padding:10px 0">No proof image uploaded</div>'}
+  `;
+
+        const approveBtn = document.getElementById("modalApproveBtn");
+        approveBtn.disabled = e.status === "approved";
+        approveBtn.textContent =
+          e.status === "approved"
+            ? " Already Approved"
+            : " Approve & Send Login";
+
+        document.getElementById("enrollModal").classList.add("open");
+      }
+
+      function closeEnrollModal(e) {
+        if (e.target === document.getElementById("enrollModal")) {
+          document.getElementById("enrollModal").classList.remove("open");
+        }
+      }
+
+      async function approveEnrollment() {
+        if (!selectedEnroll) return;
+        if (!selectedEnroll.email) {
+          alert(
+            "This enrollment has no email address. Cannot send login link.\nContact student via WhatsApp: " +
+              selectedEnroll.phone,
+          );
+          return;
+        }
+
+        const btn = document.getElementById("modalApproveBtn");
+        btn.textContent = "Approving…";
+        btn.disabled = true;
+
+        try {
+          const note = document.getElementById("adminNote").value.trim();
+
+          const inviteRes = await fetch(`${SUPA_URL}/auth/v1/admin/users`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: SUPA_SERVICE_KEY,
+              Authorization: `Bearer ${SUPA_SERVICE_KEY}`,
+            },
+            body: JSON.stringify({
+              email: selectedEnroll.email,
+              email_confirm: false,
+              invite: true,
+              user_metadata: {
+                full_name: selectedEnroll.client_name,
+                phone: selectedEnroll.phone,
+                path: selectedEnroll.path,
+                enrollment_ref: selectedEnroll.ref,
+                role: "student",
+              },
+              options: {
+                redirectTo: `http://127.0.0.1:5500/academy/set-password.html`,
+              },
+            }),
+          });
+
+          const inviteJson = await inviteRes.json();
+
+          if (!inviteRes.ok) {
+            throw new Error(
+              inviteJson.msg ||
+                inviteJson.message ||
+                inviteJson.error_description ||
+                "Invite failed",
+            );
+          }
+
+          const userId = inviteJson.id;
+
+          const { error: enrollError } = await supabaseClient
+            .from("enrollments")
+            .update({
+              status: "approved",
+              approved_by: currentAdmin.id,
+              approved_at: new Date().toISOString(),
+              admin_note: note || null,
+            })
+            .eq("id", selectedEnroll.id);
+
+          if (enrollError) throw enrollError;
+
+          if (userId) {
+            const { error: profileError } = await supabaseClient
+              .from("profiles")
+              .upsert({
+                id: userId,
+                full_name: selectedEnroll.client_name,
+                phone: selectedEnroll.phone,
+                email: selectedEnroll.email,
+                path: selectedEnroll.path,
+                enrollment_ref: selectedEnroll.ref,
+                status: "active",
+              });
+            if (profileError) throw profileError;
+          }
+
+          await tgNotify(
+            `<b>ENROLLMENT APPROVED</b>
+─────────────────
+${selectedEnroll.client_name}
+${selectedEnroll.email}
+${PATH_LABELS[selectedEnroll.path] || selectedEnroll.path}
+$${selectedEnroll.amount_usd}
+${selectedEnroll.ref}
+─────────────────
+Login link sent to student email`,
+          );
+
+          document.getElementById("enrollModal").classList.remove("open");
+          await loadEnrollments();
+          alert("Approved. Login link sent to " + selectedEnroll.email);
+        } catch (err) {
+          console.error("Approve error:", err);
+          alert("Approval failed: " + err.message);
+          btn.textContent = "Approve & Send Login";
+          btn.disabled = false;
+        }
+      }
+
+      async function finaliseApproval(note, userId) {
+        const updateData = {
+          status: "approved",
+          approved_by: currentAdmin.id,
+          approved_at: new Date().toISOString(),
+          admin_note: note || null,
+        };
+        const { error: enrollmentError } = await supabaseClient
+          .from("enrollments")
+          .update(updateData)
+          .eq("id", selectedEnroll.id);
+        if (enrollmentError) throw enrollmentError;
+
+        if (userId) {
+          const { error: profileError } = await supabaseClient
+            .from("profiles")
+            .upsert({
+              id: userId,
+              full_name: selectedEnroll.client_name,
+              phone: selectedEnroll.phone,
+              email: selectedEnroll.email,
+              path: selectedEnroll.path,
+              enrollment_ref: selectedEnroll.ref,
+              status: "active",
+            });
+          if (profileError) throw profileError;
+        }
+      }
+
+      async function rejectEnrollment() {
+        if (!selectedEnroll) return;
+        if (!confirm("Reject this enrollment? This cannot be undone.")) return;
+
+        const note = document.getElementById("adminNote").value.trim();
+        await supabaseClient
+          .from("enrollments")
+          .update({
+            status: "rejected",
+            admin_note: note || null,
+            approved_by: currentAdmin.id,
+          })
+          .eq("id", selectedEnroll.id);
+
+        document.getElementById("enrollModal").classList.remove("open");
+        await loadEnrollments();
+      }
+
+      async function loadStudents() {
+        const { data } = await supabaseClient
+          .from("profiles")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        const body = document.getElementById("studentsBody");
+        if (!data || !data.length) {
+          body.innerHTML =
+            '<tr class="empty-row"><td colspan="6">No students yet</td></tr>';
+          return;
+        }
+        body.innerHTML = data
+          .map(
+            (s) => `
+    <tr>
+      <td><strong>${escHtml(s.full_name)}</strong></td>
+      <td style="font-size:12px">${escHtml(s.email || "—")}</td>
+      <td><span class="badge ${s.path}">${PATH_LABELS[s.path] || s.path}</span></td>
+      <td style="font-size:12px">${escHtml(s.phone || "—")}</td>
+      <td style="font-size:12px;color:var(--slate)">${fmtDate(s.created_at)}</td>
+      <td><span class="badge ${s.status === "active" ? "approved" : "rejected"}">${s.status}</span></td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      async function loadCourses() {
+        const { data } = await supabaseClient
+          .from("courses")
+          .select("*")
+          .order("order_num");
+        courses = data || [];
+
+        const sel = document.getElementById("uploadCourse");
+        sel.innerHTML = courses
+          .map((c) => `<option value="${c.id}">${c.title}</option>`)
+          .join("");
+      }
+
+      async function loadVideos() {
+        const { data } = await supabaseClient
+          .from("videos")
+          .select("*, courses(title, path)")
+          .order("module_number", { ascending: true });
+
+        const list = document.getElementById("videoList");
+        document.getElementById("ovVideos").textContent = data
+          ? data.length
+          : 0;
+
+        if (!data || !data.length) {
+          list.innerHTML =
+            '<div style="padding:40px;text-align:center;color:var(--slate);font-size:13px">No videos uploaded yet</div>';
+          return;
+        }
+
+        list.innerHTML = data
+          .map(
+            (v) => `
+    <div class="video-row">
+      <div class="video-row-info">
+        <div class="video-row-title">Module ${v.module_number} — ${escHtml(v.title)}</div>
+        <div class="video-row-meta">${v.courses ? v.courses.title : "—"} · ${v.duration_minutes ? v.duration_minutes + " min" : "Duration not set"}</div>
+      </div>
+      <button class="btn-delete" onclick="deleteVideo('${v.id}','${escHtml(v.title)}')"> Delete</button>
+    </div>`,
+          )
+          .join("");
+      }
+
+      async function loadSabsiApps() {
+        const { data } = await supabaseClient
+          .from("sabsi_applications")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        const body = document.getElementById("sabsiBody");
+        if (!data || !data.length) {
+          body.innerHTML =
+            '<tr class="empty-row"><td colspan="5">No applications yet</td></tr>';
+          return;
+        }
+        body.innerHTML = data
+          .map(
+            (a) => `
+    <tr>
+      <td><code style="font-size:11px">${a.ref}</code></td>
+      <td><span class="score-pill">${a.score}</span></td>
+      <td><span class="badge ${a.status === "pending" ? "pending" : a.status === "invited" ? "approved" : "rejected"}">${a.status}</span></td>
+      <td style="font-size:12px;color:var(--slate)">${fmtDate(a.created_at)}</td>
+      <td>
+        <button class="btn-approve" onclick="updateSabsiStatus('${a.id}','invited')">Invite</button>
+        <button class="btn-reject" onclick="updateSabsiStatus('${a.id}','rejected')">Reject</button>
+      </td>
+    </tr>`,
+          )
+          .join("");
+      }
+
+      async function updateSabsiStatus(id, status) {
+        await supabaseClient
+          .from("sabsi_applications")
+          .update({ status })
+          .eq("id", id);
+        await loadSabsiApps();
+      }
+
+      function handleVideoFile(input) {
+        const file = input.files[0];
+        if (!file) return;
+        videoFileToUpload = file;
+        const el = document.getElementById("videoFileChosen");
+        el.textContent =
+          " " +
+          file.name +
+          " (" +
+          (file.size / 1024 / 1024).toFixed(1) +
+          " MB)";
+        el.style.display = "block";
+      }
+
+      document
+        .getElementById("uploadType")
+        .addEventListener("change", function () {
+          const isFile = this.value === "file";
+          document.getElementById("fileUploadSection").style.display = isFile
+            ? "block"
+            : "none";
+          document.getElementById("linkSection").style.display = isFile
+            ? "none"
+            : "block";
+        });
+
+      async function uploadVideo() {
+        const courseId = document.getElementById("uploadCourse").value;
+        const moduleNum = parseInt(
+          document.getElementById("uploadModule").value,
+        );
+        const title = document.getElementById("uploadTitle").value.trim();
+        const desc = document.getElementById("uploadDesc").value.trim();
+        const duration =
+          parseInt(document.getElementById("uploadDuration").value) || null;
+        const uploadType = document.getElementById("uploadType").value;
+        const urlInput = document.getElementById("uploadUrl").value.trim();
+
+        if (!courseId || !moduleNum || !title) {
+          alert("Please fill in Course, Module Number, and Title.");
+          return;
+        }
+
+        const btn = document.getElementById("uploadBtn");
+        btn.textContent = "Uploading…";
+        btn.disabled = true;
+
+        const alertEl = document.getElementById("uploadAlert");
+        alertEl.classList.remove("show");
+
+        try {
+          let videoUrl = "";
+
+          if (uploadType === "file") {
+            if (!videoFileToUpload) {
+              throw new Error("Please select a video file.");
+            }
+
+            const ext = videoFileToUpload.name.split(".").pop();
+            const fileName = `${courseId}-mod${moduleNum}-${Date.now()}.${ext}`;
+
+            const uploadRes = await fetch(
+              `${SUPA_URL}/storage/v1/object/course-videos/${fileName}`,
+              {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${SUPA_KEY}`,
+                  apikey: SUPA_KEY,
+                  "Content-Type": videoFileToUpload.type,
+                  "x-upsert": "true",
+                },
+                body: videoFileToUpload,
+              },
+            );
+
+            if (!uploadRes.ok) {
+              const e = await uploadRes.text();
+              throw new Error("Video upload failed: " + e);
+            }
+
+            videoUrl = `${SUPA_URL}/storage/v1/object/course-videos/${fileName}`;
+          } else {
+            if (!urlInput) {
+              throw new Error("Please enter a video URL.");
+            }
+            videoUrl = urlInput;
+          }
+
+          await supabaseClient.from("videos").insert({
+            course_id: courseId,
+            title,
+            description: desc || null,
+            video_url: videoUrl,
+            module_number: moduleNum,
+            duration_minutes: duration,
+            is_active: true,
+          });
+
+          alertEl.textContent = " Video uploaded successfully!";
+          alertEl.className = "alert ok show";
+
+          document.getElementById("uploadTitle").value = "";
+          document.getElementById("uploadDesc").value = "";
+          document.getElementById("uploadModule").value = "";
+          document.getElementById("uploadDuration").value = "";
+          document.getElementById("uploadUrl").value = "";
+          document.getElementById("videoFileInput").value = "";
+          document.getElementById("videoFileChosen").style.display = "none";
+          videoFileToUpload = null;
+
+          await loadVideos();
+        } catch (err) {
+          console.error("Upload error:", err);
+          alertEl.textContent = "❌ " + err.message;
+          alertEl.className = "alert err show";
+        }
+
+        btn.textContent = "Upload Video →";
+        btn.disabled = false;
+      }
+
+      async function deleteVideo(id, title) {
+        if (!confirm(`Delete "${title}"? This cannot be undone.`)) return;
+        await supabaseClient.from("videos").delete().eq("id", id);
+        await loadVideos();
+      }
+
+      function showPage(name, btn) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => p.classList.remove("active"));
+        document
+          .querySelectorAll(".slink")
+          .forEach((l) => l.classList.remove("active"));
+        document.getElementById("page-" + name).classList.add("active");
+        if (btn) btn.classList.add("active");
+      }
+
+      async function logout() {
+        await supabaseClient.auth.signOut();
+        window.location.href = "../login.html";
+      }
+
+      async function tgNotify(msg) {
+        try {
+          await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TG_CHAT,
+              text: msg,
+              parse_mode: "HTML",
+            }),
+          });
+        } catch (e) {
+          console.warn("TG notify failed", e);
+        }
+      }
+
+      function fmtDate(str) {
+        if (!str) return "—";
+        return new Date(str).toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      }
+
+      function escHtml(str) {
+        if (!str) return "";
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape")
+          document.getElementById("enrollModal").classList.remove("open");
+      });
+
+      init();
+    </script>
+  </body>
+</html>
