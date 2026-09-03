@@ -1,417 +1,1006 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>bSiHub — Four Ventures. One Standard.</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap');
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bSiHub — Four Ventures. One Standard.</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap");
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-  :root {
-    --navy: #080B12;
-    --navy-mid: #0E131D;
-    --card-bg: #11161F;
-    --card-bg-hover: #151B26;
-    --gold: #D9A94E;
-    --gold-bright: #F0C673;
-    --cream: #F3EFE4;
-    --slate: #8D897A;
-    --border: rgba(217, 169, 78, 0.14);
-    --border-soft: rgba(243, 239, 228, 0.08);
-    --finance: #F5B800;
-    --logistics: #5B9BD9;
-    --energies: #E8934A;
-    --foundation: #E8B899;
-    --radius: 22px;
-    --radius-sm: 12px;
-  }
+      :root {
+        --navy: #080b12;
+        --navy-mid: #0e131d;
+        --card-bg: #11161f;
+        --card-bg-hover: #151b26;
+        --gold: #d9a94e;
+        --gold-bright: #f0c673;
+        --cream: #f3efe4;
+        --slate: #8d897a;
+        --border: rgba(217, 169, 78, 0.14);
+        --border-soft: rgba(243, 239, 228, 0.08);
+        --finance: #f5b800;
+        --logistics: #5b9bd9;
+        --energies: #e8934a;
+        --foundation: #e8b899;
+        --radius: 22px;
+        --radius-sm: 12px;
+      }
 
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--navy);
-    color: var(--cream);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--navy);
+        color: var(--cream);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
 
-  a { color: inherit; }
+      a {
+        color: inherit;
+      }
 
-  /* ── NAV ── */
-  nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 26px 48px; position: sticky; top: 0; z-index: 100;
-    background: rgba(8, 11, 18, 0.92); backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .logo { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 900; letter-spacing: -0.3px; text-decoration: none; color: var(--cream); }
-  .logo span { color: var(--gold); }
-  .nav-links { display: flex; align-items: center; gap: 8px; }
-  .nav-link { padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; color: var(--slate); transition: all 0.2s; }
-  .nav-link:hover { color: var(--cream); background: rgba(255,255,255,0.04); }
-  @media (max-width: 720px) { .nav-links { display: none; } }
+      /* ── NAV ── */
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 48px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(8, 11, 18, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .logo {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.3px;
+        text-decoration: none;
+        color: var(--cream);
+      }
+      .logo span {
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .nav-link {
+        padding: 9px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        color: var(--slate);
+        transition: all 0.2s;
+      }
+      .nav-link:hover {
+        color: var(--cream);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      @media (max-width: 720px) {
+        .nav-links {
+          display: none;
+        }
+      }
 
-  /* ── HERO ── */
-  .hero {
-    position: relative;
-    padding: 100px 48px 80px;
-    text-align: center;
-    overflow: hidden;
-  }
-  .hero-bg {
-    position: absolute; inset: 0; pointer-events: none;
-    background:
-      radial-gradient(ellipse 700px 400px at 50% -5%, rgba(217,169,78,0.14), transparent 60%),
-      radial-gradient(ellipse 500px 300px at 85% 10%, rgba(91,155,217,0.06), transparent 60%);
-  }
-  .hero-eyebrow {
-    position: relative;
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 22px;
-  }
-  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 20px; height: 1px; background: var(--gold); opacity: 0.5; }
-  h1 {
-    position: relative;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: clamp(38px, 6vw, 68px);
-    line-height: 1.06;
-    letter-spacing: -1.5px;
-    margin-bottom: 24px;
-  }
-  h1 .gold { color: var(--gold); font-style: italic; }
-  .hero-sub {
-    position: relative;
-    max-width: 620px; margin: 0 auto 40px;
-    font-size: 17px; line-height: 1.7; color: var(--slate);
-  }
-  .hero-sub strong { color: var(--cream); font-weight: 600; }
-  .hero-divisions-inline {
-    position: relative;
-    display: flex; justify-content: center; align-items: center; gap: 14px;
-    flex-wrap: wrap;
-    font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
-    color: var(--slate); text-transform: uppercase;
-  }
-  .hero-divisions-inline span.dot { width: 3px; height: 3px; border-radius: 50%; background: var(--slate); opacity: 0.5; }
+      /* ── HERO ── */
+      .hero {
+        position: relative;
+        padding: 100px 48px 80px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 700px 400px at 50% -5%,
+            rgba(217, 169, 78, 0.14),
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 500px 300px at 85% 10%,
+            rgba(91, 155, 217, 0.06),
+            transparent 60%
+          );
+      }
+      .hero-eyebrow {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 22px;
+      }
+      .hero-eyebrow::before,
+      .hero-eyebrow::after {
+        content: "";
+        width: 20px;
+        height: 1px;
+        background: var(--gold);
+        opacity: 0.5;
+      }
+      h1 {
+        position: relative;
+        font-family: "Playfair Display", serif;
+        font-weight: 900;
+        font-size: clamp(38px, 6vw, 68px);
+        line-height: 1.06;
+        letter-spacing: -1.5px;
+        margin-bottom: 24px;
+      }
+      h1 .gold {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .hero-sub {
+        position: relative;
+        max-width: 620px;
+        margin: 0 auto 40px;
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--slate);
+      }
+      .hero-sub strong {
+        color: var(--cream);
+        font-weight: 600;
+      }
+      .hero-divisions-inline {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--slate);
+        text-transform: uppercase;
+      }
+      .hero-divisions-inline span.dot {
+        width: 3px;
+        height: 3px;
+        border-radius: 50%;
+        background: var(--slate);
+        opacity: 0.5;
+      }
 
-  /* ── TREE SIGNATURE ── */
-  .tree-wrap { position: relative; padding: 30px 48px 0; display: flex; justify-content: center; }
-  .tree-svg { width: 100%; max-width: 920px; height: auto; display: block; }
-  .tree-line { stroke: var(--gold); stroke-opacity: 0.35; stroke-width: 1.5; fill: none; }
-  .tree-node-dot { fill: var(--navy); stroke: var(--gold); stroke-width: 1.5; }
-  @media (max-width: 780px) { .tree-wrap { display: none; } }
+      /* ── TREE SIGNATURE ── */
+      .tree-wrap {
+        position: relative;
+        padding: 30px 48px 0;
+        display: flex;
+        justify-content: center;
+      }
+      .tree-svg {
+        width: 100%;
+        max-width: 920px;
+        height: auto;
+        display: block;
+      }
+      .tree-line {
+        stroke: var(--gold);
+        stroke-opacity: 0.35;
+        stroke-width: 1.5;
+        fill: none;
+      }
+      .tree-node-dot {
+        fill: var(--navy);
+        stroke: var(--gold);
+        stroke-width: 1.5;
+      }
+      @media (max-width: 780px) {
+        .tree-wrap {
+          display: none;
+        }
+      }
 
-  /* ── DIVISIONS ── */
-  .divisions {
-    position: relative;
-    max-width: 1180px; margin: 0 auto;
-    padding: 10px 48px 100px;
-  }
-  .divisions-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
-  @media (max-width: 980px) { .divisions-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .divisions-grid { grid-template-columns: 1fr; } .divisions { padding: 10px 24px 70px; } .hero { padding: 80px 24px 50px; } nav { padding: 20px 24px; } }
+      /* ── DIVISIONS ── */
+      .divisions {
+        position: relative;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 10px 48px 100px;
+      }
+      .divisions-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 980px) {
+        .divisions-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .divisions-grid {
+          grid-template-columns: 1fr;
+        }
+        .divisions {
+          padding: 10px 24px 70px;
+        }
+        .hero {
+          padding: 80px 24px 50px;
+        }
+        nav {
+          padding: 20px 24px;
+        }
+      }
 
-  .div-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius);
-    padding: 30px 24px;
-    text-decoration: none;
-    color: var(--cream);
-    display: flex; flex-direction: column;
-    transition: all 0.25s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .div-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: var(--accent);
-  }
-  .div-card:hover { transform: translateY(-5px); background: var(--card-bg-hover); border-color: var(--border); box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+      .div-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-soft);
+        border-radius: var(--radius);
+        padding: 30px 24px;
+        text-decoration: none;
+        color: var(--cream);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .div-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--accent);
+      }
+      .div-card:hover {
+        transform: translateY(-5px);
+        background: var(--card-bg-hover);
+        border-color: var(--border);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
 
-  .div-card.finance { --accent: var(--finance); }
-  .div-card.logistics { --accent: var(--logistics); }
-  .div-card.energies { --accent: var(--energies); }
-  .div-card.foundation { --accent: var(--foundation); }
+      .div-card.finance {
+        --accent: var(--finance);
+      }
+      .div-card.logistics {
+        --accent: var(--logistics);
+      }
+      .div-card.energies {
+        --accent: var(--energies);
+      }
+      .div-card.foundation {
+        --accent: var(--foundation);
+      }
 
-  .div-icon {
-    width: 46px; height: 46px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 21px; margin-bottom: 20px;
-    background: color-mix(in srgb, var(--accent) 16%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  .div-name { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
-  .div-name span { color: var(--accent); }
-  .div-tagline { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
-  .div-desc { font-size: 13.5px; line-height: 1.6; color: var(--slate); margin-bottom: 22px; flex: 1; }
+      .div-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+        margin-bottom: 20px;
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      }
+      .div-name {
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        margin-bottom: 4px;
+      }
+      .div-name span {
+        color: var(--accent);
+      }
+      .div-tagline {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 14px;
+      }
+      .div-desc {
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--slate);
+        margin-bottom: 22px;
+        flex: 1;
+      }
 
-  .div-sublinks { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .div-sublinks a {
-    font-size: 11px; font-weight: 700; text-decoration: none;
-    color: var(--cream); background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border-soft);
-    padding: 5px 10px; border-radius: 20px;
-    transition: all 0.2s;
-  }
-  .div-sublinks a:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: var(--accent); }
+      .div-sublinks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+      .div-sublinks a {
+        font-size: 11px;
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--cream);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border-soft);
+        padding: 5px 10px;
+        border-radius: 20px;
+        transition: all 0.2s;
+      }
+      .div-sublinks a:hover {
+        background: color-mix(in srgb, var(--accent) 20%, transparent);
+        border-color: var(--accent);
+      }
 
-  .div-cta { font-size: 13px; font-weight: 800; color: var(--cream); display: inline-flex; align-items: center; gap: 6px; margin-top: auto; text-decoration: none; }
-  .div-card:hover .div-cta { color: var(--accent); }
+      .div-cta {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--cream);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        text-decoration: none;
+      }
+      .div-card:hover .div-cta {
+        color: var(--accent);
+      }
 
-  /* ── FUTURE HQ ── */
-  .hq-section { border-top: 1px solid var(--border-soft); background: var(--navy-mid); }
-  .hq-inner {
-    max-width: 1180px; margin: 0 auto; padding: 90px 48px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
-  }
-  .hq-title { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
-  .hq-title .gold { color: var(--gold); font-style: italic; }
-  .hq-desc { font-size: 15px; line-height: 1.7; color: var(--slate); margin-bottom: 22px; max-width: 440px; }
-  .hq-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em;
-    color: var(--gold-bright); background: rgba(217,169,78,0.1);
-    border: 1px solid rgba(217,169,78,0.3);
-    padding: 7px 14px; border-radius: 20px; margin-bottom: 28px;
-  }
-  .hq-meta { display: flex; gap: 28px; flex-wrap: wrap; }
-  .hq-meta-item { font-size: 14px; font-weight: 700; color: var(--cream); }
-  .hq-meta-item span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); margin-bottom: 4px; }
-  .hq-visual { display: flex; justify-content: center; }
-  .hq-svg { width: 100%; max-width: 440px; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--border-soft); }
-  @media (max-width: 860px) {
-    .hq-inner { grid-template-columns: 1fr; padding: 60px 24px; gap: 36px; }
-    .hq-visual { order: -1; }
-    .hq-desc { max-width: none; }
-  }
+      /* ── FUTURE HQ ── */
+      .hq-section {
+        border-top: 1px solid var(--border-soft);
+        background: var(--navy-mid);
+      }
+      .hq-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 90px 48px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      .hq-title {
+        font-family: "Playfair Display", serif;
+        font-weight: 900;
+        font-size: clamp(28px, 3.6vw, 42px);
+        line-height: 1.12;
+        letter-spacing: -1px;
+        margin-bottom: 20px;
+      }
+      .hq-title .gold {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .hq-desc {
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--slate);
+        margin-bottom: 22px;
+        max-width: 440px;
+      }
+      .hq-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: var(--gold-bright);
+        background: rgba(217, 169, 78, 0.1);
+        border: 1px solid rgba(217, 169, 78, 0.3);
+        padding: 7px 14px;
+        border-radius: 20px;
+        margin-bottom: 28px;
+      }
+      .hq-meta {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+      }
+      .hq-meta-item {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--cream);
+      }
+      .hq-meta-item span {
+        display: block;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--slate);
+        margin-bottom: 4px;
+      }
+      .hq-visual {
+        display: flex;
+        justify-content: center;
+      }
+      .hq-svg {
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        display: block;
+        border-radius: var(--radius);
+        border: 1px solid var(--border-soft);
+      }
+      @media (max-width: 860px) {
+        .hq-inner {
+          grid-template-columns: 1fr;
+          padding: 60px 24px;
+          gap: 36px;
+        }
+        .hq-visual {
+          order: -1;
+        }
+        .hq-desc {
+          max-width: none;
+        }
+      }
 
-  /* ── FOOTER ── */
-  footer {
-    border-top: 1px solid var(--border-soft);
-    padding: 32px 48px;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 12px;
-    font-size: 12.5px; color: var(--slate);
-  }
-  footer a { text-decoration: none; color: var(--slate); margin-left: 16px; transition: color 0.2s; }
-  footer a:hover { color: var(--gold); }
-  @media (max-width: 600px) { footer { padding: 24px; justify-content: center; text-align: center; } footer a { margin: 0 8px; } }
-</style>
-</head>
-<body>
-
-<nav>
-  <a href="index.html" class="logo">bSi<span>Hub</span></a>
-  <div class="nav-links">
-    <a href="exchange.html" class="nav-link">bSiFinance</a>
-    <a href="logistics.html" class="nav-link">Logistics</a>
-    <a href="energy.html" class="nav-link">Energies</a>
-    <a href="foundation.html" class="nav-link">Foundation</a>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-eyebrow">bSiHub</div>
-  <h1>Four Ventures.<br><span class="gold">One Standard.</span></h1>
-  <p class="hero-sub">bSiHub is the parent company behind four independent ventures — spanning <strong>finance</strong>, <strong>logistics</strong>, <strong>energy</strong> and <strong>giving</strong> — each built and run to the same standard of transparency.</p>
-  <div class="hero-divisions-inline">
-    <span>bSiFinance</span><span class="dot"></span>
-    <span>bSi Logistics</span><span class="dot"></span>
-    <span>bSi Energies</span><span class="dot"></span>
-    <span>The Elohim Channel</span>
-  </div>
-</section>
-
-<div class="tree-wrap">
-  <svg class="tree-svg" viewBox="0 0 920 90" xmlns="http://www.w3.org/2000/svg">
-    <circle class="tree-node-dot" cx="460" cy="10" r="4"></circle>
-    <path class="tree-line" d="M460,10 C460,40 130,30 130,70"></path>
-    <path class="tree-line" d="M460,10 C460,40 370,30 370,70"></path>
-    <path class="tree-line" d="M460,10 C460,40 550,30 550,70"></path>
-    <path class="tree-line" d="M460,10 C460,40 790,30 790,70"></path>
-    <circle class="tree-node-dot" cx="130" cy="72" r="3"></circle>
-    <circle class="tree-node-dot" cx="370" cy="72" r="3"></circle>
-    <circle class="tree-node-dot" cx="550" cy="72" r="3"></circle>
-    <circle class="tree-node-dot" cx="790" cy="72" r="3"></circle>
-  </svg>
-</div>
-
-<div class="divisions">
-  <div class="divisions-grid">
-
-    <div class="div-card finance">
-      <div class="div-icon">💱</div>
-      <div class="div-tagline">Finance</div>
-      <div class="div-name">bSi<span>Finance</span></div>
-      <div class="div-desc">Buy and sell crypto peer-to-peer, learn to trade at bSiFinance Academy, or grow your money through the managed investment fund.</div>
-      <div class="div-sublinks">
-        <a href="exchange.html">Exchange</a>
-        <a href="academy.html">Academy</a>
-        <a href="invest.html">Invest</a>
+      /* ── FOOTER ── */
+      footer {
+        border-top: 1px solid var(--border-soft);
+        padding: 32px 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        font-size: 12.5px;
+        color: var(--slate);
+      }
+      footer a {
+        text-decoration: none;
+        color: var(--slate);
+        margin-left: 16px;
+        transition: color 0.2s;
+      }
+      footer a:hover {
+        color: var(--gold);
+      }
+      @media (max-width: 600px) {
+        footer {
+          padding: 24px;
+          justify-content: center;
+          text-align: center;
+        }
+        footer a {
+          margin: 0 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">bSi<span>Hub</span></a>
+      <div class="nav-links">
+        <a href="exchange.html" class="nav-link">bSiFinance</a>
+        <a href="academy.html" class="nav-link">Academy</a>
+        <a href="logistics.html" class="nav-link">Logistics</a>
+        <a href="energy.html" class="nav-link">Energies</a>
+        <a href="foundation.html" class="nav-link">Foundation</a>
       </div>
-      <a href="exchange.html" class="div-cta">Explore bSiFinance →</a>
-    </div>
+    </nav>
 
-    <a href="logistics.html" class="div-card logistics">
-      <div class="div-icon">🚚</div>
-      <div class="div-tagline">Logistics</div>
-      <div class="div-name">bSi <span>Logistics</span></div>
-      <div class="div-desc">Cargo moved by road, sea and air — with structured freight handling and promises kept from pickup to delivery.</div>
-      <div class="div-cta" style="margin-top:auto">Explore bSi Logistics →</div>
-    </a>
-
-    <a href="energy.html" class="div-card energies">
-      <div class="div-icon">⚡</div>
-      <div class="div-tagline">Energy</div>
-      <div class="div-name">bSi <span>Energies</span></div>
-      <div class="div-desc">Power generated and delivered directly to the client's home — no national grid, just a simple usage fee.</div>
-      <div class="div-cta" style="margin-top:auto">Explore bSi Energies →</div>
-    </a>
-
-    <a href="foundation.html" class="div-card foundation">
-      <div class="div-icon">🕊️</div>
-      <div class="div-tagline">Foundation</div>
-      <div class="div-name">The <span>Elohim</span> Channel</div>
-      <div class="div-desc">The giving arm of bSiHub — not for ourselves, for everyone. Backed directly by the parent company.</div>
-      <div class="div-cta" style="margin-top:auto">Explore the Foundation →</div>
-    </a>
-
-  </div>
-</div>
-
-<!-- FUTURE HQ -->
-<div class="hq-section">
-  <div class="hq-inner">
-    <div class="hq-text">
-      <div class="hero-eyebrow" style="margin-bottom:18px">Looking Ahead</div>
-      <h2 class="hq-title">A Home for<br><span class="gold">Every Division.</span></h2>
-      <p class="hq-desc">bSiHub is planning a four-storey headquarters in the commercial district of Abuja — one address to house bSiFinance, bSi Logistics, bSi Energies and The Elohim Channel under a single roof.</p>
-      <div class="hq-badge">🏗️ Concept — Site Not Yet Acquired</div>
-      <div class="hq-meta">
-        <div class="hq-meta-item"><span>Location</span>Commerce District, Abuja</div>
-        <div class="hq-meta-item"><span>Floors</span>4</div>
-        <div class="hq-meta-item"><span>Status</span>In Planning</div>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-eyebrow">bSiHub</div>
+      <h1>Four Ventures.<br /><span class="gold">One Standard.</span></h1>
+      <p class="hero-sub">
+        bSiHub is the parent company behind four independent ventures — spanning
+        <strong>finance</strong>, <strong>logistics</strong>,
+        <strong>energy</strong> and <strong>giving</strong> — each built and run
+        to the same standard of transparency.
+      </p>
+      <div class="hero-divisions-inline">
+        <span>bSiFinance</span><span class="dot"></span>
+        <span>bSi Logistics</span><span class="dot"></span>
+        <span>bSi Energies</span><span class="dot"></span>
+        <span>The Elohim Channel</span>
       </div>
-    </div>
-    <div class="hq-visual">
-      <svg viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg" class="hq-svg">
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#070A11"></stop>
-            <stop offset="65%" stop-color="#0C1119"></stop>
-            <stop offset="100%" stop-color="#1B140C"></stop>
-          </linearGradient>
-          <radialGradient id="sunGlow" cx="50%" cy="100%" r="75%">
-            <stop offset="0%" stop-color="#D9A94E" stop-opacity="0.22"></stop>
-            <stop offset="100%" stop-color="#D9A94E" stop-opacity="0"></stop>
-          </radialGradient>
-          <linearGradient id="facadeGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#161C29"></stop>
-            <stop offset="100%" stop-color="#0E131D"></stop>
-          </linearGradient>
-        </defs>
+    </section>
 
-        <rect x="0" y="0" width="640" height="460" fill="url(#skyGrad)"></rect>
-        <rect x="0" y="0" width="640" height="460" fill="url(#sunGlow)"></rect>
-
-        <!-- distant skyline -->
-        <g opacity="0.5" fill="#161C29">
-          <rect x="40" y="330" width="46" height="70"></rect>
-          <rect x="94" y="300" width="36" height="100"></rect>
-          <rect x="140" y="345" width="54" height="55"></rect>
-          <rect x="470" y="320" width="40" height="80"></rect>
-          <rect x="518" y="350" width="34" height="50"></rect>
-          <rect x="558" y="290" width="42" height="110"></rect>
-        </g>
-        <g opacity="0.3" fill="#D9A94E">
-          <rect x="100" y="308" width="6" height="8"></rect>
-          <rect x="150" y="353" width="6" height="8"></rect>
-          <rect x="480" y="330" width="6" height="8"></rect>
-          <rect x="565" y="300" width="6" height="8"></rect>
-        </g>
-
-        <!-- ground plaza -->
-        <rect x="120" y="400" width="400" height="16" rx="2" fill="#151B26"></rect>
-        <line x1="150" y1="408" x2="490" y2="408" stroke="#D9A94E" stroke-opacity="0.12" stroke-width="1"></line>
-
-        <!-- planters -->
-        <g>
-          <ellipse cx="185" cy="404" rx="14" ry="5" fill="#11161F" stroke="#D9A94E" stroke-opacity="0.3"></ellipse>
-          <path d="M185,398 C178,388 180,378 185,372 C190,378 192,388 185,398 Z" fill="#3A7A5C"></path>
-          <ellipse cx="455" cy="404" rx="14" ry="5" fill="#11161F" stroke="#D9A94E" stroke-opacity="0.3"></ellipse>
-          <path d="M455,398 C448,388 450,378 455,372 C460,378 462,388 455,398 Z" fill="#3A7A5C"></path>
-        </g>
-
-        <!-- antenna -->
-        <line x1="320" y1="104" x2="320" y2="80" stroke="#D9A94E" stroke-opacity="0.5" stroke-width="1.5"></line>
-        <circle cx="320" cy="78" r="2.5" fill="#F0C673"></circle>
-
-        <!-- signage bar (sits directly on the parapet) -->
-        <rect x="260" y="104" width="120" height="24" rx="4" fill="#11161F" stroke="#D9A94E" stroke-opacity="0.4"></rect>
-        <text x="320" y="120" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="14" fill="#D9A94E" letter-spacing="0.5">bSiHub</text>
-
-        <!-- parapet -->
-        <rect x="235" y="128" width="170" height="12" fill="#161C29" stroke="#D9A94E" stroke-opacity="0.25"></rect>
-
-        <!-- building body -->
-        <rect x="240" y="140" width="160" height="240" fill="url(#facadeGrad)" stroke="#D9A94E" stroke-opacity="0.3" stroke-width="1.5"></rect>
-
-        <!-- floor divider lines (4 floors) -->
-        <line x1="240" y1="200" x2="400" y2="200" stroke="#D9A94E" stroke-opacity="0.22" stroke-width="1"></line>
-        <line x1="240" y1="260" x2="400" y2="260" stroke="#D9A94E" stroke-opacity="0.22" stroke-width="1"></line>
-        <line x1="240" y1="320" x2="400" y2="320" stroke="#D9A94E" stroke-opacity="0.22" stroke-width="1"></line>
-
-        <!-- floor 1 windows (top) -->
-        <rect x="252" y="153" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.75"></rect>
-        <rect x="286" y="153" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.12"></rect>
-        <rect x="320" y="153" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.75"></rect>
-        <rect x="354" y="153" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.12"></rect>
-
-        <!-- floor 2 windows -->
-        <rect x="252" y="213" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.12"></rect>
-        <rect x="286" y="213" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.6"></rect>
-        <rect x="320" y="213" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.12"></rect>
-        <rect x="354" y="213" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.6"></rect>
-
-        <!-- floor 3 windows -->
-        <rect x="252" y="273" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.75"></rect>
-        <rect x="286" y="273" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.12"></rect>
-        <rect x="320" y="273" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.12"></rect>
-        <rect x="354" y="273" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.5"></rect>
-
-        <!-- floor 4 windows (ground floor, flanks entrance) -->
-        <rect x="252" y="333" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.4"></rect>
-        <rect x="354" y="333" width="26" height="34" rx="1.5" fill="#D9A94E" fill-opacity="0.4"></rect>
-
-        <!-- entrance canopy + door -->
-        <rect x="296" y="326" width="48" height="6" fill="#D9A94E" fill-opacity="0.7"></rect>
-        <rect x="302" y="333" width="18" height="47" fill="#0A0D13" stroke="#D9A94E" stroke-opacity="0.4"></rect>
-        <rect x="320" y="333" width="18" height="47" fill="#0A0D13" stroke="#D9A94E" stroke-opacity="0.4"></rect>
-        <line x1="320" y1="333" x2="320" y2="380" stroke="#D9A94E" stroke-opacity="0.3" stroke-width="1"></line>
-        <rect x="292" y="380" width="56" height="4" fill="#161C29"></rect>
+    <div class="tree-wrap">
+      <svg
+        class="tree-svg"
+        viewBox="0 0 920 90"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle class="tree-node-dot" cx="460" cy="10" r="4"></circle>
+        <path class="tree-line" d="M460,10 C460,40 130,30 130,70"></path>
+        <path class="tree-line" d="M460,10 C460,40 370,30 370,70"></path>
+        <path class="tree-line" d="M460,10 C460,40 550,30 550,70"></path>
+        <path class="tree-line" d="M460,10 C460,40 790,30 790,70"></path>
+        <circle class="tree-node-dot" cx="130" cy="72" r="3"></circle>
+        <circle class="tree-node-dot" cx="370" cy="72" r="3"></circle>
+        <circle class="tree-node-dot" cx="550" cy="72" r="3"></circle>
+        <circle class="tree-node-dot" cx="790" cy="72" r="3"></circle>
       </svg>
     </div>
-  </div>
-</div>
 
-<footer>
-  <div>© 2026 bSiHub. All rights reserved.</div>
-  <div>
-    <a href="exchange.html">bSiFinance</a>
-    <a href="logistics.html">Logistics</a>
-    <a href="energy.html">Energies</a>
-    <a href="foundation.html">Foundation</a>
-  </div>
-</footer>
+    <div class="divisions">
+      <div class="divisions-grid">
+        <div class="div-card finance">
+          <div class="div-icon">💱</div>
+          <div class="div-tagline">Finance</div>
+          <div class="div-name">bSi<span>Finance</span></div>
+          <div class="div-desc">
+            Buy and sell crypto peer-to-peer, learn to trade at bSiFinance
+            Academy, or grow your money through the managed investment fund.
+          </div>
+          <div class="div-sublinks">
+            <a href="exchange.html">Exchange</a>
+            <a href="academy.html">Academy</a>
+            <a href="invest.html">Invest</a>
+          </div>
+          <a href="exchange.html" class="div-cta">Explore bSiFinance →</a>
+        </div>
 
-</body>
+        <a href="logistics.html" class="div-card logistics">
+          <div class="div-icon">🚚</div>
+          <div class="div-tagline">Logistics</div>
+          <div class="div-name">bSi <span>Logistics</span></div>
+          <div class="div-desc">
+            Cargo moved by road, sea and air — with structured freight handling
+            and promises kept from pickup to delivery.
+          </div>
+          <div class="div-cta" style="margin-top: auto">
+            Explore bSi Logistics →
+          </div>
+        </a>
+
+        <a href="energy.html" class="div-card energies">
+          <div class="div-icon">⚡</div>
+          <div class="div-tagline">Energy</div>
+          <div class="div-name">bSi <span>Energies</span></div>
+          <div class="div-desc">
+            Power generated and delivered directly to the client's home — no
+            national grid, just a simple usage fee.
+          </div>
+          <div class="div-cta" style="margin-top: auto">
+            Explore bSi Energies →
+          </div>
+        </a>
+
+        <a href="foundation.html" class="div-card foundation">
+          <div class="div-icon">🕊️</div>
+          <div class="div-tagline">Foundation</div>
+          <div class="div-name">The <span>Elohim</span> Channel</div>
+          <div class="div-desc">
+            The giving arm of bSiHub — not for ourselves, for everyone. Backed
+            directly by the parent company.
+          </div>
+          <div class="div-cta" style="margin-top: auto">
+            Explore the Foundation →
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- FUTURE HQ -->
+    <div class="hq-section">
+      <div class="hq-inner">
+        <div class="hq-text">
+          <div class="hero-eyebrow" style="margin-bottom: 18px">
+            Looking Ahead
+          </div>
+          <h2 class="hq-title">
+            A Home for<br /><span class="gold">Every Division.</span>
+          </h2>
+          <p class="hq-desc">
+            bSiHub is planning a four-storey headquarters in the commercial
+            district of Abuja — one address to house bSiFinance, bSi Logistics,
+            bSi Energies and The Elohim Channel under a single roof.
+          </p>
+          <div class="hq-badge">🏗️ Concept — Site Not Yet Acquired</div>
+          <div class="hq-meta">
+            <div class="hq-meta-item">
+              <span>Location</span>Commerce District, Abuja
+            </div>
+            <div class="hq-meta-item"><span>Floors</span>4</div>
+            <div class="hq-meta-item"><span>Status</span>In Planning</div>
+          </div>
+        </div>
+        <div class="hq-visual">
+          <svg
+            viewBox="0 0 640 460"
+            xmlns="http://www.w3.org/2000/svg"
+            class="hq-svg"
+          >
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#070A11"></stop>
+                <stop offset="65%" stop-color="#0C1119"></stop>
+                <stop offset="100%" stop-color="#1B140C"></stop>
+              </linearGradient>
+              <radialGradient id="sunGlow" cx="50%" cy="100%" r="75%">
+                <stop
+                  offset="0%"
+                  stop-color="#D9A94E"
+                  stop-opacity="0.22"
+                ></stop>
+                <stop
+                  offset="100%"
+                  stop-color="#D9A94E"
+                  stop-opacity="0"
+                ></stop>
+              </radialGradient>
+              <linearGradient id="facadeGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#161C29"></stop>
+                <stop offset="100%" stop-color="#0E131D"></stop>
+              </linearGradient>
+            </defs>
+
+            <rect
+              x="0"
+              y="0"
+              width="640"
+              height="460"
+              fill="url(#skyGrad)"
+            ></rect>
+            <rect
+              x="0"
+              y="0"
+              width="640"
+              height="460"
+              fill="url(#sunGlow)"
+            ></rect>
+
+            <!-- distant skyline -->
+            <g opacity="0.5" fill="#161C29">
+              <rect x="40" y="330" width="46" height="70"></rect>
+              <rect x="94" y="300" width="36" height="100"></rect>
+              <rect x="140" y="345" width="54" height="55"></rect>
+              <rect x="470" y="320" width="40" height="80"></rect>
+              <rect x="518" y="350" width="34" height="50"></rect>
+              <rect x="558" y="290" width="42" height="110"></rect>
+            </g>
+            <g opacity="0.3" fill="#D9A94E">
+              <rect x="100" y="308" width="6" height="8"></rect>
+              <rect x="150" y="353" width="6" height="8"></rect>
+              <rect x="480" y="330" width="6" height="8"></rect>
+              <rect x="565" y="300" width="6" height="8"></rect>
+            </g>
+
+            <!-- ground plaza -->
+            <rect
+              x="120"
+              y="400"
+              width="400"
+              height="16"
+              rx="2"
+              fill="#151B26"
+            ></rect>
+            <line
+              x1="150"
+              y1="408"
+              x2="490"
+              y2="408"
+              stroke="#D9A94E"
+              stroke-opacity="0.12"
+              stroke-width="1"
+            ></line>
+
+            <!-- planters -->
+            <g>
+              <ellipse
+                cx="185"
+                cy="404"
+                rx="14"
+                ry="5"
+                fill="#11161F"
+                stroke="#D9A94E"
+                stroke-opacity="0.3"
+              ></ellipse>
+              <path
+                d="M185,398 C178,388 180,378 185,372 C190,378 192,388 185,398 Z"
+                fill="#3A7A5C"
+              ></path>
+              <ellipse
+                cx="455"
+                cy="404"
+                rx="14"
+                ry="5"
+                fill="#11161F"
+                stroke="#D9A94E"
+                stroke-opacity="0.3"
+              ></ellipse>
+              <path
+                d="M455,398 C448,388 450,378 455,372 C460,378 462,388 455,398 Z"
+                fill="#3A7A5C"
+              ></path>
+            </g>
+
+            <!-- antenna -->
+            <line
+              x1="320"
+              y1="104"
+              x2="320"
+              y2="80"
+              stroke="#D9A94E"
+              stroke-opacity="0.5"
+              stroke-width="1.5"
+            ></line>
+            <circle cx="320" cy="78" r="2.5" fill="#F0C673"></circle>
+
+            <!-- signage bar (sits directly on the parapet) -->
+            <rect
+              x="260"
+              y="104"
+              width="120"
+              height="24"
+              rx="4"
+              fill="#11161F"
+              stroke="#D9A94E"
+              stroke-opacity="0.4"
+            ></rect>
+            <text
+              x="320"
+              y="120"
+              text-anchor="middle"
+              font-family="Inter, sans-serif"
+              font-weight="800"
+              font-size="14"
+              fill="#D9A94E"
+              letter-spacing="0.5"
+            >
+              bSiHub
+            </text>
+
+            <!-- parapet -->
+            <rect
+              x="235"
+              y="128"
+              width="170"
+              height="12"
+              fill="#161C29"
+              stroke="#D9A94E"
+              stroke-opacity="0.25"
+            ></rect>
+
+            <!-- building body -->
+            <rect
+              x="240"
+              y="140"
+              width="160"
+              height="240"
+              fill="url(#facadeGrad)"
+              stroke="#D9A94E"
+              stroke-opacity="0.3"
+              stroke-width="1.5"
+            ></rect>
+
+            <!-- floor divider lines (4 floors) -->
+            <line
+              x1="240"
+              y1="200"
+              x2="400"
+              y2="200"
+              stroke="#D9A94E"
+              stroke-opacity="0.22"
+              stroke-width="1"
+            ></line>
+            <line
+              x1="240"
+              y1="260"
+              x2="400"
+              y2="260"
+              stroke="#D9A94E"
+              stroke-opacity="0.22"
+              stroke-width="1"
+            ></line>
+            <line
+              x1="240"
+              y1="320"
+              x2="400"
+              y2="320"
+              stroke="#D9A94E"
+              stroke-opacity="0.22"
+              stroke-width="1"
+            ></line>
+
+            <!-- floor 1 windows (top) -->
+            <rect
+              x="252"
+              y="153"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.75"
+            ></rect>
+            <rect
+              x="286"
+              y="153"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.12"
+            ></rect>
+            <rect
+              x="320"
+              y="153"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.75"
+            ></rect>
+            <rect
+              x="354"
+              y="153"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.12"
+            ></rect>
+
+            <!-- floor 2 windows -->
+            <rect
+              x="252"
+              y="213"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.12"
+            ></rect>
+            <rect
+              x="286"
+              y="213"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.6"
+            ></rect>
+            <rect
+              x="320"
+              y="213"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.12"
+            ></rect>
+            <rect
+              x="354"
+              y="213"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.6"
+            ></rect>
+
+            <!-- floor 3 windows -->
+            <rect
+              x="252"
+              y="273"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.75"
+            ></rect>
+            <rect
+              x="286"
+              y="273"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.12"
+            ></rect>
+            <rect
+              x="320"
+              y="273"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.12"
+            ></rect>
+            <rect
+              x="354"
+              y="273"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.5"
+            ></rect>
+
+            <!-- floor 4 windows (ground floor, flanks entrance) -->
+            <rect
+              x="252"
+              y="333"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.4"
+            ></rect>
+            <rect
+              x="354"
+              y="333"
+              width="26"
+              height="34"
+              rx="1.5"
+              fill="#D9A94E"
+              fill-opacity="0.4"
+            ></rect>
+
+            <!-- entrance canopy + door -->
+            <rect
+              x="296"
+              y="326"
+              width="48"
+              height="6"
+              fill="#D9A94E"
+              fill-opacity="0.7"
+            ></rect>
+            <rect
+              x="302"
+              y="333"
+              width="18"
+              height="47"
+              fill="#0A0D13"
+              stroke="#D9A94E"
+              stroke-opacity="0.4"
+            ></rect>
+            <rect
+              x="320"
+              y="333"
+              width="18"
+              height="47"
+              fill="#0A0D13"
+              stroke="#D9A94E"
+              stroke-opacity="0.4"
+            ></rect>
+            <line
+              x1="320"
+              y1="333"
+              x2="320"
+              y2="380"
+              stroke="#D9A94E"
+              stroke-opacity="0.3"
+              stroke-width="1"
+            ></line>
+            <rect x="292" y="380" width="56" height="4" fill="#161C29"></rect>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>© 2026 bSiHub. All rights reserved.</div>
+      <div>
+        <a href="exchange.html">bSiFinance</a>
+        <a href="academy.html">Academy</a>
+        <a href="logistics.html">Logistics</a>
+        <a href="energy.html">Energies</a>
+        <a href="foundation.html">Foundation</a>
+      </div>
+    </footer>
+  </body>
 </html>

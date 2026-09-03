@@ -638,6 +638,13 @@
         <div class="topbar-right">
           <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
           <span class="user-name" id="topbarName">—</span>
+          <a
+            class="btn-logout"
+            id="returnToAdmin"
+            href="admin/dashboard.html"
+            style="display: none; text-decoration: none"
+            >Return to Admin</a
+          >
           <button class="btn-logout" onclick="logout()">Logout</button>
         </div>
       </div>
@@ -762,6 +769,9 @@
       let userProfile = null;
       let allVideos = [];
       let watchedIds = JSON.parse(localStorage.getItem("bsi_watched") || "[]");
+      const previewPath = new URLSearchParams(window.location.search).get(
+        "preview",
+      );
 
       const PATH_INFO = {
         futures: {
@@ -814,6 +824,33 @@
           }
 
           currentUser = session.user;
+
+          if (previewPath) {
+            const { data: admin, error: adminError } = await supabaseClient
+              .from("admins")
+              .select("id, full_name")
+              .eq("id", currentUser.id)
+              .maybeSingle();
+            if (adminError || !admin) {
+              window.location.href = "login.html";
+              return;
+            }
+
+            userProfile = {
+              full_name: "Preview User",
+              phone: "—",
+              path: PATH_INFO[previewPath] ? previewPath : "futures",
+              status: "active",
+              created_at: new Date().toISOString(),
+            };
+            document.getElementById("returnToAdmin").style.display =
+              "inline-block";
+            renderDashboard();
+            await loadVideos();
+            document.getElementById("loadingScreen").style.display = "none";
+            document.getElementById("appWrap").style.display = "block";
+            return;
+          }
 
           const { data: profile, error } = await supabaseClient
             .from("profiles")

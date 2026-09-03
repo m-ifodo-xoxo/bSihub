@@ -852,6 +852,13 @@
         </div>
         <div class="topbar-right">
           <span class="admin-name" id="adminName">—</span>
+          <select class="btn-sm" id="previewPath" aria-label="Preview user path">
+            <option value="futures">Futures</option>
+            <option value="cfd">CFD</option>
+            <option value="sabsi">SABSI</option>
+            <option value="futures_cfd">Bundle</option>
+          </select>
+          <button class="btn-sm" onclick="viewAsUser()">View as User</button>
           <button class="btn-sm" onclick="logout()">Logout</button>
         </div>
       </div>
@@ -1210,8 +1217,6 @@
       const SUPA_URL = "https://tcvqlqhbgxltnougqwbc.supabase.co";
       const SUPA_KEY =
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNzA1MDEsImV4cCI6MjEwMzk0NjUwMX0.c6vHCw1KUq87cRyKwi5diFscPNjG6HbExp7aQvyQMbo";
-      const SUPA_SERVICE_KEY =
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4ODM3MDUwMSwiZXhwIjoyMTAzOTQ2NTAxfQ.P7CxdnRSx8bWP-Kx-bSFLRUr6CfTXRMTLKSMATv_H38";
       const TG_TOKEN = "8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms";
       const TG_CHAT = "928078874";
       const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
@@ -1808,6 +1813,11 @@ Login link sent to student email`,
           .forEach((l) => l.classList.remove("active"));
         document.getElementById("page-" + name).classList.add("active");
         if (btn) btn.classList.add("active");
+      }
+
+      function viewAsUser() {
+        const path = document.getElementById("previewPath").value;
+        window.location.href = `../dashboard.html?preview=${encodeURIComponent(path)}`;
       }
 
       async function logout() {
