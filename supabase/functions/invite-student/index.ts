@@ -2,7 +2,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
@@ -19,8 +20,16 @@ Deno.serve(async (req) => {
 
     if (!sbUrl || !sbServiceKey || !sbAnonKey) {
       return new Response(
-        JSON.stringify({ error: "Missing environment secrets", sbUrl: !!sbUrl, sbServiceKey: !!sbServiceKey, sbAnonKey: !!sbAnonKey }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          error: "Missing environment secrets",
+          sbUrl: !!sbUrl,
+          sbServiceKey: !!sbServiceKey,
+          sbAnonKey: !!sbAnonKey,
+        }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -28,7 +37,10 @@ Deno.serve(async (req) => {
     if (!authHeader) {
       return new Response(
         JSON.stringify({ error: "No authorization header" }),
-        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -41,14 +53,16 @@ Deno.serve(async (req) => {
       auth: { autoRefreshToken: false, persistSession: false },
     });
 
-    const { data: { user: callerUser }, error: callerError } =
-      await supabaseUser.auth.getUser();
+    const {
+      data: { user: callerUser },
+      error: callerError,
+    } = await supabaseUser.auth.getUser();
 
     if (callerError || !callerUser) {
-      return new Response(
-        JSON.stringify({ error: "Unauthorized caller" }),
-        { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      return new Response(JSON.stringify({ error: "Unauthorized caller" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const { data: adminRow } = await supabaseAdmin
@@ -58,19 +72,30 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     if (!adminRow) {
-      return new Response(
-        JSON.stringify({ error: "Caller is not an admin" }),
-        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-      );
+      return new Response(JSON.stringify({ error: "Caller is not an admin" }), {
+        status: 403,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
     }
 
     const body = await req.json();
-    const { enrollmentId, note, email, full_name, phone, path, enrollment_ref } = body;
+    const {
+      enrollmentId,
+      note,
+      email,
+      full_name,
+      phone,
+      path,
+      enrollment_ref,
+    } = body;
 
     if (!enrollmentId || !email) {
       return new Response(
         JSON.stringify({ error: "Missing enrollmentId or email" }),
-        { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -98,7 +123,10 @@ Deno.serve(async (req) => {
       if (inviteError) {
         return new Response(
           JSON.stringify({ error: "Invite failed: " + inviteError.message }),
-          { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+          {
+            status: 500,
+            headers: { ...corsHeaders, "Content-Type": "application/json" },
+          },
         );
       }
 
@@ -117,8 +145,13 @@ Deno.serve(async (req) => {
 
     if (enrollError) {
       return new Response(
-        JSON.stringify({ error: "Enrollment update failed: " + enrollError.message }),
-        { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        JSON.stringify({
+          error: "Enrollment update failed: " + enrollError.message,
+        }),
+        {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        },
       );
     }
 
@@ -134,15 +167,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    return new Response(
-      JSON.stringify({ approved: true, userId }),
-      { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
-
+    return new Response(JSON.stringify({ approved: true, userId }), {
+      status: 200,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   } catch (err) {
-    return new Response(
-      JSON.stringify({ error: err.message }),
-      { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-    );
+    return new Response(JSON.stringify({ error: err.message }), {
+      status: 500,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
   }
 });
