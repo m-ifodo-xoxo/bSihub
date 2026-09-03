@@ -852,7 +852,11 @@
         </div>
         <div class="topbar-right">
           <span class="admin-name" id="adminName">—</span>
-          <select class="btn-sm" id="previewPath" aria-label="Preview user path">
+          <select
+            class="btn-sm"
+            id="previewPath"
+            aria-label="Preview user path"
+          >
             <option value="futures">Futures</option>
             <option value="cfd">CFD</option>
             <option value="sabsi">SABSI</option>
@@ -1263,7 +1267,7 @@
           currentAdmin = await findAdmin(session.user);
           if (!currentAdmin) {
             showAccessError(
-              "Your account is signed in, but it is not listed as an admin.",
+              "Your account is signed in but is not listed as an admin.",
             );
             return;
           }
@@ -1276,7 +1280,7 @@
           await loadAll();
         } catch (error) {
           console.error("Admin access check failed:", error);
-          showAccessError("Admin check failed. Fix the Supabase policy.");
+          showAccessError("Admin check failed: " + error.message);
         }
       }
 
@@ -1333,7 +1337,7 @@
       <td><code style="font-size:11px">${e.ref}</code></td>
       <td><strong>${escHtml(e.client_name)}</strong><br><span style="font-size:11px;color:var(--slate)">${e.phone}</span></td>
       <td><span class="badge ${e.path}">${PATH_LABELS[e.path] || e.path}</span></td>
-      <td>${e.pay_method === "crypto" ? "" + (e.crypto_coin || "") : "Bank"}</td>
+      <td>${e.pay_method === "crypto" ? e.crypto_coin || "" : "Bank"}</td>
       <td><strong>$${e.amount_usd}</strong></td>
       <td><span class="badge ${e.status}">${e.status}</span></td>
       <td style="font-size:12px;color:var(--slate)">${fmtDate(e.created_at)}</td>
@@ -1359,7 +1363,7 @@
     <tr>
       <td><strong>${escHtml(e.client_name)}</strong></td>
       <td><span class="badge ${e.path}">${PATH_LABELS[e.path] || e.path}</span></td>
-      <td>${e.pay_method === "crypto" ? "Crypto" : " Bank"}</td>
+      <td>${e.pay_method === "crypto" ? "Crypto" : "Bank"}</td>
       <td><span class="badge ${e.status}">${e.status}</span></td>
       <td style="font-size:12px;color:var(--slate)">${fmtDate(e.created_at)}</td>
       <td><button class="btn-approve" onclick="openEnrollModal('${e.id}')">Review</button></td>
@@ -1395,19 +1399,21 @@
     <div class="info-row"><span class="info-lbl">Email</span><span class="info-val">${escHtml(e.email || "—")}</span></div>
     <div class="info-row"><span class="info-lbl">WhatsApp</span><span class="info-val">${escHtml(e.phone)}</span></div>
     <div class="info-row"><span class="info-lbl">Path</span><span class="info-val">${PATH_LABELS[e.path] || e.path}</span></div>
-    <div class="info-row"><span class="info-lbl">Payment</span><span class="info-val">${e.pay_method === "crypto" ? " Crypto · " + (e.crypto_coin || "") : " Bank Transfer"}</span></div>
+    <div class="info-row"><span class="info-lbl">Payment</span><span class="info-val">${e.pay_method === "crypto" ? "Crypto · " + (e.crypto_coin || "") : "Bank Transfer"}</span></div>
     <div class="info-row"><span class="info-lbl">Amount</span><span class="info-val" style="color:var(--gold)">$${e.amount_usd}</span></div>
     <div class="info-row"><span class="info-lbl">Status</span><span class="info-val"><span class="badge ${e.status}">${e.status}</span></span></div>
     <div class="info-row"><span class="info-lbl">Submitted</span><span class="info-val">${fmtDate(e.created_at)}</span></div>
-    ${e.proof_url ? `<div style="margin:12px 0"><img src="${e.proof_url}" class="proof-img" onerror="this.style.display='none'"><br><a href="${e.proof_url}" target="_blank" style="font-size:12px;color:var(--gold)">Open full image →</a></div>` : '<div style="font-size:13px;color:var(--slate);padding:10px 0">No proof image uploaded</div>'}
+    ${
+      e.proof_url
+        ? `<div style="margin:12px 0"><img src="${e.proof_url}" class="proof-img" onerror="this.style.display='none'"><br><a href="${e.proof_url}" target="_blank" style="font-size:12px;color:var(--gold)">Open full image →</a></div>`
+        : '<div style="font-size:13px;color:var(--slate);padding:10px 0">No proof image uploaded</div>'
+    }
   `;
 
         const approveBtn = document.getElementById("modalApproveBtn");
         approveBtn.disabled = e.status === "approved";
         approveBtn.textContent =
-          e.status === "approved"
-            ? " Already Approved"
-            : " Approve & Send Login";
+          e.status === "approved" ? "Already Approved" : "Approve & Send Login";
 
         document.getElementById("enrollModal").classList.add("open");
       }
@@ -1435,68 +1441,47 @@
         try {
           const note = document.getElementById("adminNote").value.trim();
 
-          const inviteRes = await fetch(`${SUPA_URL}/auth/v1/admin/users`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              apikey: SUPA_SERVICE_KEY,
-              Authorization: `Bearer ${SUPA_SERVICE_KEY}`,
-            },
-            body: JSON.stringify({
-              email: selectedEnroll.email,
-              email_confirm: false,
-              invite: true,
-              user_metadata: {
-                full_name: selectedEnroll.client_name,
-                phone: selectedEnroll.phone,
-                path: selectedEnroll.path,
-                enrollment_ref: selectedEnroll.ref,
-                role: "student",
-              },
-              options: {
-                redirectTo: `http://127.0.0.1:5500/academy/set-password.html`,
-              },
-            }),
-          });
+          const {
+            data: { session },
+            error: sessionError,
+          } = await supabaseClient.auth.refreshSession();
 
-          const inviteJson = await inviteRes.json();
-
-          if (!inviteRes.ok) {
-            throw new Error(
-              inviteJson.msg ||
-                inviteJson.message ||
-                inviteJson.error_description ||
-                "Invite failed",
-            );
+          if (sessionError || !session) {
+            throw new Error("Admin session expired. Please log in again.");
           }
 
-          const userId = inviteJson.id;
-
-          const { error: enrollError } = await supabaseClient
-            .from("enrollments")
-            .update({
-              status: "approved",
-              approved_by: currentAdmin.id,
-              approved_at: new Date().toISOString(),
-              admin_note: note || null,
-            })
-            .eq("id", selectedEnroll.id);
-
-          if (enrollError) throw enrollError;
-
-          if (userId) {
-            const { error: profileError } = await supabaseClient
-              .from("profiles")
-              .upsert({
-                id: userId,
+          const { data: inviteData, error: inviteError } =
+            await supabaseClient.functions.invoke("invite-student", {
+              headers: {
+                Authorization: `Bearer ${session.access_token}`,
+              },
+              body: {
+                enrollmentId: selectedEnroll.id,
+                note,
+                email: selectedEnroll.email,
                 full_name: selectedEnroll.client_name,
                 phone: selectedEnroll.phone,
-                email: selectedEnroll.email,
                 path: selectedEnroll.path,
                 enrollment_ref: selectedEnroll.ref,
-                status: "active",
-              });
-            if (profileError) throw profileError;
+              },
+            });
+
+          if (inviteError) {
+            throw new Error("Function error: " + inviteError.message);
+          }
+
+          if (!inviteData) {
+            throw new Error("No response from function");
+          }
+
+          if (inviteData.error) {
+            throw new Error("Function returned: " + inviteData.error);
+          }
+
+          if (!inviteData.approved) {
+            throw new Error(
+              "Not approved. Response was: " + JSON.stringify(inviteData),
+            );
           }
 
           await tgNotify(
@@ -1519,35 +1504,6 @@ Login link sent to student email`,
           alert("Approval failed: " + err.message);
           btn.textContent = "Approve & Send Login";
           btn.disabled = false;
-        }
-      }
-
-      async function finaliseApproval(note, userId) {
-        const updateData = {
-          status: "approved",
-          approved_by: currentAdmin.id,
-          approved_at: new Date().toISOString(),
-          admin_note: note || null,
-        };
-        const { error: enrollmentError } = await supabaseClient
-          .from("enrollments")
-          .update(updateData)
-          .eq("id", selectedEnroll.id);
-        if (enrollmentError) throw enrollmentError;
-
-        if (userId) {
-          const { error: profileError } = await supabaseClient
-            .from("profiles")
-            .upsert({
-              id: userId,
-              full_name: selectedEnroll.client_name,
-              phone: selectedEnroll.phone,
-              email: selectedEnroll.email,
-              path: selectedEnroll.path,
-              enrollment_ref: selectedEnroll.ref,
-              status: "active",
-            });
-          if (profileError) throw profileError;
         }
       }
 
@@ -1634,7 +1590,7 @@ Login link sent to student email`,
         <div class="video-row-title">Module ${v.module_number} — ${escHtml(v.title)}</div>
         <div class="video-row-meta">${v.courses ? v.courses.title : "—"} · ${v.duration_minutes ? v.duration_minutes + " min" : "Duration not set"}</div>
       </div>
-      <button class="btn-delete" onclick="deleteVideo('${v.id}','${escHtml(v.title)}')"> Delete</button>
+      <button class="btn-delete" onclick="deleteVideo('${v.id}','${escHtml(v.title)}')">Delete</button>
     </div>`,
           )
           .join("");
@@ -1683,11 +1639,7 @@ Login link sent to student email`,
         videoFileToUpload = file;
         const el = document.getElementById("videoFileChosen");
         el.textContent =
-          " " +
-          file.name +
-          " (" +
-          (file.size / 1024 / 1024).toFixed(1) +
-          " MB)";
+          file.name + " (" + (file.size / 1024 / 1024).toFixed(1) + " MB)";
         el.style.display = "block";
       }
 
@@ -1757,7 +1709,7 @@ Login link sent to student email`,
               throw new Error("Video upload failed: " + e);
             }
 
-            videoUrl = `${SUPA_URL}/storage/v1/object/course-videos/${fileName}`;
+            videoUrl = `${SUPA_URL}/storage/v1/object/public/course-videos/${fileName}`;
           } else {
             if (!urlInput) {
               throw new Error("Please enter a video URL.");
@@ -1775,7 +1727,7 @@ Login link sent to student email`,
             is_active: true,
           });
 
-          alertEl.textContent = " Video uploaded successfully!";
+          alertEl.textContent = "Video uploaded successfully!";
           alertEl.className = "alert ok show";
 
           document.getElementById("uploadTitle").value = "";
@@ -1813,11 +1765,6 @@ Login link sent to student email`,
           .forEach((l) => l.classList.remove("active"));
         document.getElementById("page-" + name).classList.add("active");
         if (btn) btn.classList.add("active");
-      }
-
-      function viewAsUser() {
-        const path = document.getElementById("previewPath").value;
-        window.location.href = `../dashboard.html?preview=${encodeURIComponent(path)}`;
       }
 
       async function logout() {
