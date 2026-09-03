@@ -403,7 +403,7 @@
         const { error } = await supabaseClient.auth.signInWithOtp({
           email,
           options: {
-            emailRedirectTo: window.location.origin + "/dashboard.html",
+            emailRedirectTo: window.location.origin + "/student-dashboard.html",
           },
         });
 
@@ -447,17 +447,18 @@
           errEl.classList.add("show");
           btn.textContent = "Login with Password →";
           btn.disabled = false;
+          passwordLoginInProgress = false;
           return;
         }
 
         try {
           const adminData = await findAdmin(data.user);
           window.location.href = adminData
-            ? "admin/dashboard.html"
-            : "dashboard.html";
+            ? "/admin/dashboard.html"
+            : "/student-dashboard.html";
         } catch (lookupError) {
           console.error("Admin lookup failed:", lookupError);
-          errEl.textContent = "Admin check failed. Fix the Supabase policy.";
+          errEl.textContent = "Login check failed. Please try again.";
           errEl.classList.add("show");
           btn.textContent = "Login with Password →";
           btn.disabled = false;
@@ -476,7 +477,7 @@
         }
         supabaseClient.auth
           .resetPasswordForEmail(email, {
-            redirectTo: window.location.origin + "/dashboard.html",
+            redirectTo: window.location.origin + "/set-password.html",
           })
           .then(({ error }) => {
             if (error) {
@@ -506,12 +507,12 @@
           findAdmin(session.user)
             .then((adminData) => {
               window.location.href = adminData
-                ? "admin/dashboard.html"
-                : "dashboard.html";
+                ? "/admin/dashboard.html"
+                : "/student-dashboard.html";
             })
             .catch((error) => {
               console.error("Admin lookup failed:", error);
-              showLoginError("Admin check failed. Fix the Supabase policy.");
+              showLoginError("Login check failed. Please try again.");
             });
         }
       });
