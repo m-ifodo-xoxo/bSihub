@@ -1,5 +1,4 @@
--- Run this in Supabase Dashboard > SQL Editor.
--- The old policy recursively queried public.admins from its own policy.
+
 do $$
 declare
 	policy_record record;

@@ -112,6 +112,26 @@
         background: #dcaa4c;
       }
 
+      .academy-student-login {
+        background: var(--gold);
+        color: var(--navy);
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+      }
+
+      .academy-student-login:hover {
+        background: #dcaa4c;
+        transform: translateY(-1px);
+      }
+
       .hero {
         text-align: center;
         padding: 80px 24px 64px;
@@ -209,6 +229,11 @@
         justify-content: center;
         gap: 12px;
         flex-wrap: wrap;
+      }
+
+      .hero-actions .academy-student-login {
+        padding: 16px 32px;
+        font-size: 15px;
       }
 
       .btn-enroll {
@@ -2300,6 +2325,7 @@
         <a href="energy.html" class="nav-link">Energies</a>
         <a href="#" class="nav-link active">Academy</a>
         <a href="#paths" class="nav-cta">Enroll Now</a>
+        <a href="login.html" class="academy-student-login">Student Login</a>
       </div>
       <button
         class="hamburger light-bars"
@@ -2342,7 +2368,7 @@
       </div>
       <div class="hero-actions">
         <a href="#paths" class="btn-enroll">Explore Paths →</a>
-        <a href="#how" class="btn-outline">How it Works</a>
+        <a href="login.html" class="academy-student-login">Student Login</a>
       </div>
     </section>
 
