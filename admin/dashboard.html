@@ -857,10 +857,8 @@
             id="previewPath"
             aria-label="Preview user path"
           >
-            <option value="futures">Futures</option>
-            <option value="cfd">CFD</option>
+            <option value="futures_cfd">Markets</option>
             <option value="sabsi">SABSI</option>
-            <option value="futures_cfd">Bundle</option>
           </select>
           <button class="btn-sm" onclick="viewAsUser()">View as User</button>
           <button class="btn-sm" onclick="logout()">Logout</button>
@@ -1163,6 +1161,15 @@
                   </div>
                 </div>
 
+                <div class="form-field" style="margin-bottom: 16px">
+                  <label>Thumbnail URL (optional)</label>
+                  <input
+                    type="url"
+                    id="uploadThumbnail"
+                    placeholder="Leave blank to auto-generate from the video"
+                  />
+                </div>
+
                 <button
                   class="btn-primary"
                   id="uploadBtn"
@@ -1223,6 +1230,9 @@
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjdnFscWhiZ3hsdG5vdWdxd2JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgzNzA1MDEsImV4cCI6MjEwMzk0NjUwMX0.c6vHCw1KUq87cRyKwi5diFscPNjG6HbExp7aQvyQMbo";
       const TG_TOKEN = "8833916308:AAFOO1-5D7HB0m6rCqupQVoTgtZj57d3mms";
       const TG_CHAT = "928078874";
+      const CLOUDINARY_CLOUD_NAME = "nhlkxmtk";
+      const CLOUDINARY_UPLOAD_PRESET = "bsihub_uploads";
+      const CLOUDINARY_UPLOAD_URL = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/video/upload`;
       const supabaseClient = window.supabase.createClient(SUPA_URL, SUPA_KEY);
 
       let currentAdmin = null;
@@ -1646,6 +1656,55 @@ Login link sent to student email`,
         el.style.display = "block";
       }
 
+      function extractYouTubeId(url) {
+        const match = url.match(
+          /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/,
+        );
+        return match ? match[1] : null;
+      }
+
+      function uploadToCloudinary(file, onProgress) {
+        return new Promise((resolve, reject) => {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", CLOUDINARY_UPLOAD_URL);
+
+          xhr.upload.addEventListener("progress", (e) => {
+            if (e.lengthComputable && onProgress) {
+              onProgress(Math.round((e.loaded / e.total) * 100));
+            }
+          });
+
+          xhr.onload = () => {
+            let data;
+            try {
+              data = JSON.parse(xhr.responseText);
+            } catch (e) {
+              reject(new Error("Cloudinary returned an unreadable response."));
+              return;
+            }
+            if (xhr.status >= 200 && xhr.status < 300) {
+              resolve(data);
+            } else {
+              reject(
+                new Error(
+                  "Cloudinary upload failed: " +
+                    (data.error?.message || xhr.statusText),
+                ),
+              );
+            }
+          };
+
+          xhr.onerror = () =>
+            reject(new Error("Cloudinary upload failed: network error."));
+
+          xhr.send(formData);
+        });
+      }
+
       document
         .getElementById("uploadType")
         .addEventListener("change", function () {
@@ -1665,10 +1724,13 @@ Login link sent to student email`,
         );
         const title = document.getElementById("uploadTitle").value.trim();
         const desc = document.getElementById("uploadDesc").value.trim();
-        const duration =
+        let duration =
           parseInt(document.getElementById("uploadDuration").value) || null;
         const uploadType = document.getElementById("uploadType").value;
         const urlInput = document.getElementById("uploadUrl").value.trim();
+        const thumbnailInput = document
+          .getElementById("uploadThumbnail")
+          .value.trim();
 
         if (!courseId || !moduleNum || !title) {
           alert("Please fill in Course, Module Number, and Title.");
@@ -1684,51 +1746,60 @@ Login link sent to student email`,
 
         try {
           let videoUrl = "";
+          let thumbnailUrl = thumbnailInput || null;
 
           if (uploadType === "file") {
             if (!videoFileToUpload) {
               throw new Error("Please select a video file.");
             }
 
-            const ext = videoFileToUpload.name.split(".").pop();
-            const fileName = `${courseId}-mod${moduleNum}-${Date.now()}.${ext}`;
-
-            const uploadRes = await fetch(
-              `${SUPA_URL}/storage/v1/object/course-videos/${fileName}`,
-              {
-                method: "POST",
-                headers: {
-                  Authorization: `Bearer ${SUPA_KEY}`,
-                  apikey: SUPA_KEY,
-                  "Content-Type": videoFileToUpload.type,
-                  "x-upsert": "true",
-                },
-                body: videoFileToUpload,
+            const cloudinaryResult = await uploadToCloudinary(
+              videoFileToUpload,
+              (pct) => {
+                btn.textContent = `Uploading… ${pct}%`;
               },
             );
 
-            if (!uploadRes.ok) {
-              const e = await uploadRes.text();
-              throw new Error("Video upload failed: " + e);
+            videoUrl = cloudinaryResult.secure_url;
+
+            if (!duration && cloudinaryResult.duration) {
+              duration = Math.round(cloudinaryResult.duration / 60);
+              document.getElementById("uploadDuration").value = duration;
             }
 
-            videoUrl = `${SUPA_URL}/storage/v1/object/public/course-videos/${fileName}`;
+            if (!thumbnailUrl && cloudinaryResult.public_id) {
+              thumbnailUrl = `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/upload/so_3/${cloudinaryResult.public_id}.jpg`;
+            }
           } else {
             if (!urlInput) {
               throw new Error("Please enter a video URL.");
             }
             videoUrl = urlInput;
+
+            if (!thumbnailUrl) {
+              const ytId = extractYouTubeId(urlInput);
+              if (ytId) {
+                thumbnailUrl = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
+              }
+            }
           }
 
-          await supabaseClient.from("videos").insert({
-            course_id: courseId,
-            title,
-            description: desc || null,
-            video_url: videoUrl,
-            module_number: moduleNum,
-            duration_minutes: duration,
-            is_active: true,
-          });
+          const { error: insertError } = await supabaseClient
+            .from("videos")
+            .insert({
+              course_id: courseId,
+              title,
+              description: desc || null,
+              video_url: videoUrl,
+              thumbnail_url: thumbnailUrl,
+              module_number: moduleNum,
+              duration_minutes: duration,
+              is_active: true,
+            });
+
+          if (insertError) {
+            throw new Error("Saving to database failed: " + insertError.message);
+          }
 
           alertEl.textContent = "Video uploaded successfully!";
           alertEl.className = "alert ok show";
@@ -1738,6 +1809,7 @@ Login link sent to student email`,
           document.getElementById("uploadModule").value = "";
           document.getElementById("uploadDuration").value = "";
           document.getElementById("uploadUrl").value = "";
+          document.getElementById("uploadThumbnail").value = "";
           document.getElementById("videoFileInput").value = "";
           document.getElementById("videoFileChosen").style.display = "none";
           videoFileToUpload = null;
@@ -1768,6 +1840,11 @@ Login link sent to student email`,
           .forEach((l) => l.classList.remove("active"));
         document.getElementById("page-" + name).classList.add("active");
         if (btn) btn.classList.add("active");
+      }
+
+      function viewAsUser() {
+        const path = document.getElementById("previewPath").value;
+        window.open(`../student-dashboard.html?preview=${path}`, "_blank");
       }
 
       async function logout() {
